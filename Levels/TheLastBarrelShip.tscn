@@ -1,6 +1,63 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://duum1vfvkds1d"]
 
 [ext_resource type="PackedScene" path="res://Levels/TheLastBarrel.tscn" id="level"]
 
-[node name="TheLastBarrelShip" instance=ExtResource("level")]
+[node name="TheLastBarrelShip" unique_id=1397748680 instance=ExtResource("level")]
 start_aboard = true
+
+[node name="Sentinel" parent="Guards" parent_id_path=PackedInt32Array(23779765) index="0" unique_id=786958361]
+exposure_sensor_path = NodePath("../../Player/ExposureSensor")
+has_lamp = true
+lamp_fov_degrees = 36.0
+hearing_range = 14.0
+sound_wall_transmission = 0.75
+close_recognition_distance = 1.25
+suspicion_cap = 0.35
+suspicion_per_second = 0.25
+uncertain_investigation_delay = 0.8
+alerted_detection_multiplier = 0.3
+eye_height = 0.75
+player_sight_offset = Vector3(0, 0.5, 0)
+sight_blocker_mask = 1
+seconds_to_detect = 1.1
+seconds_to_forget = 2.0
+lose_sight_delay = 0.65
+search_seconds = 4.0
+capture_distance = 0.9
+pursuit_response = 30.0
+pursuit_repath_seconds = 0.05
+navigation_height_offset = 0.5
+weighted_motion_enabled = true
+guard_motion_strength = 1.0
+
+[node name="DockWatch" parent="Guards" parent_id_path=PackedInt32Array(23779765) index="1" unique_id=459223198]
+fixed_post = false
+exposure_sensor_path = NodePath("../../Player/ExposureSensor")
+has_lamp = true
+lamp_fov_degrees = 36.0
+hearing_range = 14.0
+sound_wall_transmission = 0.75
+close_recognition_distance = 1.25
+suspicion_cap = 0.35
+suspicion_per_second = 0.25
+uncertain_investigation_delay = 0.8
+alerted_detection_multiplier = 0.3
+eye_height = 0.75
+player_sight_offset = Vector3(0, 0.5, 0)
+sight_blocker_mask = 1
+seconds_to_detect = 1.1
+seconds_to_forget = 2.0
+lose_sight_delay = 0.65
+search_seconds = 4.0
+capture_distance = 0.9
+pursuit_response = 30.0
+pursuit_repath_seconds = 0.05
+navigation_height_offset = 0.5
+weighted_motion_enabled = true
+guard_motion_strength = 1.0
+
+[node name="Player" parent="." index="11" unique_id=557277699]
+walking_noise_radius = 5.0
+quiet_noise_radius = 1.6
+sprint_noise_radius = 8.0
+landing_noise_radius = 7.5
