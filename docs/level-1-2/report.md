@@ -10,9 +10,17 @@ The longer inland line uses the drying racks to break contact. The open lane tra
 
 ## Authoring
 
-Edit the chapter’s scene and its nested resources in Godot. Traverse with the existing keyboard or camera-relative controller movement. The chapter uses the existing contextual interaction. The player, character rigs, stealth behavior, exposure system, typeface and crank come from the project. New chapter-specific work includes the postal architecture, press, basket, line, receiving light, camera framing, checkpoint and delivery sequence.
+Edit the [chapter scene](../../Levels/DeadLetterLift.tscn) in Godot. `Walkable` contains the deck, slope, cover collision and navigation region. `Routes` and `Points` hold patrol and progression markers. Keep the render shell aligned with these surfaces, especially the inland dogleg, bridge lip and watched gallery. `Machinery` contains the articulated press, crank, cable, basket and receiving aperture. The [chapter script](../../Levels/DeadLetterLift/lift.gd) owns interaction, checkpoints and delivery, and [Rook’s camera adapter](../../Levels/DeadLetterLift/rook.gd) follows the character into the raised room and widens for the letter’s crossing.
+
+The chapter reuses [Rook’s scene](../../scenes/Player_v2.tscn), the quay Hound and Mouse rigs, the shared movement and layered stealth behavior, the exposure sensor and alert eye, the Quay Block Print face and Midnight Exchange’s crank. The [new sound cues](../../Music/FX/DeadLetterLift/) accompany the press, cable and reply. The separate harbor wash loops beneath the action.
 
 The [art direction index](../level-production/art-direction.md) separates the one readable primary study from the production storyboard, poster, charts and building studies. There are no pixels or motion frames in the 22 empty reference entries. The [Mosquito reference study](../level-production/external-references/README.md) identifies the three publicly viewable examples used for composition research.
+
+## Gameplay and recovery
+
+The two physical-input routes reached the receiving lamp in 1,242 and 1,363 physics ticks at 60 Hz, about 21 and 23 seconds for scripted routes with known waypoints and guard timing. They stamp at approximately 13 and 15 seconds. The windlass runs a 4.6-second delivery. The lamp stays visible after acknowledgement, and the completion frame offers a replay. [Open route](../../tools/level_review/routes/dead-letter-open.json) · [Inland route](../../tools/level_review/routes/dead-letter-covered.json)
+
+The windlass rejects blank paper. A capture before stamping returns Rook to landfall with the seal. After stamping, either a capture or a fall returns him to the raised room with the dispatch ready. A fresh restart clears the checkpoint, the count, and the completion state. The checkpoint lasts for the current play session. [Blank dispatch, bridge fall and restart route](../../tools/level_review/routes/dead-letter-recovery.json)
 
 ## Reuse on the next chapter
 

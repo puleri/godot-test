@@ -201,17 +201,19 @@ func retry(reason: String) -> void:
 	for guard: StealthGuard in _guards:
 		guard.active = false
 	_show_caption(reason, 1.2)
-	await get_tree().create_timer(1.1, false).timeout
-	if is_inside_tree():
-		_retry_state = {"pressed": pressed, "capture_count": capture_count, "controller": controller}
-		var result := get_tree().reload_current_scene()
-		if result != OK:
-			_retry_state = {}
-			retry_pending = false
-			player.set_interaction_locked(false)
-			for guard: StealthGuard in _guards:
-				guard.active = true
-			push_error("Could not restore The Dead Letter Lift: %s" % error_string(result))
+	get_tree().create_timer(1.1, false).timeout.connect(_reload_checkpoint)
+
+
+func _reload_checkpoint() -> void:
+	_retry_state = {"pressed": pressed, "capture_count": capture_count, "controller": controller}
+	var result := get_tree().reload_current_scene()
+	if result != OK:
+		_retry_state = {}
+		retry_pending = false
+		player.set_interaction_locked(false)
+		for guard: StealthGuard in _guards:
+			guard.active = true
+		push_error("Could not restore The Dead Letter Lift: %s" % error_string(result))
 
 
 func _on_noise(at: Vector3, radius: float, kind: String) -> void:
