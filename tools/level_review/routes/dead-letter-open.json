@@ -1,6 +1,6 @@
 {
   "scene": "res://Levels/DeadLetterLift.tscn",
-  "watch": ["phase","pressed","capture_count","completed","retry_pending","_caption.text","Guards/CourtWatch:global_position","Guards/BridgeWatch:global_position","Guards/CourtWatch:state","Guards/CourtWatch:awareness"],
+  "watch": ["phase","pressed","capture_count","completed","retry_pending","_caption.text","Guards/CourtWatch:global_position","Guards/BridgeWatch:global_position","Guards/CourtWatch:guard_state","Guards/CourtWatch:awareness"],
   "steps": [
     {"name":"Begin on the landfall after the merchant escape","wait":24,"expect":{"phase":0,"pressed":false,"capture_count":0},"capture":"01-landfall"},
     {"name":"Look down into the rope court from the threshold","move":"Points/CourtThreshold","capture":"02-court-threshold","quiet":true},

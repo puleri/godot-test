@@ -2,6 +2,9 @@ extends SceneTree
 ## Run an authored scene with repeatable inputs and capture the resulting viewport.
 
 const CONTROLLER := preload("res://scripts/controller_input.gd")
+const RECORD_BUDGET_BYTES := 24 * 1024 * 1024
+const RECORD_MAX_FRAMES := 900
+const RECORD_FPS := 15
 
 var _spec: Dictionary
 var _output: String
@@ -11,6 +14,11 @@ var _checks: Array[Dictionary] = []
 var _trace: Array[Dictionary] = []
 var _physics_tick := 0
 var _failed := false
+var _recording := false
+var _record_truncated := false
+var _record_frames := 0
+var _record_bytes := 0
+var _next_record_tick := 0
 
 
 func _initialize() -> void:
@@ -19,8 +27,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 2:
-		printerr("Usage: godot --path . --script tools/level_review/observe.gd -- route.json output-directory")
+	if args.size() != 2 and (args.size() != 3 or args[2] != "--record"):
+		printerr("Usage: godot --path . --script tools/level_review/observe.gd -- route.json output-directory [--record]")
 		quit(2)
 		return
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
@@ -35,6 +43,11 @@ func _run() -> void:
 		quit(2)
 		return
 	_rendered = DisplayServer.get_name() != "headless"
+	_recording = args.size() == 3
+	if _recording and (not _rendered or DirAccess.make_dir_absolute(_output.path_join("frames")) != OK):
+		printerr("Recording needs a rendered run and a fresh output directory.")
+		quit(2)
+		return
 	Input.use_accumulated_input = false
 	if change_scene_to_file(_spec.scene) != OK:
 		printerr("Could not load ", _spec.scene)
@@ -42,6 +55,8 @@ func _run() -> void:
 		return
 	await scene_changed
 	physics_frame.connect(_track)
+	if _recording:
+		process_frame.connect(_record_frame)
 	for i in _spec.steps.size():
 		var step: Dictionary = _spec.steps[i]
 		var result := {"step": i + 1, "name": step.get("name", ""), "start_tick": _physics_tick}
@@ -56,6 +71,13 @@ func _run() -> void:
 				await _capture("route-failure")
 			break
 		print("REVIEW ", i + 1, " ", step.get("name", step.keys()[0]), " ", result["observed"])
+	if _recording:
+		if not _failed and not _record_truncated:
+			await _wait(int(Engine.physics_ticks_per_second * 1.5))
+		process_frame.disconnect(_record_frame)
+		if _record_truncated:
+			printerr("Recording stopped at the bounded frame or disk budget.")
+			_failed = true
 	_save_report(args[0])
 	physics_frame.disconnect(_track)
 	unload_current_scene()
@@ -268,6 +290,29 @@ func _track() -> void:
 		_trace.append({"tick": _physics_tick, "state": _state()})
 
 
+func _record_frame() -> void:
+	if _record_truncated or _physics_tick < _next_record_tick:
+		return
+	_next_record_tick += roundi(float(Engine.physics_ticks_per_second) / RECORD_FPS)
+	RenderingServer.force_draw(false)
+	var image := root.get_texture().get_image()
+	if image == null or image.is_empty():
+		return
+	if image.get_width() > 800:
+		image.resize(800, maxi(1, roundi(image.get_height() * 800.0 / image.get_width())), Image.INTERPOLATE_LANCZOS)
+	var jpeg := image.save_jpg_to_buffer(0.82)
+	if _record_frames >= RECORD_MAX_FRAMES or _record_bytes + jpeg.size() > RECORD_BUDGET_BYTES:
+		_record_truncated = true
+		return
+	var file := FileAccess.open(_output.path_join("frames/%06d.jpg" % _record_frames), FileAccess.WRITE)
+	if file == null:
+		_record_truncated = true
+		return
+	file.store_buffer(jpeg)
+	_record_frames += 1
+	_record_bytes += jpeg.size()
+
+
 func _capture(label: String) -> bool:
 	if not label.is_valid_filename():
 		printerr("Invalid capture label: ", label)
@@ -376,6 +421,8 @@ func _save_report(route: String) -> void:
 		"assertions": _checks,
 		"trajectory": _trace,
 	}
+	if _recording:
+		data["recording"] = {"fps": RECORD_FPS, "frames": _record_frames, "bytes": _record_bytes, "truncated": _record_truncated}
 	var file := FileAccess.open(_output.path_join("run.json"), FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(data, "  ", false, false) + "\n")

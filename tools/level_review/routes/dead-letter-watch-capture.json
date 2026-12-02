@@ -1,0 +1,13 @@
+{
+  "scene": "res://Levels/DeadLetterLift.tscn",
+  "watch": ["phase","pressed","capture_count","retry_pending","_caption.text","Guards/CourtWatch:global_position","Guards/CourtWatch:guard_state"],
+  "steps": [
+    {"name":"Landfall","wait":24,"capture":"01-landfall"},
+    {"name":"Walk to the safe threshold","move":"Points/CourtThreshold","capture":"02-court-threshold"},
+    {"name":"Exit the shelter","move":[-10.28,0.5,1.62],"quiet":true},
+    {"name":"Enter the open court","move":[-8.8,0.5,1.55],"quiet":true},
+    {"name":"Walk directly into the court watch","move":[-5.72,0.5,2.75],"stop_when":{"retry_pending":true}},
+    {"name":"Wait in the path of the patrol","until":{"retry_pending":true},"timeout":650,"expect":{"capture_count":1,"_caption.text":"The watch caught Rook."},"capture":"03-watch-capture"},
+    {"name":"Recover at the beach with the unpressed seal","until":{"retry_pending":false,"phase":0,"capture_count":1},"expect":{"pressed":false},"capture":"04-arrival-retry"}
+  ]
+}
