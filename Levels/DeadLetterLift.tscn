@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://Levels/DeadLetterLift/Environment.tscn" id="postal_environment"]
 [ext_resource type="Script" path="res://Levels/DeadLetterLift/lift.gd" id="lift"]
 [ext_resource type="Script" path="res://Levels/DeadLetterLift/rook.gd" id="rook"]
 [ext_resource type="PackedScene" path="res://scenes/Player_v2.tscn" id="player"]
@@ -485,6 +486,8 @@ size = 7.35
 near = 0.05
 far = 110.0
 
+[node name="PostalStation" parent="." instance=ExtResource("postal_environment")]
+
 [node name="BlockoutAtmosphere" type="Node3D" parent="."]
 visible = true
 
@@ -501,6 +504,7 @@ directional_shadow_max_distance = 37.0
 [node name="Harbor" type="Node3D" parent="."]
 
 [node name="BlockoutWater" type="MeshInstance3D" parent="Harbor" groups=["dead_letter_blockout"]]
+visible = false
 position = Vector3(6, -0.93, 12)
 mesh = SubResource("Mesh_BlockoutWater")
 cast_shadow = 0
@@ -516,6 +520,7 @@ collision_mask = 0
 shape = SubResource("Shape_Landfall")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/Landfall" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_Landfall")
 
 [node name="RopeCourt" type="StaticBody3D" parent="Walkable"]
@@ -526,6 +531,7 @@ collision_mask = 0
 shape = SubResource("Shape_RopeCourt")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/RopeCourt" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_RopeCourt")
 
 [node name="ShelteredTurn" type="StaticBody3D" parent="Walkable"]
@@ -536,6 +542,7 @@ collision_mask = 0
 shape = SubResource("Shape_ShelteredTurn")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/ShelteredTurn" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_ShelteredTurn")
 
 [node name="Ramp" type="StaticBody3D" parent="Walkable"]
@@ -547,6 +554,7 @@ collision_mask = 0
 shape = SubResource("Shape_Ramp")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/Ramp" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_Ramp")
 
 [node name="StampRoom" type="StaticBody3D" parent="Walkable"]
@@ -557,6 +565,7 @@ collision_mask = 0
 shape = SubResource("Shape_StampRoom")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/StampRoom" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_StampRoom")
 
 [node name="ServiceBridge" type="StaticBody3D" parent="Walkable"]
@@ -567,6 +576,7 @@ collision_mask = 0
 shape = SubResource("Shape_ServiceBridge")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/ServiceBridge" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_ServiceBridge")
 
 [node name="DispatchLanding" type="StaticBody3D" parent="Walkable"]
@@ -577,6 +587,7 @@ collision_mask = 0
 shape = SubResource("Shape_DispatchLanding")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/DispatchLanding" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_DispatchLanding")
 
 [node name="WatchGallery" type="StaticBody3D" parent="Walkable"]
@@ -587,6 +598,7 @@ collision_mask = 0
 shape = SubResource("Shape_WatchGallery")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/WatchGallery" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_WatchGallery")
 
 [node name="GalleryReturn" type="StaticBody3D" parent="Walkable"]
@@ -597,6 +609,7 @@ collision_mask = 0
 shape = SubResource("Shape_GalleryReturn")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/GalleryReturn" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_GalleryReturn")
 
 [node name="LandfallRetainingWall" type="StaticBody3D" parent="Walkable"]
@@ -607,6 +620,7 @@ collision_mask = 0
 shape = SubResource("Shape_LandfallRetainingWall")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/LandfallRetainingWall" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_LandfallRetainingWall")
 
 [node name="InlandTurnScreen" type="StaticBody3D" parent="Walkable"]
@@ -617,6 +631,7 @@ collision_mask = 0
 shape = SubResource("Shape_InlandTurnScreen")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandTurnScreen" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_InlandTurnScreen")
 
 [node name="ThresholdScreen" type="StaticBody3D" parent="Walkable"]
@@ -627,6 +642,7 @@ collision_mask = 0
 shape = SubResource("Shape_ThresholdScreen")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/ThresholdScreen" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_ThresholdScreen")
 
 [node name="DryingFrameWest" type="StaticBody3D" parent="Walkable"]
@@ -637,6 +653,7 @@ collision_mask = 0
 shape = SubResource("Shape_DryingFrameWest")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameWest" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_DryingFrameWest")
 
 [node name="DryingFrameEast" type="StaticBody3D" parent="Walkable"]
@@ -647,6 +664,7 @@ collision_mask = 0
 shape = SubResource("Shape_DryingFrameEast")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameEast" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_DryingFrameEast")
 
 [node name="CoilingBin" type="StaticBody3D" parent="Walkable"]
@@ -657,6 +675,7 @@ collision_mask = 0
 shape = SubResource("Shape_CoilingBin")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/CoilingBin" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_CoilingBin")
 
 [node name="InlandRetainingWall" type="StaticBody3D" parent="Walkable"]
@@ -667,6 +686,7 @@ collision_mask = 0
 shape = SubResource("Shape_InlandRetainingWall")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandRetainingWall" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_InlandRetainingWall")
 
 [node name="StampWestWall" type="StaticBody3D" parent="Walkable"]
@@ -677,6 +697,7 @@ collision_mask = 0
 shape = SubResource("Shape_StampWestWall")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/StampWestWall" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_StampWestWall")
 
 [node name="StampBackWall" type="StaticBody3D" parent="Walkable"]
@@ -687,6 +708,7 @@ collision_mask = 0
 shape = SubResource("Shape_StampBackWall")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/StampBackWall" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_StampBackWall")
 
 [node name="BridgePocketWall" type="StaticBody3D" parent="Walkable"]
@@ -697,6 +719,7 @@ collision_mask = 0
 shape = SubResource("Shape_BridgePocketWall")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgePocketWall" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_BridgePocketWall")
 
 [node name="StampEastPier" type="StaticBody3D" parent="Walkable"]
@@ -707,6 +730,7 @@ collision_mask = 0
 shape = SubResource("Shape_StampEastPier")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/StampEastPier" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_StampEastPier")
 
 [node name="BridgeNorthRail" type="StaticBody3D" parent="Walkable"]
@@ -717,6 +741,7 @@ collision_mask = 0
 shape = SubResource("Shape_BridgeNorthRail")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgeNorthRail" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_BridgeNorthRail")
 
 [node name="LandingScreen" type="StaticBody3D" parent="Walkable"]
@@ -727,6 +752,7 @@ collision_mask = 0
 shape = SubResource("Shape_LandingScreen")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/LandingScreen" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_LandingScreen")
 
 [node name="RampFootRailing" type="StaticBody3D" parent="Walkable"]
@@ -737,6 +763,7 @@ collision_mask = 0
 shape = SubResource("Shape_RampFootRailing")
 
 [node name="Blockout" type="MeshInstance3D" parent="Walkable/RampFootRailing" groups=["dead_letter_blockout"]]
+visible = false
 mesh = SubResource("Mesh_RampFootRailing")
 
 [node name="Points" type="Node3D" parent="."]
@@ -1147,10 +1174,12 @@ visible = false
 [node name="Receiver" type="Node3D" parent="Machinery"]
 
 [node name="ReceiverPlatform" type="MeshInstance3D" parent="Machinery/Receiver" groups=["dead_letter_blockout"]]
+visible = false
 position = Vector3(21.4, 0.56, 8.35)
 mesh = SubResource("Mesh_ReceiverPlatform")
 
 [node name="ReceiverFrontage" type="MeshInstance3D" parent="Machinery/Receiver" groups=["dead_letter_blockout"]]
+visible = false
 position = Vector3(21.36, 1.91, 8.99)
 mesh = SubResource("Mesh_ReceiverFrontage")
 

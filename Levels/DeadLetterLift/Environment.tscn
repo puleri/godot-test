@@ -1,0 +1,4054 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Levels/DeadLetterLift/Art/DeckPrint.gdshader" id="deck_print"]
+[ext_resource type="Shader" path="res://Levels/DeadLetterLift/Art/PlasterPrint.gdshader" id="wall_print"]
+[ext_resource type="Shader" path="res://Levels/DeadLetterLift/Art/HarborInk.gdshader" id="water_print"]
+[ext_resource type="PackedScene" path="res://Mesh/StoneWarehouse/stone_warehouse.glb" id="warehouse"]
+[ext_resource type="PackedScene" path="res://Mesh/Harboretum-Mesh/habor_archway.tscn" id="quay_arch"]
+[ext_resource type="PackedScene" path="res://Mesh/Harboretum-Mesh/habor_wall_4.tscn" id="harbor_wall"]
+[ext_resource type="PackedScene" path="res://Mesh/ComponentBuilding/second_story_window.glb" id="plaster_bay"]
+[ext_resource type="PackedScene" path="res://Mesh/Box/wood_box.tscn" id="wood_box"]
+[ext_resource type="PackedScene" path="res://Mesh/Posters/Poster-WantedRook-1000.tscn" id="poster"]
+[ext_resource type="FontFile" path="res://UI/Fonts/QuayBlockPrint-Regular.ttf" id="print_font"]
+[ext_resource type="ArrayMesh" path="res://Levels/DeadLetterLift/Art/WreckHull.obj" id="custom_1"]
+[ext_resource type="ArrayMesh" path="res://Levels/DeadLetterLift/Art/ShreddedCanvas.obj" id="custom_2"]
+[ext_resource type="ArrayMesh" path="res://Levels/DeadLetterLift/Art/DrapedSailRepair.obj" id="custom_3"]
+[ext_resource type="ArrayMesh" path="res://Levels/DeadLetterLift/Art/WindTornQuayFlag.obj" id="custom_4"]
+
+[sub_resource type="StandardMaterial3D" id="CrackedBlack"]
+albedo_color = Color(0.133333, 0.152941, 0.172549, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.133333, 0.152941, 0.172549, 1)
+emission_energy_multiplier = 0.17
+
+[sub_resource type="StandardMaterial3D" id="WroughtIron"]
+albedo_color = Color(0.200000, 0.223529, 0.231373, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.200000, 0.223529, 0.231373, 1)
+emission_energy_multiplier = 0.19
+
+[sub_resource type="StandardMaterial3D" id="ForgedHighlights"]
+albedo_color = Color(0.384314, 0.388235, 0.380392, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.384314, 0.388235, 0.380392, 1)
+emission_energy_multiplier = 0.18
+
+[sub_resource type="StandardMaterial3D" id="TideSoakedOak"]
+albedo_color = Color(0.239216, 0.231373, 0.203922, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.239216, 0.231373, 0.203922, 1)
+emission_energy_multiplier = 0.22
+
+[sub_resource type="StandardMaterial3D" id="ToolWornOak"]
+albedo_color = Color(0.423529, 0.384314, 0.313725, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.423529, 0.384314, 0.313725, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="StandardMaterial3D" id="SplitAndBleached"]
+albedo_color = Color(0.772549, 0.705882, 0.552941, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.772549, 0.705882, 0.552941, 1)
+emission_energy_multiplier = 0.21
+
+[sub_resource type="StandardMaterial3D" id="DryBonePaint"]
+albedo_color = Color(0.854902, 0.815686, 0.698039, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.854902, 0.815686, 0.698039, 1)
+emission_energy_multiplier = 0.13
+
+[sub_resource type="StandardMaterial3D" id="DeepWindow"]
+albedo_color = Color(0.145098, 0.176471, 0.196078, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="PrinterPaper"]
+albedo_color = Color(0.850980, 0.800000, 0.690196, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="SaltedCanvas"]
+albedo_color = Color(0.541176, 0.509804, 0.443137, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.541176, 0.509804, 0.443137, 1)
+emission_energy_multiplier = 0.23
+
+[sub_resource type="StandardMaterial3D" id="HempCord"]
+albedo_color = Color(0.627451, 0.576471, 0.454902, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.627451, 0.576471, 0.454902, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="StandardMaterial3D" id="TarredRigging"]
+albedo_color = Color(0.321569, 0.294118, 0.243137, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.321569, 0.294118, 0.243137, 1)
+emission_energy_multiplier = 0.21
+
+[sub_resource type="StandardMaterial3D" id="AshStone"]
+albedo_color = Color(0.454902, 0.447059, 0.411765, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.454902, 0.447059, 0.411765, 1)
+emission_energy_multiplier = 0.19
+
+[sub_resource type="ShaderMaterial" id="WeatheredPlaster"]
+shader = ExtResource("wall_print")
+shader_parameter/paper = Color(0.701961, 0.670588, 0.568627, 1)
+shader_parameter/ink = Color(0.505882, 0.482353, 0.439216, 1)
+shader_parameter/grain = 0.36
+shader_parameter/ash_fill = 0.18
+
+[sub_resource type="ShaderMaterial" id="SaltBrick"]
+shader = ExtResource("wall_print")
+shader_parameter/paper = Color(0.419608, 0.384314, 0.333333, 1)
+shader_parameter/ink = Color(0.219608, 0.239216, 0.239216, 1)
+shader_parameter/grain = 0.46
+shader_parameter/ash_fill = 0.21
+
+[sub_resource type="ShaderMaterial" id="PrintedSlate"]
+shader = ExtResource("wall_print")
+shader_parameter/paper = Color(0.274510, 0.321569, 0.333333, 1)
+shader_parameter/ink = Color(0.156863, 0.184314, 0.203922, 1)
+shader_parameter/grain = 0.48
+shader_parameter/ash_fill = 0.21
+
+[sub_resource type="StandardMaterial3D" id="CopperOxideSlate"]
+albedo_color = Color(0.388235, 0.431373, 0.423529, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.388235, 0.431373, 0.423529, 1)
+emission_energy_multiplier = 0.19
+
+[sub_resource type="StandardMaterial3D" id="RoofShadow"]
+albedo_color = Color(0.200000, 0.243137, 0.262745, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.200000, 0.243137, 0.262745, 1)
+emission_energy_multiplier = 0.18
+
+[sub_resource type="StandardMaterial3D" id="MiddleDistanceWall"]
+albedo_color = Color(0.501961, 0.494118, 0.454902, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="MiddleDistanceRoof"]
+albedo_color = Color(0.403922, 0.431373, 0.419608, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="MiddleDistanceTrim"]
+albedo_color = Color(0.592157, 0.580392, 0.529412, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="DistantWall"]
+albedo_color = Color(0.639216, 0.623529, 0.545098, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="DistantRoof"]
+albedo_color = Color(0.545098, 0.572549, 0.533333, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="DistantTrim"]
+albedo_color = Color(0.701961, 0.682353, 0.600000, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="LastEmber"]
+albedo_color = Color(0.752941, 0.466667, 0.282353, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="WhitewashedSill"]
+albedo_color = Color(0.776471, 0.741176, 0.619608, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.776471, 0.741176, 0.619608, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="ShaderMaterial" id="InkAndPaperWater"]
+shader = ExtResource("water_print")
+
+[sub_resource type="ShaderMaterial" id="CutStoneSlabs"]
+shader = ExtResource("deck_print")
+shader_parameter/paper = Color(0.768627, 0.741176, 0.654902, 1)
+shader_parameter/ink = Color(0.333333, 0.356863, 0.337255, 1)
+shader_parameter/chipped_edge = Color(0.905882, 0.831373, 0.639216, 1)
+shader_parameter/board_size = Vector2(1.46, 0.66)
+shader_parameter/stone = 1.0
+shader_parameter/salt = 0.29
+
+[sub_resource type="ShaderMaterial" id="SaltCourtSetts"]
+shader = ExtResource("deck_print")
+shader_parameter/paper = Color(0.698039, 0.686275, 0.619608, 1)
+shader_parameter/ink = Color(0.321569, 0.360784, 0.345098, 1)
+shader_parameter/chipped_edge = Color(0.913725, 0.862745, 0.729412, 1)
+shader_parameter/board_size = Vector2(0.93, 0.57)
+shader_parameter/stone = 1.0
+shader_parameter/salt = 0.32
+
+[sub_resource type="ShaderMaterial" id="WornWorkerDeck"]
+shader = ExtResource("deck_print")
+shader_parameter/paper = Color(0.803922, 0.733333, 0.568627, 1)
+shader_parameter/ink = Color(0.305882, 0.294118, 0.258824, 1)
+shader_parameter/chipped_edge = Color(0.945098, 0.858824, 0.678431, 1)
+shader_parameter/board_size = Vector2(2.4, 0.3)
+shader_parameter/salt = 0.25
+
+[sub_resource type="ShaderMaterial" id="CrossSawnBridge"]
+shader = ExtResource("deck_print")
+shader_parameter/paper = Color(0.749020, 0.682353, 0.572549, 1)
+shader_parameter/ink = Color(0.282353, 0.282353, 0.247059, 1)
+shader_parameter/chipped_edge = Color(0.960784, 0.874510, 0.709804, 1)
+shader_parameter/plank_axis = Vector2(0, 1)
+shader_parameter/board_size = Vector2(2.65, 0.28)
+shader_parameter/salt = 0.26
+
+[sub_resource type="ShaderMaterial" id="WatchGalleryBoards"]
+shader = ExtResource("deck_print")
+shader_parameter/paper = Color(0.596078, 0.556863, 0.466667, 1)
+shader_parameter/ink = Color(0.294118, 0.301961, 0.270588, 1)
+shader_parameter/chipped_edge = Color(0.807843, 0.749020, 0.627451, 1)
+shader_parameter/board_size = Vector2(2.1, 0.31)
+shader_parameter/salt = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(115, 85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(9.1, 2.24, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(9.62, 0.13, 3.320512)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(9.62, 0.13, 3.106976)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(9.7, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(9.76, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(9.7, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.36, 0.51, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.46, 0.08, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.5, 1.35, 0.53)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(6.5, 1.6, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(7.02, 0.13, 2.676154)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(7.02, 0.13, 2.447305)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(7.1, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(7.16, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(7.1, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(5.6, 1.92, 3.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(6.12, 0.13, 2.641098)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(6.12, 0.13, 2.429588)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(6.2, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(6.26, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(6.2, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(4.8, 2.24, 3.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(5.32, 0.13, 2.81812)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(5.32, 0.13, 2.620935)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(5.4, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(5.46, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+size = Vector3(5.4, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(7.2, 1.6, 4.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(7.72, 0.13, 2.699245)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(7.72, 0.13, 2.470005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+size = Vector3(7.8, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+size = Vector3(7.86, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+size = Vector3(7.8, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+size = Vector3(7.2, 2.24, 3.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+size = Vector3(7.72, 0.13, 2.659662)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+size = Vector3(7.72, 0.13, 2.470081)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(6.8, 1.6, 3.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+size = Vector3(7.32, 0.13, 2.156832)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+size = Vector3(7.32, 0.13, 1.940857)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+size = Vector3(7.4, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_42"]
+size = Vector3(7.46, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_43"]
+size = Vector3(7.4, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_44"]
+size = Vector3(4.1, 2.56, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_45"]
+size = Vector3(4.62, 0.13, 2.800179)
+
+[sub_resource type="BoxMesh" id="BoxMesh_46"]
+size = Vector3(4.62, 0.13, 2.630304)
+
+[sub_resource type="BoxMesh" id="BoxMesh_47"]
+size = Vector3(4.7, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_48"]
+size = Vector3(4.76, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_49"]
+size = Vector3(4.7, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_50"]
+size = Vector3(6.7, 1.92, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_51"]
+size = Vector3(7.22, 0.13, 2.727526)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52"]
+size = Vector3(7.22, 0.13, 2.513344)
+
+[sub_resource type="BoxMesh" id="BoxMesh_53"]
+size = Vector3(7.3, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_54"]
+size = Vector3(7.36, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_55"]
+size = Vector3(7.3, 0.23, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_56"]
+size = Vector3(4.8, 0.27, 1.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57"]
+size = Vector3(0.15, 0.68, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_58"]
+size = Vector3(0.12, 2.024179, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_59"]
+size = Vector3(0.08, 2.206558, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_60"]
+size = Vector3(0.026, 2.309654, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_61"]
+size = Vector3(0.025, 0.97, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_62"]
+size = Vector3(0.125, 0.18, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_63"]
+size = Vector3(4.65, 0.27, 1.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_64"]
+size = Vector3(3.9, 0.27, 1.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_65"]
+size = Vector3(7.1, 0.27, 1.18)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_66"]
+height = 4.5
+top_radius = 0.57
+bottom_radius = 0.69
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_67"]
+height = 0.12
+top_radius = 0.77
+bottom_radius = 0.77
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_68"]
+height = 0.65
+top_radius = 0.48
+bottom_radius = 0.48
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_69"]
+height = 0.77
+top_radius = 0.08
+bottom_radius = 0.74
+radial_segments = 9
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_70"]
+size = Vector3(0.08, 0.38, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_71"]
+size = Vector3(9.05, 0.5, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_72"]
+size = Vector3(9.01, 0.69, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_73"]
+size = Vector3(9.01, 0.14, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_74"]
+size = Vector3(0.37, 0.78, 0.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_75"]
+height = 0.46
+top_radius = 0.16
+bottom_radius = 0.13
+radial_segments = 9
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_76"]
+size = Vector3(8.05, 1.24, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_77"]
+size = Vector3(8.07, 0.1, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_78"]
+size = Vector3(0.22, 3.032458, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_79"]
+size = Vector3(0.22, 2.65281, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_80"]
+size = Vector3(3.8, 0.13, 1.187013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_81"]
+size = Vector3(3.8, 0.13, 1.404279)
+
+[sub_resource type="BoxMesh" id="BoxMesh_82"]
+size = Vector3(3.88, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_83"]
+size = Vector3(3.94, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_84"]
+size = Vector3(0.048, 0.021, 1.350592)
+
+[sub_resource type="BoxMesh" id="BoxMesh_85"]
+size = Vector3(0.15, 1.395251, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_86"]
+size = Vector3(0.16, 1.595431, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_87"]
+size = Vector3(0.113, 0.21, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_88"]
+size = Vector3(0.045, 1.245953, 0.045)
+
+[sub_resource type="TorusMesh" id="TorusMesh_89"]
+inner_radius = 0.182
+outer_radius = 0.238
+rings = 16
+ring_segments = 7
+
+[sub_resource type="BoxMesh" id="BoxMesh_90"]
+size = Vector3(0.14, 1.010643, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_91"]
+size = Vector3(0.17, 1.884542, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_92"]
+size = Vector3(0.055, 0.410244, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_93"]
+size = Vector3(0.105, 2.214723, 0.105)
+
+[sub_resource type="BoxMesh" id="BoxMesh_94"]
+size = Vector3(0.028, 2.003846, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_95"]
+size = Vector3(0.024, 1.150174, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_96"]
+size = Vector3(0.044, 3.135873, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_97"]
+size = Vector3(0.105, 0.055, 0.046)
+
+[sub_resource type="BoxMesh" id="BoxMesh_98"]
+size = Vector3(0.96, 0.055, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_99"]
+size = Vector3(0.72, 0.055, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_100"]
+size = Vector3(0.41, 0.055, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_101"]
+size = Vector3(1.1, 0.008, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_102"]
+size = Vector3(0.79, 0.008, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_103"]
+size = Vector3(0.36, 0.008, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_104"]
+size = Vector3(13, 0.5, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_105"]
+size = Vector3(1.81, 0.5, 3.77)
+
+[sub_resource type="BoxMesh" id="BoxMesh_106"]
+size = Vector3(13, 0.13, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_107"]
+size = Vector3(13, 0.92, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_108"]
+size = Vector3(13, 1.44, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_109"]
+size = Vector3(13, 0.115, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_110"]
+size = Vector3(0.55, 1.36, 1.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_111"]
+size = Vector3(0.6, 0.105, 1.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_112"]
+size = Vector3(0.18, 1.3, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_113"]
+size = Vector3(0.22, 1.24, 2.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_114"]
+size = Vector3(0.28, 0.12, 2.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_115"]
+size = Vector3(5.67, 2.75, 1.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_116"]
+size = Vector3(5.93, 0.68, 1.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_117"]
+size = Vector3(6.14, 0.13, 1.378876)
+
+[sub_resource type="BoxMesh" id="BoxMesh_118"]
+size = Vector3(6.14, 0.13, 1.343317)
+
+[sub_resource type="BoxMesh" id="BoxMesh_119"]
+size = Vector3(6.22, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_120"]
+size = Vector3(6.28, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_121"]
+size = Vector3(0.038, 0.021, 1.378876)
+
+[sub_resource type="BoxMesh" id="BoxMesh_122"]
+size = Vector3(4.5, 0.13, 1.340149)
+
+[sub_resource type="BoxMesh" id="BoxMesh_123"]
+size = Vector3(4.5, 0.13, 1.104536)
+
+[sub_resource type="BoxMesh" id="BoxMesh_124"]
+size = Vector3(4.58, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_125"]
+size = Vector3(4.64, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_126"]
+size = Vector3(4.43, 2.06, 1.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_127"]
+size = Vector3(2.3, 1.28, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_128"]
+size = Vector3(2.47, 0.16, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_129"]
+size = Vector3(0.39, 1.16, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_130"]
+size = Vector3(0.15, 2.540394, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_131"]
+size = Vector3(0.15, 2.420413, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_132"]
+size = Vector3(0.15, 1.920521, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_133"]
+size = Vector3(0.15, 1.890529, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_134"]
+size = Vector3(0.11, 1.360662, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_135"]
+size = Vector3(2.06, 0.34, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_136"]
+size = Vector3(0.155, 1.462908, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_137"]
+size = Vector3(0.3, 0.17, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_138"]
+size = Vector3(0.087, 0.14, 0.052)
+
+[sub_resource type="BoxMesh" id="BoxMesh_139"]
+size = Vector3(0.155, 1.460993, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_140"]
+size = Vector3(3.22, 0.14, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_141"]
+size = Vector3(2.99, 0.095, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_142"]
+size = Vector3(0.036, 1.023258, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_143"]
+size = Vector3(0.036, 0.987376, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_144"]
+size = Vector3(0.036, 0.951504, 0.036)
+
+[sub_resource type="TorusMesh" id="TorusMesh_145"]
+inner_radius = 0.187
+outer_radius = 0.253
+rings = 16
+ring_segments = 7
+
+[sub_resource type="TorusMesh" id="TorusMesh_146"]
+inner_radius = 0.155
+outer_radius = 0.221
+rings = 16
+ring_segments = 7
+
+[sub_resource type="BoxMesh" id="BoxMesh_147"]
+size = Vector3(0.155, 1.363121, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_148"]
+size = Vector3(0.155, 1.361066, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_149"]
+size = Vector3(3.64, 0.14, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_150"]
+size = Vector3(3.41, 0.095, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_151"]
+size = Vector3(0.026, 0.955065, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_152"]
+size = Vector3(0.026, 0.95268, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_153"]
+size = Vector3(0.026, 0.928962, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_154"]
+size = Vector3(0.026, 0.926511, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_155"]
+size = Vector3(0.026, 0.954859, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_156"]
+size = Vector3(0.026, 0.952474, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_157"]
+size = Vector3(0.026, 1.032619, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_158"]
+size = Vector3(0.026, 1.030414, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_159"]
+size = Vector3(0.026, 1.136895, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_160"]
+size = Vector3(0.026, 1.134893, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_161"]
+size = Vector3(0.026, 1.226656, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_162"]
+size = Vector3(0.026, 1.224801, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_163"]
+size = Vector3(0.026, 1.264735, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_164"]
+size = Vector3(0.026, 1.262935, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_165"]
+size = Vector3(0.026, 1.236494, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_166"]
+size = Vector3(0.026, 1.234654, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_167"]
+size = Vector3(0.026, 1.156758, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_168"]
+size = Vector3(0.026, 1.15479, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_169"]
+size = Vector3(0.026, 1.061227, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_170"]
+size = Vector3(0.026, 1.059082, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_171"]
+size = Vector3(0.022, 2.992685, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_172"]
+size = Vector3(3.24, 0.62, 0.1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_173"]
+inner_radius = 0.151
+outer_radius = 0.209
+rings = 16
+ring_segments = 7
+
+[sub_resource type="TorusMesh" id="TorusMesh_174"]
+inner_radius = 0.13599999999999998
+outer_radius = 0.19399999999999998
+rings = 16
+ring_segments = 7
+
+[sub_resource type="TorusMesh" id="TorusMesh_175"]
+inner_radius = 0.121
+outer_radius = 0.179
+rings = 16
+ring_segments = 7
+
+[sub_resource type="BoxMesh" id="BoxMesh_176"]
+size = Vector3(0.63, 0.78, 1.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_177"]
+size = Vector3(0.68, 0.104, 1.07)
+
+[sub_resource type="TorusMesh" id="TorusMesh_178"]
+inner_radius = 0.183
+outer_radius = 0.247
+rings = 16
+ring_segments = 7
+
+[sub_resource type="TorusMesh" id="TorusMesh_179"]
+inner_radius = 0.149
+outer_radius = 0.213
+rings = 16
+ring_segments = 7
+
+[sub_resource type="TorusMesh" id="TorusMesh_180"]
+inner_radius = 0.11499999999999999
+outer_radius = 0.179
+rings = 16
+ring_segments = 7
+
+[sub_resource type="BoxMesh" id="BoxMesh_181"]
+size = Vector3(0.55, 0.009, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_182"]
+size = Vector3(0.045, 0.004, 0.135)
+
+[sub_resource type="BoxMesh" id="BoxMesh_183"]
+size = Vector3(4.17612, 0.32, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_184"]
+size = Vector3(0.145, 4.189606, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_185"]
+size = Vector3(0.115, 1.448862, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_186"]
+size = Vector3(0.11, 0.55, 0.114)
+
+[sub_resource type="BoxMesh" id="BoxMesh_187"]
+size = Vector3(0.16, 2.235554, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_188"]
+size = Vector3(3.6, 0.5, 6.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_189"]
+size = Vector3(3.42, 1.57, 6.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_190"]
+size = Vector3(3.63, 0.135, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_191"]
+size = Vector3(0.28, 1.58, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_192"]
+size = Vector3(0.345, 0.125, 4.665)
+
+[sub_resource type="BoxMesh" id="BoxMesh_193"]
+size = Vector3(0.335, 0.205, 4.655)
+
+[sub_resource type="BoxMesh" id="BoxMesh_194"]
+size = Vector3(3.61, 1.64, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_195"]
+size = Vector3(3.675, 0.125, 0.225)
+
+[sub_resource type="BoxMesh" id="BoxMesh_196"]
+size = Vector3(3.665, 0.205, 0.215)
+
+[sub_resource type="BoxMesh" id="BoxMesh_197"]
+size = Vector3(0.26, 1.56, 1.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh_198"]
+size = Vector3(0.325, 0.125, 1.925)
+
+[sub_resource type="BoxMesh" id="BoxMesh_199"]
+size = Vector3(0.315, 0.205, 1.915)
+
+[sub_resource type="BoxMesh" id="BoxMesh_200"]
+size = Vector3(0.29, 1.44, 2.51)
+
+[sub_resource type="BoxMesh" id="BoxMesh_201"]
+size = Vector3(0.355, 0.125, 2.575)
+
+[sub_resource type="BoxMesh" id="BoxMesh_202"]
+size = Vector3(0.345, 0.205, 2.565)
+
+[sub_resource type="BoxMesh" id="BoxMesh_203"]
+size = Vector3(0.19, 2.5, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_204"]
+size = Vector3(3.51, 0.81, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_205"]
+size = Vector3(4.39, 0.13, 1.071681)
+
+[sub_resource type="BoxMesh" id="BoxMesh_206"]
+size = Vector3(4.39, 0.13, 1.364991)
+
+[sub_resource type="BoxMesh" id="BoxMesh_207"]
+size = Vector3(4.47, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_208"]
+size = Vector3(4.53, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_209"]
+size = Vector3(1.74, 0.13, 1.213136)
+
+[sub_resource type="BoxMesh" id="BoxMesh_210"]
+size = Vector3(1.74, 0.13, 1.229309)
+
+[sub_resource type="BoxMesh" id="BoxMesh_211"]
+size = Vector3(1.82, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_212"]
+size = Vector3(1.88, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_213"]
+size = Vector3(0.034, 0.021, 1.071681)
+
+[sub_resource type="BoxMesh" id="BoxMesh_214"]
+size = Vector3(0.076, 0.497293, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_215"]
+size = Vector3(0.076, 0.439659, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_216"]
+size = Vector3(0.076, 0.382753, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_217"]
+size = Vector3(1.01, 0.73, 0.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_218"]
+size = Vector3(0.65, 0.34, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_219"]
+size = Vector3(0.039, 0.36, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_220"]
+size = Vector3(1.27, 0.13, 0.558032)
+
+[sub_resource type="BoxMesh" id="BoxMesh_221"]
+size = Vector3(1.27, 0.13, 0.641405)
+
+[sub_resource type="BoxMesh" id="BoxMesh_222"]
+size = Vector3(1.35, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_223"]
+size = Vector3(1.41, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_224"]
+size = Vector3(0.112, 0.701427, 0.112)
+
+[sub_resource type="BoxMesh" id="BoxMesh_225"]
+size = Vector3(0.232, 0.062, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_226"]
+size = Vector3(2.77, 0.39, 0.088)
+
+[sub_resource type="BoxMesh" id="BoxMesh_227"]
+size = Vector3(1.91, 0.76, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_228"]
+size = Vector3(1.67, 0.58, 0.081)
+
+[sub_resource type="BoxMesh" id="BoxMesh_229"]
+size = Vector3(0.055, 0.65, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_230"]
+size = Vector3(1.68, 0.053, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_231"]
+size = Vector3(0.17, 0.022, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_232"]
+size = Vector3(1.84, 0.092, 0.455)
+
+[sub_resource type="BoxMesh" id="BoxMesh_233"]
+size = Vector3(0.014, 0.22, 0.74)
+
+[sub_resource type="BoxMesh" id="BoxMesh_234"]
+size = Vector3(0.115, 0.074, 0.83)
+
+[sub_resource type="BoxMesh" id="BoxMesh_235"]
+size = Vector3(6.01, 0.5, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_236"]
+size = Vector3(8.5, 0.5, 2.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_237"]
+size = Vector3(1.95, 0.5, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_238"]
+size = Vector3(5.8, 0.13, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_239"]
+size = Vector3(0.1, 0.44, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_240"]
+size = Vector3(6.08, 0.24, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_241"]
+size = Vector3(6.02, 0.1, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_242"]
+size = Vector3(0.18, 1.851486, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_243"]
+size = Vector3(0.18, 2.079351, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_244"]
+size = Vector3(0.115, 1.96901, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_245"]
+size = Vector3(0.19, 0.17, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_246"]
+size = Vector3(0.18, 1.859597, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_247"]
+size = Vector3(0.18, 2.086576, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_248"]
+size = Vector3(0.18, 1.848026, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_249"]
+size = Vector3(0.18, 2.076271, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_250"]
+size = Vector3(0.18, 1.854643, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_251"]
+size = Vector3(0.18, 2.082162, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_252"]
+size = Vector3(0.15, 2.527172, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_253"]
+size = Vector3(0.19, 1.71, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_254"]
+size = Vector3(0.18, 1.72, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_255"]
+size = Vector3(8.52, 0.22, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_256"]
+size = Vector3(0.14, 3.430233, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_257"]
+size = Vector3(0.116, 3.19163, 0.116)
+
+[sub_resource type="BoxMesh" id="BoxMesh_258"]
+size = Vector3(0.125, 1.736779, 0.125)
+
+[sub_resource type="BoxMesh" id="BoxMesh_259"]
+size = Vector3(0.065, 1.122007, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_260"]
+size = Vector3(0.017, 1.841413, 0.017)
+
+[sub_resource type="BoxMesh" id="BoxMesh_261"]
+size = Vector3(5, 0.5, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_262"]
+size = Vector3(4.74, 1.57, 2.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_263"]
+size = Vector3(5, 0.13, 0.145)
+
+[sub_resource type="BoxMesh" id="BoxMesh_264"]
+size = Vector3(0.15, 0.18, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_265"]
+size = Vector3(1.38, 1.18, 0.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_266"]
+size = Vector3(1.48, 0.125, 0.37)
+
+[sub_resource type="BoxMesh" id="BoxMesh_267"]
+size = Vector3(1.21, 0.22, 0.027)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_268"]
+height = 0.34
+top_radius = 0.144
+bottom_radius = 0.115
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_269"]
+height = 0.065
+top_radius = 0.12
+bottom_radius = 0.15
+radial_segments = 9
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_270"]
+size = Vector3(0.21, 4.236886, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_271"]
+size = Vector3(0.18, 1.687631, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_272"]
+size = Vector3(0.202, 0.992774, 0.24)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_273"]
+height = 0.058
+top_radius = 0.092
+bottom_radius = 0.096
+radial_segments = 9
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_274"]
+size = Vector3(0.48, 0.014, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_275"]
+size = Vector3(0.26, 0.11, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_276"]
+size = Vector3(0.27, 0.27, 0.17)
+
+[sub_resource type="TorusMesh" id="TorusMesh_277"]
+inner_radius = 0.185
+outer_radius = 0.255
+rings = 16
+ring_segments = 7
+
+[sub_resource type="BoxMesh" id="BoxMesh_278"]
+size = Vector3(4, 0.38, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_279"]
+size = Vector3(0.19, 1.792233, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_280"]
+size = Vector3(3.98, 0.25, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_281"]
+size = Vector3(4, 0.12, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_282"]
+size = Vector3(2.69, 0.54, 0.89)
+
+[sub_resource type="BoxMesh" id="BoxMesh_283"]
+size = Vector3(0.44, 2.29, 0.43)
+
+[sub_resource type="BoxMesh" id="BoxMesh_284"]
+size = Vector3(0.96, 2.29, 0.43)
+
+[sub_resource type="BoxMesh" id="BoxMesh_285"]
+size = Vector3(1, 1.61, 0.41)
+
+[sub_resource type="BoxMesh" id="BoxMesh_286"]
+size = Vector3(0.81, 0.39, 0.019)
+
+[sub_resource type="BoxMesh" id="BoxMesh_287"]
+size = Vector3(0.96, 0.12, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_288"]
+size = Vector3(0.94, 0.103, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_289"]
+size = Vector3(0.111, 0.48, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_290"]
+size = Vector3(2.57, 0.23, 0.52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_291"]
+size = Vector3(0.3, 1.92, 0.94)
+
+[sub_resource type="BoxMesh" id="BoxMesh_292"]
+size = Vector3(2.91, 0.13, 0.646607)
+
+[sub_resource type="BoxMesh" id="BoxMesh_293"]
+size = Vector3(2.91, 0.13, 0.692965)
+
+[sub_resource type="BoxMesh" id="BoxMesh_294"]
+size = Vector3(2.99, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_295"]
+size = Vector3(3.05, 0.19, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_296"]
+size = Vector3(0.031, 0.021, 0.646607)
+
+[sub_resource type="BoxMesh" id="BoxMesh_297"]
+size = Vector3(0.13, 2.017647, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_298"]
+size = Vector3(0.132, 1.638933, 0.125)
+
+[sub_resource type="BoxMesh" id="BoxMesh_299"]
+size = Vector3(1.1, 0.01, 0.034)
+
+[sub_resource type="BoxMesh" id="BoxMesh_300"]
+size = Vector3(0.37, 0.01, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_301"]
+size = Vector3(0.18, 0.01, 0.03)
+
+[node name="Environment" type="Node3D"]
+
+
+[node name="InlandBorough" type="Node3D" parent="."]
+
+
+[node name="HarborWater" type="Node3D" parent="."]
+
+
+[node name="Landfall" type="Node3D" parent="."]
+
+
+[node name="RopeCourt" type="Node3D" parent="."]
+
+
+[node name="StampRoom" type="Node3D" parent="."]
+
+
+[node name="CableBridge" type="Node3D" parent="."]
+
+
+[node name="Dispatch" type="Node3D" parent="."]
+
+
+[node name="OppositePier" type="Node3D" parent="."]
+
+
+[node name="PaperWater" type="MeshInstance3D" parent="HarborWater"]
+position = Vector3(3, -0.88, 5)
+mesh = SubResource("PlaneMesh_1")
+material_override = SubResource("InkAndPaperWater")
+cast_shadow = 0
+
+[node name="FarWesternWarehouse" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-23.1, 0.4, -12.8)
+mesh = SubResource("BoxMesh_2")
+material_override = SubResource("DistantWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/FarWesternWarehouse"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse/Ridgeline"]
+position = Vector3(-23.1, 2.275, -11.505)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(0.526991, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse/Ridgeline"]
+position = Vector3(-23.1, 2.275, -14.25)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(-0.56747, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse/Ridgeline"]
+position = Vector3(-23.1, 3.165, -12.94)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("DistantRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse/Ridgeline"]
+position = Vector3(-23.1, 1.38, -10.07)
+mesh = SubResource("BoxMesh_6")
+material_override = SubResource("DistantRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-23.1, -0.54, -9.95)
+mesh = SubResource("BoxMesh_7")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-25.648, 0.6912, -10.29)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-25.648, 0.4112, -10.26)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-22.645, 0.6912, -10.29)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-22.645, 0.4112, -10.26)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-20.552, 0.6912, -10.29)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-20.552, 0.4112, -10.26)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="StoveChimney" type="MeshInstance3D" parent="InlandBorough/FarWesternWarehouse"]
+position = Vector3(-20.825, 2.53, -13.4)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="WesternSlipRoofs" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-16.6, 0.08, -8.2)
+mesh = SubResource("BoxMesh_11")
+material_override = SubResource("MiddleDistanceWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/WesternSlipRoofs"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs/Ridgeline"]
+position = Vector3(-16.6, 1.315, -7.105)
+mesh = SubResource("BoxMesh_12")
+material_override = SubResource("MiddleDistanceRoof")
+rotation = Vector3(0.395079, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs/Ridgeline"]
+position = Vector3(-16.6, 1.315, -9.45)
+mesh = SubResource("BoxMesh_13")
+material_override = SubResource("MiddleDistanceRoof")
+rotation = Vector3(-0.434405, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs/Ridgeline"]
+position = Vector3(-16.6, 1.885, -8.34)
+mesh = SubResource("BoxMesh_14")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs/Ridgeline"]
+position = Vector3(-16.6, 0.74, -5.87)
+mesh = SubResource("BoxMesh_15")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-16.6, -0.54, -5.75)
+mesh = SubResource("BoxMesh_16")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-18.42, 0.288, -6.09)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-18.42, 0.008, -6.06)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-16.275, 0.288, -6.09)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-16.275, 0.008, -6.06)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-14.78, 0.288, -6.09)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/WesternSlipRoofs"]
+position = Vector3(-14.78, 0.008, -6.06)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="OldVictualler" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-8.6, 0.24, -11.2)
+mesh = SubResource("BoxMesh_17")
+material_override = SubResource("DistantWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/OldVictualler"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/OldVictualler/Ridgeline"]
+position = Vector3(-8.6, 1.795, -10.205)
+mesh = SubResource("BoxMesh_18")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(0.536523, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/OldVictualler/Ridgeline"]
+position = Vector3(-8.6, 1.795, -12.35)
+mesh = SubResource("BoxMesh_19")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(-0.589144, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/OldVictualler/Ridgeline"]
+position = Vector3(-8.6, 2.525, -11.34)
+mesh = SubResource("BoxMesh_20")
+material_override = SubResource("DistantRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/OldVictualler/Ridgeline"]
+position = Vector3(-8.6, 1.06, -9.07)
+mesh = SubResource("BoxMesh_21")
+material_override = SubResource("DistantRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-8.6, -0.54, -8.95)
+mesh = SubResource("BoxMesh_22")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-10.168, 0.4896, -9.29)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-10.168, 0.2096, -9.26)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-8.32, 0.4896, -9.29)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-8.32, 0.2096, -9.26)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-7.032, 0.4896, -9.29)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-7.032, 0.2096, -9.26)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="StoveChimney" type="MeshInstance3D" parent="InlandBorough/OldVictualler"]
+position = Vector3(-7.2, 2.21, -11.8)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="CustomsGable" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-3.3, 0.4, -10.5)
+mesh = SubResource("BoxMesh_23")
+material_override = SubResource("DistantWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/CustomsGable"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/CustomsGable/Ridgeline"]
+position = Vector3(-3.3, 2.275, -9.505)
+mesh = SubResource("BoxMesh_24")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(0.634275, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/CustomsGable/Ridgeline"]
+position = Vector3(-3.3, 2.275, -11.65)
+mesh = SubResource("BoxMesh_25")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(-0.69083, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/CustomsGable/Ridgeline"]
+position = Vector3(-3.3, 3.165, -10.64)
+mesh = SubResource("BoxMesh_26")
+material_override = SubResource("DistantRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/CustomsGable/Ridgeline"]
+position = Vector3(-3.3, 1.38, -8.37)
+mesh = SubResource("BoxMesh_27")
+material_override = SubResource("DistantRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-3.3, -0.54, -8.25)
+mesh = SubResource("BoxMesh_28")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-4.644, 0.6912, -8.59)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-4.644, 0.4112, -8.56)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-3.06, 0.6912, -8.59)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-3.06, 0.4112, -8.56)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-1.956, 0.6912, -8.59)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-1.956, 0.4112, -8.56)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="StoveChimney" type="MeshInstance3D" parent="InlandBorough/CustomsGable"]
+position = Vector3(-2.1, 2.53, -11.1)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="PrinterCourt" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(2.7, 0.08, -9.4)
+mesh = SubResource("BoxMesh_29")
+material_override = SubResource("DistantWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/PrinterCourt"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/PrinterCourt/Ridgeline"]
+position = Vector3(2.7, 1.315, -8.2925)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(0.391514, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/PrinterCourt/Ridgeline"]
+position = Vector3(2.7, 1.315, -10.6625)
+mesh = SubResource("BoxMesh_31")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(-0.430146, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/PrinterCourt/Ridgeline"]
+position = Vector3(2.7, 1.885, -9.54)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("DistantRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/PrinterCourt/Ridgeline"]
+position = Vector3(2.7, 0.74, -7.045)
+mesh = SubResource("BoxMesh_33")
+material_override = SubResource("DistantRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(2.7, -0.54, -6.925)
+mesh = SubResource("BoxMesh_34")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(0.684, 0.288, -7.265)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(0.684, 0.008, -7.235)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(3.06, 0.288, -7.265)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(3.06, 0.008, -7.235)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(4.716, 0.288, -7.265)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/PrinterCourt"]
+position = Vector3(4.716, 0.008, -7.235)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="EastRow" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(9.4, 0.4, -11.3)
+mesh = SubResource("BoxMesh_35")
+material_override = SubResource("DistantWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/EastRow"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/EastRow/Ridgeline"]
+position = Vector3(9.4, 2.275, -10.405)
+mesh = SubResource("BoxMesh_36")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(0.678851, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/EastRow/Ridgeline"]
+position = Vector3(9.4, 2.275, -12.35)
+mesh = SubResource("BoxMesh_37")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(-0.742445, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/EastRow/Ridgeline"]
+position = Vector3(9.4, 3.165, -11.44)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("DistantRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/EastRow/Ridgeline"]
+position = Vector3(9.4, 1.38, -9.37)
+mesh = SubResource("BoxMesh_33")
+material_override = SubResource("DistantRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(9.4, -0.54, -9.25)
+mesh = SubResource("BoxMesh_34")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(7.384, 0.6912, -9.59)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(7.384, 0.4112, -9.56)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(9.76, 0.6912, -9.59)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(9.76, 0.4112, -9.56)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(11.416, 0.6912, -9.59)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(11.416, 0.4112, -9.56)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="StoveChimney" type="MeshInstance3D" parent="InlandBorough/EastRow"]
+position = Vector3(11.2, 2.53, -11.9)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="HarborWatchShed" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(15.5, 0.08, -8.3)
+mesh = SubResource("BoxMesh_38")
+material_override = SubResource("MiddleDistanceWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/HarborWatchShed"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed/Ridgeline"]
+position = Vector3(15.5, 1.315, -7.4925)
+mesh = SubResource("BoxMesh_39")
+material_override = SubResource("MiddleDistanceRoof")
+rotation = Vector3(0.497867, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed/Ridgeline"]
+position = Vector3(15.5, 1.315, -9.2625)
+mesh = SubResource("BoxMesh_40")
+material_override = SubResource("MiddleDistanceRoof")
+rotation = Vector3(-0.559419, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed/Ridgeline"]
+position = Vector3(15.5, 1.885, -8.44)
+mesh = SubResource("BoxMesh_41")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed/Ridgeline"]
+position = Vector3(15.5, 0.74, -6.545)
+mesh = SubResource("BoxMesh_42")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(15.5, -0.54, -6.425)
+mesh = SubResource("BoxMesh_43")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(13.596, 0.288, -6.765)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(13.596, 0.008, -6.735)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(15.84, 0.288, -6.765)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(15.84, 0.008, -6.735)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(17.404, 0.288, -6.765)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/HarborWatchShed"]
+position = Vector3(17.404, 0.008, -6.735)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="TallPilotsHouse" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(21.4, 0.56, -8.1)
+mesh = SubResource("BoxMesh_44")
+material_override = SubResource("MiddleDistanceWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/TallPilotsHouse"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse/Ridgeline"]
+position = Vector3(21.4, 2.755, -7.255)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("MiddleDistanceRoof")
+rotation = Vector3(0.790449, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse/Ridgeline"]
+position = Vector3(21.4, 2.755, -9.1)
+mesh = SubResource("BoxMesh_46")
+material_override = SubResource("MiddleDistanceRoof")
+rotation = Vector3(-0.858046, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse/Ridgeline"]
+position = Vector3(21.4, 3.805, -8.24)
+mesh = SubResource("BoxMesh_47")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse/Ridgeline"]
+position = Vector3(21.4, 1.7, -6.27)
+mesh = SubResource("BoxMesh_48")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(21.4, -0.54, -6.15)
+mesh = SubResource("BoxMesh_49")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(20.252, 0.8928, -6.49)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(20.252, 0.6128, -6.46)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(21.605, 0.8928, -6.49)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(21.605, 0.6128, -6.46)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(22.548, 0.8928, -6.49)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(22.548, 0.6128, -6.46)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("MiddleDistanceTrim")
+cast_shadow = 0
+
+[node name="StoveChimney" type="MeshInstance3D" parent="InlandBorough/TallPilotsHouse"]
+position = Vector3(22.425, 2.85, -8.7)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("MiddleDistanceRoof")
+cast_shadow = 0
+
+[node name="FarEastDocks" type="Node3D" parent="InlandBorough"]
+
+
+[node name="MasonryMass" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(27, 0.24, -9.7)
+mesh = SubResource("BoxMesh_50")
+material_override = SubResource("DistantWall")
+cast_shadow = 0
+
+[node name="Ridgeline" type="Node3D" parent="InlandBorough/FarEastDocks"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="InlandBorough/FarEastDocks/Ridgeline"]
+position = Vector3(27, 1.795, -8.655)
+mesh = SubResource("BoxMesh_51")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(0.517782, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="InlandBorough/FarEastDocks/Ridgeline"]
+position = Vector3(27, 1.795, -10.9)
+mesh = SubResource("BoxMesh_52")
+material_override = SubResource("DistantRoof")
+rotation = Vector3(-0.567034, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="InlandBorough/FarEastDocks/Ridgeline"]
+position = Vector3(27, 2.525, -9.84)
+mesh = SubResource("BoxMesh_53")
+material_override = SubResource("DistantRoof")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="InlandBorough/FarEastDocks/Ridgeline"]
+position = Vector3(27, 1.06, -7.47)
+mesh = SubResource("BoxMesh_54")
+material_override = SubResource("DistantRoof")
+
+[node name="LoadingApron" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(27, -0.54, -7.35)
+mesh = SubResource("BoxMesh_55")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_1" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(25.124, 0.4896, -7.69)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_1" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(25.124, 0.2096, -7.66)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_2" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(27.335, 0.4896, -7.69)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_2" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(27.335, 0.2096, -7.66)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="Shutter_3" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(28.876, 0.4896, -7.69)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="Sill_3" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(28.876, 0.2096, -7.66)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="StoveChimney" type="MeshInstance3D" parent="InlandBorough/FarEastDocks"]
+position = Vector3(28.675, 2.21, -10.3)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("DistantRoof")
+cast_shadow = 0
+
+[node name="StoneWarehouseFromBoroughLibrary" parent="InlandBorough" instance=ExtResource("warehouse")]
+position = Vector3(2.18, -0.94, -8.68)
+rotation = Vector3(0, -0.12, 0)
+scale = Vector3(0.67, 0.61, 0.6)
+
+[node name="01 Stone plinth and quay" parent="InlandBorough/StoneWarehouseFromBoroughLibrary" index="0"]
+material_override = SubResource("MiddleDistanceWall")
+
+[node name="02 Ground floor" parent="InlandBorough/StoneWarehouseFromBoroughLibrary" index="1"]
+material_override = SubResource("MiddleDistanceWall")
+
+[node name="03 Upper floor" parent="InlandBorough/StoneWarehouseFromBoroughLibrary" index="2"]
+material_override = SubResource("MiddleDistanceTrim")
+
+[node name="04 Timber and roof" parent="InlandBorough/StoneWarehouseFromBoroughLibrary" index="3"]
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="05 Loading doors and details" parent="InlandBorough/StoneWarehouseFromBoroughLibrary" index="4"]
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="QuaysideLighter" type="Node3D" parent="InlandBorough"]
+
+
+[node name="WharfDeck" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+position = Vector3(-12.4, -0.12, -5.2)
+mesh = SubResource("BoxMesh_56")
+material_override = SubResource("MiddleDistanceTrim")
+
+[node name="WhitelinePile0" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+position = Vector3(-14.416, -0.53, -4.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile1" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+position = Vector3(-13.408, -0.53, -4.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile2" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+position = Vector3(-11.92, -0.53, -4.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile3" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+position = Vector3(-10.384, -0.53, -4.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="DerrickMast" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+transform = Transform3D(0.997936, 0.064224, -0.000000, -0.064224, 0.997936, 0.000000, 0.000000, 0.000000, 1.000000, -11.313000, 1.010000, -5.200000)
+mesh = SubResource("BoxMesh_58")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="DerrickBoom" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+transform = Transform3D(-0.344654, 0.938730, 0.000000, -0.938112, -0.344428, 0.036256, 0.034034, 0.012496, 0.999343, -12.413000, 1.580000, -5.160000)
+mesh = SubResource("BoxMesh_59")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="DerrickStay" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+transform = Transform3D(-0.363909, 0.931434, 0.000000, -0.930876, -0.363691, 0.034637, 0.032262, 0.012605, 0.999400, -12.373000, 1.620000, -5.160000)
+mesh = SubResource("BoxMesh_60")
+material_override = SubResource("MiddleDistanceWall")
+
+[node name="Falls" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, -1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -13.228000, 0.825000, -5.130000)
+mesh = SubResource("BoxMesh_61")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="HangingBlock" type="MeshInstance3D" parent="InlandBorough/QuaysideLighter"]
+position = Vector3(-13.228, 0.33, -5.13)
+mesh = SubResource("BoxMesh_62")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="TannerLanding" type="Node3D" parent="InlandBorough"]
+
+
+[node name="WharfDeck" type="MeshInstance3D" parent="InlandBorough/TannerLanding"]
+position = Vector3(-4.45, -0.12, -6.8)
+mesh = SubResource("BoxMesh_63")
+material_override = SubResource("MiddleDistanceTrim")
+
+[node name="WhitelinePile0" type="MeshInstance3D" parent="InlandBorough/TannerLanding"]
+position = Vector3(-6.403, -0.53, -6.49)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile1" type="MeshInstance3D" parent="InlandBorough/TannerLanding"]
+position = Vector3(-5.4265, -0.53, -6.49)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile2" type="MeshInstance3D" parent="InlandBorough/TannerLanding"]
+position = Vector3(-3.985, -0.53, -6.49)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile3" type="MeshInstance3D" parent="InlandBorough/TannerLanding"]
+position = Vector3(-2.497, -0.53, -6.49)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="CustomsWalk" type="Node3D" parent="InlandBorough"]
+
+
+[node name="WharfDeck" type="MeshInstance3D" parent="InlandBorough/CustomsWalk"]
+position = Vector3(7.2, -0.12, -7.2)
+mesh = SubResource("BoxMesh_64")
+material_override = SubResource("MiddleDistanceTrim")
+
+[node name="WhitelinePile0" type="MeshInstance3D" parent="InlandBorough/CustomsWalk"]
+position = Vector3(5.562, -0.53, -6.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile1" type="MeshInstance3D" parent="InlandBorough/CustomsWalk"]
+position = Vector3(6.381, -0.53, -6.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile2" type="MeshInstance3D" parent="InlandBorough/CustomsWalk"]
+position = Vector3(7.59, -0.53, -6.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile3" type="MeshInstance3D" parent="InlandBorough/CustomsWalk"]
+position = Vector3(8.838, -0.53, -6.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="EastDocks" type="Node3D" parent="InlandBorough"]
+
+
+[node name="WharfDeck" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+position = Vector3(24.2, -0.12, -3.2)
+mesh = SubResource("BoxMesh_65")
+material_override = SubResource("MiddleDistanceTrim")
+
+[node name="WhitelinePile0" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+position = Vector3(21.218, -0.53, -2.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile1" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+position = Vector3(22.709, -0.53, -2.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile2" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+position = Vector3(24.91, -0.53, -2.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WhitelinePile3" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+position = Vector3(27.182, -0.53, -2.89)
+mesh = SubResource("BoxMesh_57")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="DerrickMast" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+transform = Transform3D(0.997936, 0.064224, -0.000000, -0.064224, 0.997936, 0.000000, 0.000000, 0.000000, 1.000000, 25.839000, 1.010000, -3.200000)
+mesh = SubResource("BoxMesh_58")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="DerrickBoom" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+transform = Transform3D(-0.344654, 0.938730, 0.000000, -0.938112, -0.344428, 0.036256, 0.034034, 0.012496, 0.999343, 24.739000, 1.580000, -3.160000)
+mesh = SubResource("BoxMesh_59")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="DerrickStay" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+transform = Transform3D(-0.363909, 0.931434, 0.000000, -0.930876, -0.363691, 0.034637, 0.032262, 0.012605, 0.999400, 24.779000, 1.620000, -3.160000)
+mesh = SubResource("BoxMesh_60")
+material_override = SubResource("MiddleDistanceWall")
+
+[node name="Falls" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, -1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 23.924000, 0.825000, -3.130000)
+mesh = SubResource("BoxMesh_61")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="HangingBlock" type="MeshInstance3D" parent="InlandBorough/EastDocks"]
+position = Vector3(23.924, 0.33, -3.13)
+mesh = SubResource("BoxMesh_62")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="OldCustomsBeacon" type="Node3D" parent="InlandBorough"]
+
+
+[node name="BeaconMasonry" type="MeshInstance3D" parent="InlandBorough/OldCustomsBeacon"]
+position = Vector3(-10.7, 1.49, -12.7)
+mesh = SubResource("CylinderMesh_66")
+material_override = SubResource("DistantWall")
+
+[node name="BeaconDripCourse" type="MeshInstance3D" parent="InlandBorough/OldCustomsBeacon"]
+position = Vector3(-10.7, 3.64, -12.7)
+mesh = SubResource("CylinderMesh_67")
+material_override = SubResource("MiddleDistanceTrim")
+
+[node name="BeaconLantern" type="MeshInstance3D" parent="InlandBorough/OldCustomsBeacon"]
+position = Vector3(-10.7, 4, -12.7)
+mesh = SubResource("CylinderMesh_68")
+material_override = SubResource("DistantRoof")
+
+[node name="BeaconRoof" type="MeshInstance3D" parent="InlandBorough/OldCustomsBeacon"]
+position = Vector3(-10.7, 4.63, -12.7)
+mesh = SubResource("CylinderMesh_69")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="BeaconSpindle" type="MeshInstance3D" parent="InlandBorough/OldCustomsBeacon"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -10.700000, 5.090000, -12.700000)
+mesh = SubResource("BoxMesh_70")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WornLandfallStones" type="MeshInstance3D" parent="Landfall"]
+position = Vector3(-14.475, -0.25, 2.5)
+mesh = SubResource("BoxMesh_71")
+material_override = SubResource("CutStoneSlabs")
+
+[node name="CutStoneQuayFace" type="MeshInstance3D" parent="Landfall"]
+position = Vector3(-14.48, -0.5, 4.86)
+mesh = SubResource("BoxMesh_72")
+material_override = SubResource("AshStone")
+
+[node name="WhiteLandingNose" type="MeshInstance3D" parent="Landfall"]
+position = Vector3(-14.48, -0.075, 4.94)
+mesh = SubResource("BoxMesh_73")
+material_override = SubResource("WhitewashedSill")
+
+[node name="WestLandingButtress" type="MeshInstance3D" parent="Landfall"]
+position = Vector3(-18.49, -0.48, 4.82)
+mesh = SubResource("BoxMesh_74")
+material_override = SubResource("SaltBrick")
+
+[node name="WestLandingButtressBollard" type="MeshInstance3D" parent="Landfall"]
+position = Vector3(-18.49, 0.24, 4.61)
+mesh = SubResource("CylinderMesh_75")
+material_override = SubResource("WroughtIron")
+
+[node name="EastLandingButtress" type="MeshInstance3D" parent="Landfall"]
+position = Vector3(-10.79, -0.48, 4.82)
+mesh = SubResource("BoxMesh_74")
+material_override = SubResource("SaltBrick")
+
+[node name="EastLandingButtressBollard" type="MeshInstance3D" parent="Landfall"]
+position = Vector3(-10.79, 0.24, 4.61)
+mesh = SubResource("CylinderMesh_75")
+material_override = SubResource("WroughtIron")
+
+[node name="OldSlipway" type="Node3D" parent="Landfall"]
+
+
+[node name="RetainingWall" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-15.06, 0.62, 0.12)
+mesh = SubResource("BoxMesh_76")
+material_override = SubResource("SaltBrick")
+
+[node name="CutStoneCoping" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-15.06, 1.23, 0.12)
+mesh = SubResource("BoxMesh_77")
+material_override = SubResource("WhitewashedSill")
+
+[node name="HarboretumQuayMasonry" parent="Landfall/OldSlipway" instance=ExtResource("harbor_wall")]
+position = Vector3(-17.3, 1.58, -0.68)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.2, 0.6, 0.57)
+
+[node name="SlipArchFromHarboretum" parent="Landfall/OldSlipway" instance=ExtResource("quay_arch")]
+position = Vector3(-18.2, -0.22, -1.08)
+rotation = Vector3(0, 0.18, 0)
+scale = Vector3(0.86, 0.62, 0.52)
+
+[node name="HeavyRopeBay" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+transform = Transform3D(0.999456, 0.032985, -0.000000, -0.032977, 0.999190, -0.023084, -0.000761, 0.023071, 0.999734, -18.740000, 1.515000, 0.045000)
+mesh = SubResource("BoxMesh_78")
+material_override = SubResource("TideSoakedOak")
+
+[node name="BayEnd" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+transform = Transform3D(0.999289, 0.037709, -0.000000, -0.037696, 0.998941, -0.026387, -0.000995, 0.026368, 0.999652, -15.670000, 1.325000, -0.155000)
+mesh = SubResource("BoxMesh_79")
+material_override = SubResource("TideSoakedOak")
+
+[node name="SplitSlipRoof" type="Node3D" parent="Landfall/OldSlipway"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="Landfall/OldSlipway/SplitSlipRoof"]
+position = Vector3(-17.22, 2.935, 0.055)
+mesh = SubResource("BoxMesh_80")
+material_override = SubResource("PrintedSlate")
+rotation = Vector3(0.520191, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="Landfall/OldSlipway/SplitSlipRoof"]
+position = Vector3(-17.22, 2.82, -1.03)
+mesh = SubResource("BoxMesh_81")
+material_override = SubResource("PrintedSlate")
+rotation = Vector3(-0.623561, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="Landfall/OldSlipway/SplitSlipRoof"]
+position = Vector3(-17.22, 3.285, -0.46)
+mesh = SubResource("BoxMesh_82")
+material_override = SubResource("PrintedSlate")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="Landfall/OldSlipway/SplitSlipRoof"]
+position = Vector3(-17.22, 2.58, 0.57)
+mesh = SubResource("BoxMesh_83")
+material_override = SubResource("PrintedSlate")
+
+[node name="SlipRoofStandingSeam0" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-18.77, 3.018, 0.075)
+mesh = SubResource("BoxMesh_84")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.460336, 0, 0)
+
+[node name="SlipRoofStandingSeam1" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-18.09, 3.018, 0.075)
+mesh = SubResource("BoxMesh_84")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.460336, 0, 0)
+
+[node name="SlipRoofStandingSeam2" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-17.46, 3.018, 0.075)
+mesh = SubResource("BoxMesh_84")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.460336, 0, 0)
+
+[node name="SlipRoofStandingSeam3" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-16.67, 3.018, 0.075)
+mesh = SubResource("BoxMesh_84")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.460336, 0, 0)
+
+[node name="SlipRoofStandingSeam4" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-15.72, 3.018, 0.075)
+mesh = SubResource("BoxMesh_84")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.460336, 0, 0)
+
+[node name="SlipKneeBrace" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+transform = Transform3D(0.745429, -0.666585, 0.000000, 0.666547, 0.745386, 0.010751, -0.007166, -0.008014, 0.999942, -18.265000, 2.120000, 0.057500)
+mesh = SubResource("BoxMesh_85")
+material_override = SubResource("ToolWornOak")
+
+[node name="SlipCrossBrace" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+transform = Transform3D(0.846233, 0.532813, -0.000000, -0.532771, 0.846166, 0.012536, 0.006679, -0.010608, 0.999921, -16.075000, 1.945000, -0.130000)
+mesh = SubResource("BoxMesh_86")
+material_override = SubResource("TideSoakedOak")
+
+[node name="LatchPlate" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-15.59, 1.16, 0.03)
+mesh = SubResource("BoxMesh_87")
+material_override = SubResource("WroughtIron")
+
+[node name="OldHawser" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+transform = Transform3D(-0.999870, -0.016127, 0.000000, 0.016052, -0.995222, 0.096312, -0.001553, 0.096299, 0.995351, -18.610000, 1.910000, 0.180000)
+mesh = SubResource("BoxMesh_88")
+material_override = SubResource("TarredRigging")
+
+[node name="OldCoil" type="MeshInstance3D" parent="Landfall/OldSlipway"]
+position = Vector3(-18.6, 1.37, 0.26)
+mesh = SubResource("TorusMesh_89")
+material_override = SubResource("TarredRigging")
+rotation = Vector3(1.570796, 0, 0.035)
+
+[node name="DunnageCrate" parent="Landfall/OldSlipway" instance=ExtResource("wood_box")]
+position = Vector3(-17.85, 0, 0.525)
+rotation = Vector3(0, 0.18, 0)
+scale = Vector3(0.22, 0.23, 0.23)
+
+[node name="BurnedMerchant" type="Node3D" parent="Landfall"]
+
+
+[node name="WreckHull" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-18.75, -0.54, 6.77)
+mesh = ExtResource("custom_1")
+material_override = SubResource("CrackedBlack")
+rotation = Vector3(0, 0.33, 0.03)
+
+[node name="SplitStem" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+transform = Transform3D(0.782957, 0.622076, -0.000000, -0.573892, 0.722312, 0.385893, 0.240054, -0.302138, 0.922544, -20.950000, -0.255000, 7.585000)
+mesh = SubResource("BoxMesh_90")
+material_override = SubResource("TideSoakedOak")
+
+[node name="MainMastBrokenBase" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+transform = Transform3D(0.952856, 0.303423, -0.000000, -0.302461, 0.949833, -0.079595, -0.024151, 0.075842, 0.996827, -19.125000, 0.445000, 6.785000)
+mesh = SubResource("BoxMesh_91")
+material_override = SubResource("CrackedBlack")
+
+[node name="MastShard" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+transform = Transform3D(0.999703, -0.024383, 0.000000, 0.024376, 0.999406, -0.024376, 0.000594, 0.024369, 0.999703, -19.385000, 1.285000, 6.705000)
+mesh = SubResource("BoxMesh_92")
+material_override = SubResource("ToolWornOak")
+
+[node name="HangingYard" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+transform = Transform3D(0.181278, -0.983432, 0.000000, 0.979806, 0.180609, -0.085789, 0.084368, 0.015552, 0.996313, -19.135000, 0.780000, 6.985000)
+mesh = SubResource("BoxMesh_93")
+material_override = SubResource("CrackedBlack")
+
+[node name="TornStay" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+transform = Transform3D(-0.738810, -0.673914, 0.000000, 0.673704, -0.738580, -0.024952, 0.016816, -0.018435, 0.999689, -18.695000, 0.540000, 6.705000)
+mesh = SubResource("BoxMesh_94")
+material_override = SubResource("TarredRigging")
+
+[node name="LooseRigging" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+transform = Transform3D(-0.985914, -0.167253, 0.000000, 0.165192, -0.973766, 0.156498, -0.026175, 0.154294, 0.987678, -20.125000, 0.020000, 7.170000)
+mesh = SubResource("BoxMesh_95")
+material_override = SubResource("TarredRigging")
+
+[node name="KeelLight" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+transform = Transform3D(-0.033426, -0.999441, 0.000000, 0.953482, -0.031889, -0.299757, 0.299590, -0.010020, 0.954016, -19.045000, -0.500000, 6.690000)
+mesh = SubResource("BoxMesh_96")
+material_override = SubResource("ToolWornOak")
+
+[node name="ShreddedCanvas" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-19.78, 0.7, 6.93)
+mesh = ExtResource("custom_2")
+material_override = SubResource("SaltedCanvas")
+rotation = Vector3(0, 0.22, 0.13)
+
+[node name="StoveCoal" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-18.17, -0.343, 6.65)
+mesh = SubResource("BoxMesh_97")
+material_override = SubResource("LastEmber")
+rotation = Vector3(0, 0.43, 0.08)
+cast_shadow = 0
+
+[node name="DriftCut_0" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-20, -0.845, 7.55)
+mesh = SubResource("BoxMesh_98")
+material_override = SubResource("TideSoakedOak")
+rotation = Vector3(0, 0.29, 0)
+cast_shadow = 0
+
+[node name="DriftCut_1" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-18.2, -0.845, 7.28)
+mesh = SubResource("BoxMesh_99")
+material_override = SubResource("TideSoakedOak")
+rotation = Vector3(0, 0.6, 0)
+cast_shadow = 0
+
+[node name="DriftCut_2" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-16.6, -0.845, 6.95)
+mesh = SubResource("BoxMesh_100")
+material_override = SubResource("TideSoakedOak")
+rotation = Vector3(0, 0.91, 0)
+cast_shadow = 0
+
+[node name="BrokenWake0" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-19.46, -0.868, 7.62)
+mesh = SubResource("BoxMesh_101")
+material_override = SubResource("DistantTrim")
+rotation = Vector3(0, 0.14, 0)
+cast_shadow = 0
+
+[node name="BrokenWake1" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-18.4, -0.868, 7.93)
+mesh = SubResource("BoxMesh_102")
+material_override = SubResource("DistantTrim")
+rotation = Vector3(0, 0.14, 0)
+cast_shadow = 0
+
+[node name="BrokenWake2" type="MeshInstance3D" parent="Landfall/BurnedMerchant"]
+position = Vector3(-18.74, -0.868, 8.11)
+mesh = SubResource("BoxMesh_103")
+material_override = SubResource("DistantTrim")
+rotation = Vector3(0, 0.14, 0)
+cast_shadow = 0
+
+[node name="RopeCourtSetts" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-3.5, -0.25, 0)
+mesh = SubResource("BoxMesh_104")
+material_override = SubResource("SaltCourtSetts")
+
+[node name="InlandTurnSetts" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-10.845, -0.25, -1.765)
+mesh = SubResource("BoxMesh_105")
+material_override = SubResource("SaltCourtSetts")
+
+[node name="CourtWaterSill" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-3.5, -0.065, 3.96)
+mesh = SubResource("BoxMesh_106")
+material_override = SubResource("WhitewashedSill")
+
+[node name="CourtQuayWall" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-3.5, -0.52, 3.92)
+mesh = SubResource("BoxMesh_107")
+material_override = SubResource("AshStone")
+
+[node name="LandwardRetainingWall" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-3.48, 0.72, -3.96)
+mesh = SubResource("BoxMesh_108")
+material_override = SubResource("SaltBrick")
+
+[node name="LimestoneRetainingCap" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-3.48, 1.43, -3.94)
+mesh = SubResource("BoxMesh_109")
+material_override = SubResource("WhitewashedSill")
+
+[node name="WatchThresholdTimber" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-9.57, 0.68, 3.07)
+mesh = SubResource("BoxMesh_110")
+material_override = SubResource("TideSoakedOak")
+
+[node name="WatchThresholdCap" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-9.57, 1.36, 3.07)
+mesh = SubResource("BoxMesh_111")
+material_override = SubResource("SplitAndBleached")
+
+[node name="NoticeForRook" parent="RopeCourt" instance=ExtResource("poster")]
+position = Vector3(-9.26, 0.89, 2.98)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.62, 0.66, 0.66)
+
+[node name="OverlappingFender" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-9.82, 0.65, 2.55)
+mesh = SubResource("BoxMesh_112")
+material_override = SubResource("ToolWornOak")
+
+[node name="BlindTurnBoarding" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-9.65, 0.62, 0.28)
+mesh = SubResource("BoxMesh_113")
+material_override = SubResource("TideSoakedOak")
+
+[node name="BlindTurnCap" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-9.65, 1.24, 0.28)
+mesh = SubResource("BoxMesh_114")
+material_override = SubResource("ToolWornOak")
+
+[node name="SpareToolsCrate" parent="RopeCourt" instance=ExtResource("wood_box")]
+position = Vector3(-10.61, 0, -0.55)
+rotation = Vector3(0, 0.38, 0)
+scale = Vector3(0.16, 0.16, 0.16)
+
+[node name="FormerRopeworks" type="Node3D" parent="RopeCourt"]
+
+
+[node name="StoreHouseFace" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-6.67, 1.3, -5.94)
+mesh = SubResource("BoxMesh_115")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="StoreHouseFooting" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-6.67, 0.29, -5.67)
+mesh = SubResource("BoxMesh_116")
+material_override = SubResource("SaltBrick")
+
+[node name="WorkshopWindowBay" parent="RopeCourt/FormerRopeworks" instance=ExtResource("plaster_bay")]
+position = Vector3(-6.4, 0.74, -5.12)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.41, 0.36, 0.37)
+
+[node name="CrookedDryingShedRoof" type="Node3D" parent="RopeCourt/FormerRopeworks"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/CrookedDryingShedRoof"]
+position = Vector3(-6.69, 2.885, -5.36)
+mesh = SubResource("BoxMesh_117")
+material_override = SubResource("PrintedSlate")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/CrookedDryingShedRoof"]
+position = Vector3(-6.69, 3.04, -6.435)
+mesh = SubResource("BoxMesh_118")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(-0.513606, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/CrookedDryingShedRoof"]
+position = Vector3(-6.69, 3.425, -5.85)
+mesh = SubResource("BoxMesh_119")
+material_override = SubResource("RoofShadow")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/CrookedDryingShedRoof"]
+position = Vector3(-6.69, 2.34, -4.87)
+mesh = SubResource("BoxMesh_120")
+material_override = SubResource("RoofShadow")
+
+[node name="FeltSeam0" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-9.42, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam1" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-8.76, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam2" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-8.15, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam3" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-7.53, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam4" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-6.91, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam5" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-6.34, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam6" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-5.76, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam7" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-5.12, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="FeltSeam8" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-4.23, 2.963, -5.36)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.78027, 0, 0)
+
+[node name="LeanToAnnex" type="Node3D" parent="RopeCourt/FormerRopeworks"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/LeanToAnnex"]
+position = Vector3(-1.48, 2.22, -4.61)
+mesh = SubResource("BoxMesh_122")
+material_override = SubResource("CopperOxideSlate")
+rotation = Vector3(0.658425, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/LeanToAnnex"]
+position = Vector3(-1.48, 2.58, -5.69)
+mesh = SubResource("BoxMesh_123")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(-0.09066, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/LeanToAnnex"]
+position = Vector3(-1.48, 2.685, -5.14)
+mesh = SubResource("BoxMesh_124")
+material_override = SubResource("RoofShadow")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks/LeanToAnnex"]
+position = Vector3(-1.48, 1.75, -4.08)
+mesh = SubResource("BoxMesh_125")
+material_override = SubResource("RoofShadow")
+
+[node name="LeanToWall" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-1.43, 0.88, -5.13)
+mesh = SubResource("BoxMesh_126")
+material_override = SubResource("SaltBrick")
+
+[node name="DeliveryHatchRecess" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-1.34, 1.04, -4.37)
+mesh = SubResource("BoxMesh_127")
+material_override = SubResource("DeepWindow")
+
+[node name="DeliveryHatchSill" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-1.34, 0.45, -4.31)
+mesh = SubResource("BoxMesh_128")
+material_override = SubResource("ToolWornOak")
+
+[node name="LeftHatchShutter" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-2.36, 1.14, -4.33)
+mesh = SubResource("BoxMesh_129")
+material_override = SubResource("TideSoakedOak")
+rotation = Vector3(0, 0.23, 0)
+
+[node name="RightHatchShutter" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-0.28, 1.14, -4.33)
+mesh = SubResource("BoxMesh_129")
+material_override = SubResource("TideSoakedOak")
+rotation = Vector3(0, -0.19, 0)
+
+[node name="WestCanopyColumn" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+transform = Transform3D(0.999876, 0.015746, -0.000000, -0.015746, 0.999845, -0.007873, -0.000124, 0.007872, 0.999969, -9.500000, 1.300000, -4.650000)
+mesh = SubResource("BoxMesh_130")
+material_override = SubResource("TideSoakedOak")
+
+[node name="EastCanopyColumn" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+transform = Transform3D(0.999863, 0.016527, -0.000000, -0.016526, 0.999829, -0.008263, -0.000137, 0.008262, 0.999966, -3.860000, 1.240000, -4.630000)
+mesh = SubResource("BoxMesh_131")
+material_override = SubResource("TideSoakedOak")
+
+[node name="LeftAnnexColumn" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+transform = Transform3D(0.999783, 0.020829, -0.000000, -0.020828, 0.999729, -0.010414, -0.000217, 0.010412, 0.999946, -3.350000, 0.990000, -4.540000)
+mesh = SubResource("BoxMesh_132")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RightAnnexColumn" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+transform = Transform3D(0.999776, 0.021159, -0.000000, -0.021158, 0.999720, -0.010579, -0.000224, 0.010577, 0.999944, 0.600000, 0.975000, -4.570000)
+mesh = SubResource("BoxMesh_133")
+material_override = SubResource("TideSoakedOak")
+
+[node name="CanopyKnee" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+transform = Transform3D(0.728848, -0.684675, 0.000000, 0.683491, 0.727587, -0.058795, 0.040255, 0.042853, 0.998270, -9.005000, 1.955000, -4.680000)
+mesh = SubResource("BoxMesh_134")
+material_override = SubResource("ToolWornOak")
+
+[node name="OldRopewalkPrintedSlate" type="MeshInstance3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-7.53, 1.84, -4.73)
+mesh = SubResource("BoxMesh_135")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RopewalkSign" type="Label3D" parent="RopeCourt/FormerRopeworks"]
+position = Vector3(-7.53, 1.85, -4.68)
+rotation = Vector3(0, 0, 0)
+font = ExtResource("print_font")
+text = "ROPEWALK"
+font_size = 61
+pixel_size = 0.002787
+modulate = Color(0.835294, 0.780392, 0.654902, 1)
+outline_size = 0
+shaded = false
+alpha_cut = 1
+
+[node name="WorkshopDunnage0" parent="RopeCourt/FormerRopeworks" instance=ExtResource("wood_box")]
+position = Vector3(-9.1, 0, -4.32)
+rotation = Vector3(0, -0.135, 0)
+scale = Vector3(0.2, 0.2, 0.2)
+
+[node name="WorkshopDunnage1" parent="RopeCourt/FormerRopeworks" instance=ExtResource("wood_box")]
+position = Vector3(-4.43, 0, -4.32)
+rotation = Vector3(0, 0.135, 0)
+scale = Vector3(0.24, 0.24, 0.24)
+
+[node name="WorkshopDunnage2" parent="RopeCourt/FormerRopeworks" instance=ExtResource("wood_box")]
+position = Vector3(-0.19, 0, -4.32)
+rotation = Vector3(0, 0.405, 0)
+scale = Vector3(0.2, 0.2, 0.2)
+
+[node name="SailmakersFrame" type="Node3D" parent="RopeCourt"]
+
+
+[node name="WestOakStandard" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+transform = Transform3D(0.998105, 0.061527, -0.000000, -0.061521, 0.998012, -0.013671, -0.000841, 0.013645, 0.999907, -8.365000, 0.730000, -1.280000)
+mesh = SubResource("BoxMesh_136")
+material_override = SubResource("TideSoakedOak")
+
+[node name="WestMortiseFoot" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-8.32, 0.086, -1.27)
+mesh = SubResource("BoxMesh_137")
+material_override = SubResource("AshStone")
+
+[node name="WestWedge" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-8.2, 1.3, -1.14)
+mesh = SubResource("BoxMesh_138")
+material_override = SubResource("SplitAndBleached")
+rotation = Vector3(0, 0, -0.19)
+
+[node name="EastOakStandard" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+transform = Transform3D(0.999414, -0.034227, 0.000000, 0.034223, 0.999320, -0.013689, 0.000469, 0.013681, 0.999906, -5.455000, 0.730000, -1.280000)
+mesh = SubResource("BoxMesh_139")
+material_override = SubResource("TideSoakedOak")
+
+[node name="EastMortiseFoot" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-5.48, 0.086, -1.27)
+mesh = SubResource("BoxMesh_137")
+material_override = SubResource("AshStone")
+
+[node name="EastWedge" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-5.36, 1.3, -1.14)
+mesh = SubResource("BoxMesh_138")
+material_override = SubResource("SplitAndBleached")
+rotation = Vector3(0, 0, -0.19)
+
+[node name="HeavyUpperTie" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-6.9, 1.47, -1.27)
+mesh = SubResource("BoxMesh_140")
+material_override = SubResource("TideSoakedOak")
+rotation = Vector3(0, 0, -0.035)
+
+[node name="UnderTension" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-6.9, 0.19, -1.247)
+mesh = SubResource("BoxMesh_141")
+material_override = SubResource("ToolWornOak")
+
+[node name="DrapedSailRepair" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-6.93, 0.8, -1.17)
+mesh = ExtResource("custom_3")
+material_override = SubResource("SaltedCanvas")
+rotation = Vector3(0, 0.055, -0.04)
+
+[node name="Fold0" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+transform = Transform3D(-0.996938, -0.078191, 0.000000, 0.078182, -0.996816, 0.015636, -0.001223, 0.015588, 0.999878, -7.900000, 0.860000, -1.128000)
+mesh = SubResource("BoxMesh_142")
+material_override = SubResource("ToolWornOak")
+
+[node name="Fold1" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+transform = Transform3D(-0.996711, -0.081033, 0.000000, 0.081023, -0.996581, 0.016205, -0.001313, 0.016151, 0.999869, -7.340000, 0.878000, -1.128000)
+mesh = SubResource("BoxMesh_143")
+material_override = SubResource("ToolWornOak")
+
+[node name="Fold2" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+transform = Transform3D(-0.996458, -0.084089, 0.000000, 0.084077, -0.996317, 0.016815, -0.001414, 0.016756, 0.999859, -6.780000, 0.896000, -1.128000)
+mesh = SubResource("BoxMesh_144")
+material_override = SubResource("ToolWornOak")
+
+[node name="TiedHawser0" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-5.79, 0.77, -1.06)
+mesh = SubResource("TorusMesh_145")
+material_override = SubResource("TarredRigging")
+rotation = Vector3(1.570796, 0, 0.11)
+
+[node name="TiedHawser1" type="MeshInstance3D" parent="RopeCourt/SailmakersFrame"]
+position = Vector3(-5.62, 0.86, -1.06)
+mesh = SubResource("TorusMesh_146")
+material_override = SubResource("TarredRigging")
+rotation = Vector3(1.570796, 0, 0.11)
+
+[node name="HempDryingFrame" type="Node3D" parent="RopeCourt"]
+
+
+[node name="WestOakStandard" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(0.997818, 0.066032, -0.000000, -0.066025, 0.997710, -0.014672, -0.000969, 0.014640, 0.999892, -3.965000, 0.680000, -1.290000)
+mesh = SubResource("BoxMesh_147")
+material_override = SubResource("TideSoakedOak")
+
+[node name="WestMortiseFoot" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-3.92, 0.086, -1.28)
+mesh = SubResource("BoxMesh_137")
+material_override = SubResource("AshStone")
+
+[node name="WestWedge" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-3.8, 1.2, -1.15)
+mesh = SubResource("BoxMesh_138")
+material_override = SubResource("SplitAndBleached")
+rotation = Vector3(0, 0, -0.19)
+
+[node name="EastOakStandard" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(0.999325, -0.036740, 0.000000, 0.036736, 0.999217, -0.014694, 0.000540, 0.014684, 0.999892, -0.635000, 0.680000, -1.290000)
+mesh = SubResource("BoxMesh_148")
+material_override = SubResource("TideSoakedOak")
+
+[node name="EastMortiseFoot" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-0.66, 0.086, -1.28)
+mesh = SubResource("BoxMesh_137")
+material_override = SubResource("AshStone")
+
+[node name="EastWedge" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-0.54, 1.2, -1.15)
+mesh = SubResource("BoxMesh_138")
+material_override = SubResource("SplitAndBleached")
+rotation = Vector3(0, 0, -0.19)
+
+[node name="HeavyUpperTie" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-2.29, 1.37, -1.28)
+mesh = SubResource("BoxMesh_149")
+material_override = SubResource("TideSoakedOak")
+rotation = Vector3(0, 0, 0.015)
+
+[node name="UnderTension" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-2.29, 0.19, -1.257)
+mesh = SubResource("BoxMesh_150")
+material_override = SubResource("ToolWornOak")
+
+[node name="RightLayCord0" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.965005, -0.262230, 0.000000, 0.261762, -0.963285, 0.059682, -0.015650, 0.057593, 0.998217, -3.678600, 0.820000, -1.196500)
+mesh = SubResource("BoxMesh_151")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord0" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.967617, 0.252422, 0.000000, -0.251921, -0.965696, 0.062980, 0.015898, 0.060941, 0.998015, -3.683600, 0.820000, -1.190000)
+mesh = SubResource("BoxMesh_152")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord1" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.962965, -0.269626, 0.000000, 0.269117, -0.961151, 0.061359, -0.016544, 0.059086, 0.998116, -3.344200, 0.790522, -1.196500)
+mesh = SubResource("BoxMesh_153")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord1" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.965721, 0.259581, 0.000000, -0.259036, -0.963694, 0.064759, 0.016810, 0.062539, 0.997901, -3.349200, 0.790522, -1.190000)
+mesh = SubResource("BoxMesh_154")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord2" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.964990, -0.262286, 0.000000, 0.261819, -0.963269, 0.059695, -0.015657, 0.057605, 0.998217, -3.009800, 0.760132, -1.196500)
+mesh = SubResource("BoxMesh_155")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord2" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.967603, 0.252477, 0.000000, -0.251975, -0.965681, 0.062994, 0.015904, 0.060953, 0.998014, -3.014800, 0.760132, -1.190000)
+mesh = SubResource("BoxMesh_156")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord3" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.970158, -0.242473, 0.000000, 0.242103, -0.968679, 0.055199, -0.013384, 0.053552, 0.998475, -2.675400, 0.739334, -1.196500)
+mesh = SubResource("BoxMesh_157")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord3" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.972402, 0.233312, 0.000000, -0.232916, -0.970752, 0.058229, 0.013586, 0.056622, 0.998303, -2.680400, 0.739334, -1.190000)
+mesh = SubResource("BoxMesh_158")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord4" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.975461, -0.220174, 0.000000, 0.219897, -0.974234, 0.050137, -0.011039, 0.048906, 0.998742, -2.341000, 0.729702, -1.196500)
+mesh = SubResource("BoxMesh_159")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord4" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.977320, 0.211770, 0.000000, -0.211474, -0.975953, 0.052868, 0.011196, 0.051669, 0.998601, -2.346000, 0.729702, -1.190000)
+mesh = SubResource("BoxMesh_160")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord5" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.978965, -0.204026, 0.000000, 0.203806, -0.977908, 0.046468, -0.009481, 0.045490, 0.998920, -2.006600, 0.725630, -1.196500)
+mesh = SubResource("BoxMesh_161")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord5" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.980567, 0.196186, 0.000000, -0.195950, -0.979389, 0.048988, 0.009611, 0.048036, 0.998799, -2.011600, 0.725630, -1.190000)
+mesh = SubResource("BoxMesh_162")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord6" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.980228, -0.197871, 0.000000, 0.197670, -0.979232, 0.045069, -0.008918, 0.044178, 0.998984, -1.672200, 0.720535, -1.196500)
+mesh = SubResource("BoxMesh_163")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord6" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.981736, 0.190248, 0.000000, -0.190034, -0.980627, 0.047508, 0.009038, 0.046641, 0.998871, -1.677200, 0.720535, -1.190000)
+mesh = SubResource("BoxMesh_164")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord7" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.979303, -0.202400, 0.000000, 0.202185, -0.978262, 0.046098, -0.009330, 0.045144, 0.998937, -1.337800, 0.713068, -1.196500)
+mesh = SubResource("BoxMesh_165")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord7" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.980879, 0.194616, 0.000000, -0.194387, -0.979720, 0.048597, 0.009458, 0.047667, 0.998818, -1.342800, 0.713068, -1.190000)
+mesh = SubResource("BoxMesh_166")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord8" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.976308, -0.216384, 0.000000, 0.216121, -0.975122, 0.049276, -0.010662, 0.048108, 0.998785, -1.003400, 0.709017, -1.196500)
+mesh = SubResource("BoxMesh_167")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord8" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.978105, 0.208111, 0.000000, -0.207830, -0.976784, 0.051957, 0.010813, 0.050820, 0.998649, -1.008400, 0.709017, -1.190000)
+mesh = SubResource("BoxMesh_168")
+material_override = SubResource("HempCord")
+
+[node name="RightLayCord9" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.971773, -0.235917, 0.000000, 0.235576, -0.970370, 0.053711, -0.012671, 0.052195, 0.998557, -0.669000, 0.717488, -1.196500)
+mesh = SubResource("BoxMesh_169")
+material_override = SubResource("TarredRigging")
+
+[node name="LeftLayCord9" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.973900, 0.226976, 0.000000, -0.226611, -0.972336, 0.056653, 0.012859, 0.055174, 0.998394, -0.674000, 0.717488, -1.190000)
+mesh = SubResource("BoxMesh_170")
+material_override = SubResource("HempCord")
+
+[node name="WebCrossCourse0" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.021385, -0.999771, 0.000000, 0.999771, -0.021385, 0.000668, -0.000668, 0.000014, 1.000000, -2.272400, 0.418000, -1.154000)
+mesh = SubResource("BoxMesh_171")
+material_override = SubResource("TarredRigging")
+
+[node name="WebCrossCourse1" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.021385, -0.999771, 0.000000, 0.999771, -0.021385, 0.000668, -0.000668, 0.000014, 1.000000, -2.272400, 0.718000, -1.154000)
+mesh = SubResource("BoxMesh_171")
+material_override = SubResource("TarredRigging")
+
+[node name="WebCrossCourse2" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+transform = Transform3D(-0.021385, -0.999771, 0.000000, 0.999771, -0.021385, 0.000668, -0.000668, 0.000014, 1.000000, -2.272400, 1.018000, -1.154000)
+mesh = SubResource("BoxMesh_171")
+material_override = SubResource("TarredRigging")
+
+[node name="NetBattenShadow" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-2.29, 0.74, -1.325)
+mesh = SubResource("BoxMesh_172")
+material_override = SubResource("TideSoakedOak")
+
+[node name="HungRopeCoil0" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-1.74, 0.74, -1.07)
+mesh = SubResource("TorusMesh_173")
+material_override = SubResource("HempCord")
+rotation = Vector3(1.570796, 0, 0.09)
+
+[node name="HungRopeCoil1" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-1.45, 0.81, -1.07)
+mesh = SubResource("TorusMesh_174")
+material_override = SubResource("HempCord")
+rotation = Vector3(1.570796, 0, 0.09)
+
+[node name="HungRopeCoil2" type="MeshInstance3D" parent="RopeCourt/HempDryingFrame"]
+position = Vector3(-1.16, 0.88, -1.07)
+mesh = SubResource("TorusMesh_175")
+material_override = SubResource("HempCord")
+rotation = Vector3(1.570796, 0, 0.09)
+
+[node name="CoilingBin" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(0.2, 0.39, -2.2)
+mesh = SubResource("BoxMesh_176")
+material_override = SubResource("TideSoakedOak")
+
+[node name="CoilingBinRim" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(0.2, 0.8, -2.2)
+mesh = SubResource("BoxMesh_177")
+material_override = SubResource("ToolWornOak")
+
+[node name="DocksideHawser0" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(0.18, 0.84, -2.14)
+mesh = SubResource("TorusMesh_178")
+material_override = SubResource("HempCord")
+rotation = Vector3(0.22, 0, 0.08)
+
+[node name="DocksideHawser1" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(0.18, 0.873, -2.14)
+mesh = SubResource("TorusMesh_179")
+material_override = SubResource("HempCord")
+rotation = Vector3(0.22, 0, 0.08)
+
+[node name="DocksideHawser2" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(0.18, 0.906, -2.14)
+mesh = SubResource("TorusMesh_180")
+material_override = SubResource("HempCord")
+rotation = Vector3(0.22, 0, 0.08)
+
+[node name="DrainCap0" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-8.77, 0.003, 3.48)
+mesh = SubResource("BoxMesh_181")
+material_override = SubResource("WroughtIron")
+cast_shadow = 0
+
+[node name="DrainSlot0_0" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-8.97, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot0_1" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-8.87, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot0_2" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-8.77, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot0_3" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-8.67, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot0_4" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-8.57, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainCap1" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-4.36, 0.003, 3.48)
+mesh = SubResource("BoxMesh_181")
+material_override = SubResource("WroughtIron")
+cast_shadow = 0
+
+[node name="DrainSlot1_0" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-4.56, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot1_1" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-4.46, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot1_2" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-4.36, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot1_3" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-4.26, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot1_4" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-4.16, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainCap2" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-0.72, 0.003, 3.48)
+mesh = SubResource("BoxMesh_181")
+material_override = SubResource("WroughtIron")
+cast_shadow = 0
+
+[node name="DrainSlot2_0" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-0.92, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot2_1" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-0.82, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot2_2" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-0.72, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot2_3" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-0.62, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="DrainSlot2_4" type="MeshInstance3D" parent="RopeCourt"]
+position = Vector3(-0.52, 0.009, 3.48)
+mesh = SubResource("BoxMesh_182")
+material_override = SubResource("DeepWindow")
+cast_shadow = 0
+
+[node name="RiseToPostHouse" type="Node3D" parent="StampRoom"]
+
+
+[node name="RakingRampPlanks" type="MeshInstance3D" parent="StampRoom/RiseToPostHouse"]
+position = Vector3(3.54598, 0.446748, 0.5)
+mesh = SubResource("BoxMesh_183")
+material_override = SubResource("CrossSawnBridge")
+rotation = Vector3(0, 0, 0.291457)
+
+[node name="RakingQuayStringerA" type="MeshInstance3D" parent="StampRoom/RiseToPostHouse"]
+transform = Transform3D(0.281649, -0.959517, 0.000000, 0.959517, 0.281649, 0.000000, -0.000000, 0.000000, 1.000000, 3.520000, 0.470000, -0.820000)
+mesh = SubResource("BoxMesh_184")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RakingQuayStringerB" type="MeshInstance3D" parent="StampRoom/RiseToPostHouse"]
+transform = Transform3D(0.281649, -0.959517, 0.000000, 0.959517, 0.281649, 0.000000, -0.000000, 0.000000, 1.000000, 3.520000, 0.470000, 1.820000)
+mesh = SubResource("BoxMesh_184")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RampFootRail" type="MeshInstance3D" parent="StampRoom/RiseToPostHouse"]
+transform = Transform3D(0.110432, -0.993884, 0.000000, 0.993884, 0.110432, 0.000000, -0.000000, 0.000000, 1.000000, 2.210000, 0.530000, 1.840000)
+mesh = SubResource("BoxMesh_185")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RampRailSpindle0" type="MeshInstance3D" parent="StampRoom/RiseToPostHouse"]
+position = Vector3(1.52, 0.25, 1.84)
+mesh = SubResource("BoxMesh_186")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RampRailSpindle1" type="MeshInstance3D" parent="StampRoom/RiseToPostHouse"]
+position = Vector3(2.82, 0.34, 1.84)
+mesh = SubResource("BoxMesh_186")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RakingShoreCrib" type="MeshInstance3D" parent="StampRoom/RiseToPostHouse"]
+transform = Transform3D(0.644136, -0.764911, 0.000000, 0.764911, 0.644136, 0.000000, -0.000000, 0.000000, 1.000000, 4.135000, 0.070000, 1.760000)
+mesh = SubResource("BoxMesh_187")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortingFloorboards" type="MeshInstance3D" parent="StampRoom"]
+position = Vector3(7.27, 0.95, -1.575)
+mesh = SubResource("BoxMesh_188")
+material_override = SubResource("WornWorkerDeck")
+
+[node name="SaltStainedQuayPlinth" type="MeshInstance3D" parent="StampRoom"]
+position = Vector3(7.29, 0.09, -1.65)
+mesh = SubResource("BoxMesh_189")
+material_override = SubResource("SaltBrick")
+
+[node name="RaisedPierNose" type="MeshInstance3D" parent="StampRoom"]
+position = Vector3(7.29, 1.115, 1.8)
+mesh = SubResource("BoxMesh_190")
+material_override = SubResource("SplitAndBleached")
+
+[node name="CutawayPostHouse" type="Node3D" parent="StampRoom"]
+
+
+[node name="WestWall" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.52, 1.99, -2.7)
+mesh = SubResource("BoxMesh_191")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="WestWallCoving" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.52, 2.78, -2.7)
+mesh = SubResource("BoxMesh_192")
+material_override = SubResource("TideSoakedOak")
+
+[node name="WestWallKickRail" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.52, 1.35, -2.7)
+mesh = SubResource("BoxMesh_193")
+material_override = SubResource("ToolWornOak")
+
+[node name="BackWall" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.27, 2.02, -4.94)
+mesh = SubResource("BoxMesh_194")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="BackWallCoving" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.27, 2.84, -4.94)
+mesh = SubResource("BoxMesh_195")
+material_override = SubResource("TideSoakedOak")
+
+[node name="BackWallKickRail" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.27, 1.35, -4.94)
+mesh = SubResource("BoxMesh_196")
+material_override = SubResource("ToolWornOak")
+
+[node name="PocketWall" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.94, 1.98, -3.96)
+mesh = SubResource("BoxMesh_197")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="PocketWallCoving" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.94, 2.76, -3.96)
+mesh = SubResource("BoxMesh_198")
+material_override = SubResource("TideSoakedOak")
+
+[node name="PocketWallKickRail" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.94, 1.35, -3.96)
+mesh = SubResource("BoxMesh_199")
+material_override = SubResource("ToolWornOak")
+
+[node name="EastDoorJamb" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.96, 1.92, 0.43)
+mesh = SubResource("BoxMesh_200")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="EastDoorJambCoving" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.96, 2.64, 0.43)
+mesh = SubResource("BoxMesh_201")
+material_override = SubResource("TideSoakedOak")
+
+[node name="EastDoorJambKickRail" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.96, 1.35, 0.43)
+mesh = SubResource("BoxMesh_202")
+material_override = SubResource("ToolWornOak")
+
+[node name="BearingPostWest" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.54, 2.5, -4.88)
+mesh = SubResource("BoxMesh_203")
+material_override = SubResource("TideSoakedOak")
+
+[node name="BearingPostEast" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.91, 2.5, -4.88)
+mesh = SubResource("BoxMesh_203")
+material_override = SubResource("TideSoakedOak")
+
+[node name="UpperSortingScreen" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.26, 3.15, -4.94)
+mesh = SubResource("BoxMesh_204")
+material_override = SubResource("SaltBrick")
+
+[node name="OffsetPostalRoof" type="Node3D" parent="StampRoom/CutawayPostHouse"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/OffsetPostalRoof"]
+position = Vector3(7.245, 3.965, -4.74)
+mesh = SubResource("BoxMesh_205")
+material_override = SubResource("PrintedSlate")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/OffsetPostalRoof"]
+position = Vector3(7.245, 3.88, -5.68)
+mesh = SubResource("BoxMesh_206")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(-0.681606, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/OffsetPostalRoof"]
+position = Vector3(7.245, 4.365, -5.15)
+mesh = SubResource("BoxMesh_207")
+material_override = SubResource("RoofShadow")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/OffsetPostalRoof"]
+position = Vector3(7.245, 3.56, -4.33)
+mesh = SubResource("BoxMesh_208")
+material_override = SubResource("RoofShadow")
+
+[node name="PostalSlateLeanTo" type="Node3D" parent="StampRoom/CutawayPostHouse"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/PostalSlateLeanTo"]
+position = Vector3(9.57, 3.335, -5.05)
+mesh = SubResource("BoxMesh_209")
+material_override = SubResource("CopperOxideSlate")
+rotation = Vector3(0.507899, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/PostalSlateLeanTo"]
+position = Vector3(9.57, 3.4, -6.15)
+mesh = SubResource("BoxMesh_210")
+material_override = SubResource("PrintedSlate")
+rotation = Vector3(-0.383528, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/PostalSlateLeanTo"]
+position = Vector3(9.57, 3.685, -5.58)
+mesh = SubResource("BoxMesh_211")
+material_override = SubResource("PrintedSlate")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/PostalSlateLeanTo"]
+position = Vector3(9.57, 2.98, -4.52)
+mesh = SubResource("BoxMesh_212")
+material_override = SubResource("PrintedSlate")
+
+[node name="PostalFoldedSeam0" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.26, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="PostalFoldedSeam1" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.73, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="PostalFoldedSeam2" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(6.16, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="PostalFoldedSeam3" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(6.68, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="PostalFoldedSeam4" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.34, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="PostalFoldedSeam5" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.86, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="PostalFoldedSeam6" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.5, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="PostalFoldedSeam7" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(9.13, 4.043, -4.74)
+mesh = SubResource("BoxMesh_213")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.699517, 0, 0)
+
+[node name="ExposedRoofTail0" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(-0.000000, 0.965226, 0.261415, 0.000000, -0.261415, 0.965226, 1.000000, 0.000000, 0.000000, 5.310000, 3.595000, -4.360000)
+mesh = SubResource("BoxMesh_214")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ExposedRoofTail1" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(-0.000000, 0.955286, 0.295684, 0.000000, -0.295684, 0.955286, 1.000000, 0.000000, 0.000000, 5.860000, 3.595000, -4.390000)
+mesh = SubResource("BoxMesh_215")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ExposedRoofTail2" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(-0.000000, 0.940554, 0.339644, 0.000000, -0.339644, 0.940554, 1.000000, 0.000000, 0.000000, 6.390000, 3.595000, -4.420000)
+mesh = SubResource("BoxMesh_216")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ExposedRoofTail3" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(-0.000000, 0.965226, 0.261415, 0.000000, -0.261415, 0.965226, 1.000000, 0.000000, 0.000000, 7.310000, 3.595000, -4.360000)
+mesh = SubResource("BoxMesh_214")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ExposedRoofTail4" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(-0.000000, 0.955286, 0.295684, 0.000000, -0.295684, 0.955286, 1.000000, 0.000000, 0.000000, 8.030000, 3.595000, -4.390000)
+mesh = SubResource("BoxMesh_215")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ExposedRoofTail5" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(-0.000000, 0.940554, 0.339644, 0.000000, -0.339644, 0.940554, 1.000000, 0.000000, 0.000000, 8.830000, 3.595000, -4.420000)
+mesh = SubResource("BoxMesh_216")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ExposedRoofTail6" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(-0.000000, 0.965226, 0.261415, 0.000000, -0.261415, 0.965226, 1.000000, 0.000000, 0.000000, 9.270000, 3.595000, -4.360000)
+mesh = SubResource("BoxMesh_214")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RoofLanternTower" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.5, 4.34, -5.37)
+mesh = SubResource("BoxMesh_217")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="RoofLanternDarkWindow" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.5, 4.41, -4.982)
+mesh = SubResource("BoxMesh_218")
+material_override = SubResource("DeepWindow")
+
+[node name="LanternMullion0" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.29, 4.414, -4.952)
+mesh = SubResource("BoxMesh_219")
+material_override = SubResource("RoofShadow")
+
+[node name="LanternMullion1" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.5, 4.414, -4.952)
+mesh = SubResource("BoxMesh_219")
+material_override = SubResource("RoofShadow")
+
+[node name="LanternMullion2" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.71, 4.414, -4.952)
+mesh = SubResource("BoxMesh_219")
+material_override = SubResource("RoofShadow")
+
+[node name="RoofLanternCap" type="Node3D" parent="StampRoom/CutawayPostHouse"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/RoofLanternCap"]
+position = Vector3(8.505, 4.805, -5.125)
+mesh = SubResource("BoxMesh_220")
+material_override = SubResource("PrintedSlate")
+rotation = Vector3(0.632749, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/RoofLanternCap"]
+position = Vector3(8.505, 4.805, -5.625)
+mesh = SubResource("BoxMesh_221")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(-0.54042, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/RoofLanternCap"]
+position = Vector3(8.505, 5.025, -5.35)
+mesh = SubResource("BoxMesh_222")
+material_override = SubResource("RoofShadow")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse/RoofLanternCap"]
+position = Vector3(8.505, 4.58, -4.9)
+mesh = SubResource("BoxMesh_223")
+material_override = SubResource("RoofShadow")
+
+[node name="VentPipe" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+transform = Transform3D(0.999592, 0.028560, -0.000000, -0.028513, 0.997965, -0.057027, -0.001629, 0.057003, 0.998373, 5.730000, 4.380000, -5.450000)
+mesh = SubResource("BoxMesh_224")
+material_override = SubResource("WroughtIron")
+
+[node name="VentWeatherCap" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.72, 4.77, -5.47)
+mesh = SubResource("BoxMesh_225")
+material_override = SubResource("WroughtIron")
+
+[node name="PostalBoard" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(6.99, 3.04, -4.76)
+mesh = SubResource("BoxMesh_226")
+material_override = SubResource("TideSoakedOak")
+
+[node name="PostalBoardInk" type="Label3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(6.99, 3.043, -4.707)
+rotation = Vector3(0, 0, 0)
+font = ExtResource("print_font")
+text = "DEAD LETTERS"
+font_size = 61
+pixel_size = 0.003443
+modulate = Color(0.913725, 0.843137, 0.682353, 1)
+outline_size = 0
+shaded = false
+alpha_cut = 1
+
+[node name="SortingPigeonholeFrame" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.55, 2.35, -4.67)
+mesh = SubResource("BoxMesh_227")
+material_override = SubResource("TideSoakedOak")
+
+[node name="PigeonholeBacking" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.55, 2.35, -4.47)
+mesh = SubResource("BoxMesh_228")
+material_override = SubResource("WroughtIron")
+
+[node name="SortCompartmentDivider0" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(6.75, 2.34, -4.375)
+mesh = SubResource("BoxMesh_229")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortCompartmentDivider1" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.16, 2.34, -4.375)
+mesh = SubResource("BoxMesh_229")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortCompartmentDivider2" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.55, 2.34, -4.375)
+mesh = SubResource("BoxMesh_229")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortCompartmentDivider3" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.94, 2.34, -4.375)
+mesh = SubResource("BoxMesh_229")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortCompartmentDivider4" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.34, 2.34, -4.375)
+mesh = SubResource("BoxMesh_229")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortCompartmentShelf0" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.55, 2.06, -4.375)
+mesh = SubResource("BoxMesh_230")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortCompartmentShelf1" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.55, 2.35, -4.375)
+mesh = SubResource("BoxMesh_230")
+material_override = SubResource("ToolWornOak")
+
+[node name="SortCompartmentShelf2" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.55, 2.64, -4.375)
+mesh = SubResource("BoxMesh_230")
+material_override = SubResource("ToolWornOak")
+
+[node name="ReturnedLetter0" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(6.98, 2.403, -4.39)
+mesh = SubResource("BoxMesh_231")
+material_override = SubResource("PrinterPaper")
+rotation = Vector3(0, -0.08, 0)
+cast_shadow = 0
+
+[node name="ReturnedLetter1" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.28, 2.108, -4.39)
+mesh = SubResource("BoxMesh_231")
+material_override = SubResource("PrinterPaper")
+cast_shadow = 0
+
+[node name="ReturnedLetter2" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8, 2.403, -4.39)
+mesh = SubResource("BoxMesh_231")
+material_override = SubResource("PrinterPaper")
+rotation = Vector3(0, 0.08, 0)
+cast_shadow = 0
+
+[node name="ReturnedLetter3" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(8.15, 2.11, -4.39)
+mesh = SubResource("BoxMesh_231")
+material_override = SubResource("PrinterPaper")
+rotation = Vector3(0, 0.16, 0)
+cast_shadow = 0
+
+[node name="PostalCounterLedging" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(7.56, 1.71, -4.67)
+mesh = SubResource("BoxMesh_232")
+material_override = SubResource("SplitAndBleached")
+
+[node name="LetterSlotInWestWall" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.674, 2.17, -3.35)
+mesh = SubResource("BoxMesh_233")
+material_override = SubResource("DeepWindow")
+
+[node name="LetterSlotSill" type="MeshInstance3D" parent="StampRoom/CutawayPostHouse"]
+position = Vector3(5.699, 2.045, -3.35)
+mesh = SubResource("BoxMesh_234")
+material_override = SubResource("SplitAndBleached")
+
+[node name="SortingRoomPostalCrate" parent="StampRoom/CutawayPostHouse" instance=ExtResource("wood_box")]
+position = Vector3(8.61, 1.2, -4.63)
+rotation = Vector3(0, 0.13, 0)
+scale = Vector3(0.27, 0.25, 0.24)
+
+[node name="SpanPlanksAcrossJoists" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(12.035, 0.95, -2)
+mesh = SubResource("BoxMesh_235")
+material_override = SubResource("CrossSawnBridge")
+
+[node name="WatchWalkways" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(14.25, 0.95, -5.5)
+mesh = SubResource("BoxMesh_236")
+material_override = SubResource("WatchGalleryBoards")
+
+[node name="WatchReturnApron" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(17.525, 0.95, -4.16)
+mesh = SubResource("BoxMesh_237")
+material_override = SubResource("WatchGalleryBoards")
+
+[node name="InnerBridgeRail" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(12.07, 1.6, -3.06)
+mesh = SubResource("BoxMesh_238")
+material_override = SubResource("TideSoakedOak")
+
+[node name="RailTaperedStandard0" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(9.23, 1.39, -3.06)
+mesh = SubResource("BoxMesh_239")
+material_override = SubResource("ToolWornOak")
+
+[node name="RailTaperedStandard1" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(10.63, 1.39, -3.06)
+mesh = SubResource("BoxMesh_239")
+material_override = SubResource("ToolWornOak")
+
+[node name="RailTaperedStandard2" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(12.02, 1.39, -3.06)
+mesh = SubResource("BoxMesh_239")
+material_override = SubResource("ToolWornOak")
+
+[node name="RailTaperedStandard3" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(13.49, 1.39, -3.06)
+mesh = SubResource("BoxMesh_239")
+material_override = SubResource("ToolWornOak")
+
+[node name="RailTaperedStandard4" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(14.91, 1.39, -3.06)
+mesh = SubResource("BoxMesh_239")
+material_override = SubResource("ToolWornOak")
+
+[node name="SpanOuterBeam" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(12.04, 0.825, -0.92)
+mesh = SubResource("BoxMesh_240")
+material_override = SubResource("CrackedBlack")
+
+[node name="ChamferedSpanNose" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(12.04, 1.155, -0.89)
+mesh = SubResource("BoxMesh_241")
+material_override = SubResource("SplitAndBleached")
+
+[node name="SpanOakTrestle0" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.995249, -0.097361, 0.000000, 0.097219, 0.993796, -0.054011, 0.005259, 0.053754, 0.998540, 9.580000, -0.120000, -1.180000)
+mesh = SubResource("BoxMesh_242")
+material_override = SubResource("TideSoakedOak")
+
+[node name="TrestleBackPile0" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.996241, 0.086630, -0.000000, -0.086565, 0.995503, 0.038474, 0.003333, -0.038329, 0.999260, 9.760000, -0.195000, -2.770000)
+mesh = SubResource("BoxMesh_243")
+material_override = SubResource("TideSoakedOak")
+
+[node name="SpanShoeBrace0" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.665309, 0.746568, 0.000000, -0.746568, 0.665309, 9.670000, 0.065000, -1.985000)
+mesh = SubResource("BoxMesh_244")
+material_override = SubResource("ToolWornOak")
+
+[node name="SpanEndGrain0" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(9.67, 0.79, -0.8)
+mesh = SubResource("BoxMesh_245")
+material_override = SubResource("SplitAndBleached")
+
+[node name="SpanOakTrestle1" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.990896, 0.134633, -0.000000, -0.134438, 0.989462, -0.053775, -0.007240, 0.053286, 0.998553, 11.755000, -0.120000, -1.180000)
+mesh = SubResource("BoxMesh_246")
+material_override = SubResource("TideSoakedOak")
+
+[node name="TrestleBackPile1" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.992786, -0.119902, 0.000000, 0.119814, 0.992056, 0.038340, -0.004597, -0.038064, 0.999265, 11.505000, -0.195000, -2.770000)
+mesh = SubResource("BoxMesh_247")
+material_override = SubResource("TideSoakedOak")
+
+[node name="SpanShoeBrace1" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.665309, 0.746568, 0.000000, -0.746568, 0.665309, 11.630000, 0.065000, -1.985000)
+mesh = SubResource("BoxMesh_244")
+material_override = SubResource("ToolWornOak")
+
+[node name="SpanEndGrain1" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(11.63, 0.79, -0.8)
+mesh = SubResource("BoxMesh_245")
+material_override = SubResource("SplitAndBleached")
+
+[node name="SpanOakTrestle2" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.997118, -0.075868, 0.000000, 0.075757, 0.995657, -0.054112, 0.004105, 0.053956, 0.998535, 13.530000, -0.120000, -1.180000)
+mesh = SubResource("BoxMesh_248")
+material_override = SubResource("TideSoakedOak")
+
+[node name="TrestleBackPile2" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.997721, 0.067479, -0.000000, -0.067429, 0.996980, 0.038531, 0.002600, -0.038443, 0.999257, 13.670000, -0.195000, -2.770000)
+mesh = SubResource("BoxMesh_249")
+material_override = SubResource("TideSoakedOak")
+
+[node name="SpanShoeBrace2" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.665309, 0.746568, 0.000000, -0.746568, 0.665309, 13.600000, 0.065000, -1.985000)
+mesh = SubResource("BoxMesh_244")
+material_override = SubResource("ToolWornOak")
+
+[node name="SpanEndGrain2" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(13.6, 0.79, -0.8)
+mesh = SubResource("BoxMesh_245")
+material_override = SubResource("SplitAndBleached")
+
+[node name="SpanOakTrestle3" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.993550, 0.113394, -0.000000, -0.113229, 0.992105, -0.053919, -0.006114, 0.053571, 0.998545, 14.885000, -0.120000, -1.180000)
+mesh = SubResource("BoxMesh_250")
+material_override = SubResource("TideSoakedOak")
+
+[node name="TrestleBackPile3" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.994893, -0.100931, 0.000000, 0.100857, 0.994159, 0.038422, -0.003878, -0.038225, 0.999262, 14.675000, -0.195000, -2.770000)
+mesh = SubResource("BoxMesh_251")
+material_override = SubResource("TideSoakedOak")
+
+[node name="SpanShoeBrace3" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.665309, 0.746568, 0.000000, -0.746568, 0.665309, 14.780000, 0.065000, -1.985000)
+mesh = SubResource("BoxMesh_244")
+material_override = SubResource("ToolWornOak")
+
+[node name="SpanEndGrain3" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(14.78, 0.79, -0.8)
+mesh = SubResource("BoxMesh_245")
+material_override = SubResource("SplitAndBleached")
+
+[node name="SpanKeelBraceWest" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.538155, -0.842846, 0.000000, 0.842839, 0.538151, 0.003957, -0.003335, -0.002129, 0.999992, 10.615000, 0.050000, -1.035000)
+mesh = SubResource("BoxMesh_252")
+material_override = SubResource("ToolWornOak")
+
+[node name="SpanKeelBraceEast" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.538155, -0.842846, 0.000000, 0.842839, 0.538151, 0.003957, -0.003335, -0.002129, 0.999992, 12.635000, 0.050000, -1.035000)
+mesh = SubResource("BoxMesh_252")
+material_override = SubResource("ToolWornOak")
+
+[node name="WatchOuterPile0" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(10.36, -0.03, -4.47)
+mesh = SubResource("BoxMesh_253")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchInnerPile0" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(10.36, -0.06, -6.55)
+mesh = SubResource("BoxMesh_254")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchOuterPile1" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(12.54, -0.03, -4.47)
+mesh = SubResource("BoxMesh_253")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchInnerPile1" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(12.54, -0.06, -6.55)
+mesh = SubResource("BoxMesh_254")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchOuterPile2" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(14.56, -0.03, -4.47)
+mesh = SubResource("BoxMesh_253")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchInnerPile2" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(14.56, -0.06, -6.55)
+mesh = SubResource("BoxMesh_254")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchOuterPile3" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(17.67, -0.03, -4.47)
+mesh = SubResource("BoxMesh_253")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchInnerPile3" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(17.67, -0.06, -6.55)
+mesh = SubResource("BoxMesh_254")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchNorthStringer" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(14.25, 0.84, -6.6)
+mesh = SubResource("BoxMesh_255")
+material_override = SubResource("ToolWornOak")
+
+[node name="WatchSouthStringer" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(14.25, 0.86, -4.4)
+mesh = SubResource("BoxMesh_255")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="CutwaterDiagonal" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.440203, -0.897898, 0.000000, 0.897898, 0.440203, 0.000000, -0.000000, 0.000000, 1.000000, 11.640000, 0.075000, -4.440000)
+mesh = SubResource("BoxMesh_256")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="WatchMast" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.999509, -0.031333, 0.000000, 0.031332, 0.999489, -0.006266, 0.000196, 0.006263, 0.999980, 15.050000, 1.915000, -6.570000)
+mesh = SubResource("BoxMesh_257")
+material_override = SubResource("CrackedBlack")
+
+[node name="WatchMastGaff" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(-0.092623, -0.995701, 0.000000, 0.990339, -0.092125, 0.103640, -0.103195, 0.009599, 0.994615, 15.960000, 3.360000, -6.490000)
+mesh = SubResource("BoxMesh_258")
+material_override = SubResource("CrackedBlack")
+
+[node name="WatchMastKnee" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(0.517116, -0.855916, 0.000000, 0.855610, 0.516931, 0.026738, -0.022885, -0.013827, 0.999642, 15.550000, 3.050000, -6.555000)
+mesh = SubResource("BoxMesh_259")
+material_override = SubResource("ToolWornOak")
+
+[node name="WatchSignalHalyard" type="MeshInstance3D" parent="CableBridge"]
+transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, -0.988372, 0.152057, 0.000000, 0.152057, 0.988372, 16.580000, 2.370000, -6.300000)
+mesh = SubResource("BoxMesh_260")
+material_override = SubResource("TarredRigging")
+
+[node name="WindTornQuayFlag" type="MeshInstance3D" parent="CableBridge"]
+position = Vector3(16.16, 3.24, -6.49)
+mesh = ExtResource("custom_4")
+material_override = SubResource("SaltedCanvas")
+rotation = Vector3(0, -0.14, 0)
+
+[node name="DispatcherDeck" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(17.5, 0.95, -1)
+mesh = SubResource("BoxMesh_261")
+material_override = SubResource("WornWorkerDeck")
+
+[node name="DispatchOuterPlinth" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(17.5, 0.07, 0.82)
+mesh = SubResource("BoxMesh_262")
+material_override = SubResource("SaltBrick")
+
+[node name="DispatchSeaNose" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(17.5, 1.13, 1.96)
+mesh = SubResource("BoxMesh_263")
+material_override = SubResource("SplitAndBleached")
+
+[node name="DispatchSillRight" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.94, 1.07, -1)
+mesh = SubResource("BoxMesh_264")
+material_override = SubResource("ToolWornOak")
+
+[node name="DispatchCover" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(15.71, 1.79, -3.63)
+mesh = SubResource("BoxMesh_265")
+material_override = SubResource("SaltBrick")
+
+[node name="DispatchCoverCapping" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(15.71, 2.395, -3.63)
+mesh = SubResource("BoxMesh_266")
+material_override = SubResource("ToolWornOak")
+
+[node name="DispatchCoverFreshPaint" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(15.73, 2.11, -3.443)
+mesh = SubResource("BoxMesh_267")
+material_override = SubResource("WhitewashedSill")
+
+[node name="HarborTrafficPost" type="Label3D" parent="Dispatch"]
+position = Vector3(15.73, 2.11, -3.421)
+rotation = Vector3(0, 0, 0)
+font = ExtResource("print_font")
+text = "OUTWARD"
+font_size = 61
+pixel_size = 0.002459
+modulate = Color(0.250980, 0.239216, 0.207843, 1)
+outline_size = 0
+shaded = false
+alpha_cut = 1
+
+[node name="DispatchFairlead0" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(15.33, 1.37, 1.7)
+mesh = SubResource("CylinderMesh_268")
+material_override = SubResource("WroughtIron")
+
+[node name="DispatchFairleadHead0" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(15.33, 1.56, 1.7)
+mesh = SubResource("CylinderMesh_269")
+material_override = SubResource("ToolWornOak")
+
+[node name="DispatchFairlead1" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.68, 1.37, 1.7)
+mesh = SubResource("CylinderMesh_268")
+material_override = SubResource("WroughtIron")
+
+[node name="DispatchFairleadHead1" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.68, 1.56, 1.7)
+mesh = SubResource("CylinderMesh_269")
+material_override = SubResource("ToolWornOak")
+
+[node name="DispatchFairlead2" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.68, 1.37, -3.52)
+mesh = SubResource("CylinderMesh_268")
+material_override = SubResource("WroughtIron")
+
+[node name="DispatchFairleadHead2" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.68, 1.56, -3.52)
+mesh = SubResource("CylinderMesh_269")
+material_override = SubResource("ToolWornOak")
+
+[node name="SenderPostHeavyHeel" type="MeshInstance3D" parent="Dispatch"]
+transform = Transform3D(0.950092, 0.311970, -0.000000, -0.311550, 0.948810, -0.051925, -0.016199, 0.049333, 0.998651, 18.900000, 1.310000, 1.660000)
+mesh = SubResource("BoxMesh_270")
+material_override = SubResource("CrackedBlack")
+
+[node name="GantryEastKnee" type="MeshInstance3D" parent="Dispatch"]
+transform = Transform3D(0.853282, 0.521450, -0.000000, -0.521441, 0.853267, 0.005925, 0.003090, -0.005056, 0.999982, 18.750000, 1.910000, 1.545000)
+mesh = SubResource("BoxMesh_271")
+material_override = SubResource("TideSoakedOak")
+
+[node name="GantryBracket" type="MeshInstance3D" parent="Dispatch"]
+transform = Transform3D(0.242536, -0.970143, 0.000000, 0.966988, 0.241747, -0.080582, 0.078176, 0.019544, 0.996748, 18.740000, 3.380000, 1.540000)
+mesh = SubResource("BoxMesh_272")
+material_override = SubResource("ToolWornOak")
+
+[node name="SenderEndCap" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.24, 3.515, 1.5)
+mesh = SubResource("CylinderMesh_273")
+material_override = SubResource("SplitAndBleached")
+rotation = Vector3(0, 0, 1.570796)
+
+[node name="WearAtSenderFoot" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(18.36, 1.208, 1.45)
+mesh = SubResource("BoxMesh_274")
+material_override = SubResource("SplitAndBleached")
+cast_shadow = 0
+
+[node name="StayFootStrap" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.23, 1.29, 1.56)
+mesh = SubResource("BoxMesh_275")
+material_override = SubResource("WroughtIron")
+
+[node name="MailSackCrate" parent="Dispatch" instance=ExtResource("wood_box")]
+position = Vector3(19.25, 1.2, -2.45)
+rotation = Vector3(0, 0.18, 0)
+scale = Vector3(0.29, 0.24, 0.26)
+
+[node name="StackedPaperSack0" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(18.87, 1.34, -2.76)
+mesh = SubResource("BoxMesh_276")
+material_override = SubResource("SaltedCanvas")
+rotation = Vector3(0, 0.47, 0.13)
+
+[node name="StackedPaperSack1" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(19.02, 1.34, -2.49)
+mesh = SubResource("BoxMesh_276")
+material_override = SubResource("SaltedCanvas")
+rotation = Vector3(0, 0.17, 0.13)
+
+[node name="SlackRemainder" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(18.61, 1.25, -2.48)
+mesh = SubResource("TorusMesh_277")
+material_override = SubResource("HempCord")
+rotation = Vector3(0.07, 0, 0.07)
+
+[node name="KitReceivingDeck" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.4, 0.56, 8.35)
+mesh = SubResource("BoxMesh_278")
+material_override = SubResource("CrossSawnBridge")
+
+[node name="ReceiverTidePile0" type="MeshInstance3D" parent="OppositePier"]
+transform = Transform3D(0.999003, -0.044648, 0.000000, 0.044637, 0.998754, 0.022319, -0.000996, -0.022296, 0.999751, 19.600000, -0.135000, 7.160000)
+mesh = SubResource("BoxMesh_279")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ReceiverTidePile1" type="MeshInstance3D" parent="OppositePier"]
+transform = Transform3D(0.999003, -0.044648, 0.000000, 0.044637, 0.998754, 0.022319, -0.000996, -0.022296, 0.999751, 19.670000, -0.135000, 9.700000)
+mesh = SubResource("BoxMesh_279")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ReceiverTidePile2" type="MeshInstance3D" parent="OppositePier"]
+transform = Transform3D(0.999003, -0.044648, 0.000000, 0.044637, 0.998754, 0.022319, -0.000996, -0.022296, 0.999751, 22.870000, -0.135000, 9.630000)
+mesh = SubResource("BoxMesh_279")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ReceiverTidePile3" type="MeshInstance3D" parent="OppositePier"]
+transform = Transform3D(0.999003, -0.044648, 0.000000, 0.044637, 0.998754, 0.022319, -0.000996, -0.022296, 0.999751, 23.100000, -0.135000, 7.210000)
+mesh = SubResource("BoxMesh_279")
+material_override = SubResource("TideSoakedOak")
+
+[node name="ReceivingQuayFace" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.4, 0.57, 9.9)
+mesh = SubResource("BoxMesh_280")
+material_override = SubResource("ToolWornOak")
+
+[node name="ReceivingQuayNose" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.41, 0.71, 9.88)
+mesh = SubResource("BoxMesh_281")
+material_override = SubResource("SplitAndBleached")
+
+[node name="ReceiverMasonryFoot" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.43, 0.45, 9.23)
+mesh = SubResource("BoxMesh_282")
+material_override = SubResource("SaltBrick")
+
+[node name="QuayFacadeWestPier" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(20.52, 1.86, 9.12)
+mesh = SubResource("BoxMesh_283")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="QuayFacadeEastPier" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(22.14, 1.86, 9.12)
+mesh = SubResource("BoxMesh_284")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="AnswerWindowLowerWall" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.22, 1.51, 9.12)
+mesh = SubResource("BoxMesh_285")
+material_override = SubResource("WeatheredPlaster")
+
+[node name="AnswerWindowRecess" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.2, 2.42, 9.288)
+mesh = SubResource("BoxMesh_286")
+material_override = SubResource("DeepWindow")
+
+[node name="AnswerWindowLintel" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.2, 2.65, 9.28)
+mesh = SubResource("BoxMesh_287")
+material_override = SubResource("CrackedBlack")
+
+[node name="AnswerWindowSill" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.2, 2.18, 9.31)
+mesh = SubResource("BoxMesh_288")
+material_override = SubResource("SplitAndBleached")
+
+[node name="AnswerWindowJamb0" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(20.73, 2.415, 9.29)
+mesh = SubResource("BoxMesh_289")
+material_override = SubResource("CrackedBlack")
+
+[node name="AnswerWindowJamb1" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.67, 2.415, 9.29)
+mesh = SubResource("BoxMesh_289")
+material_override = SubResource("CrackedBlack")
+
+[node name="ReceiverLintelBeam" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.44, 2.79, 9.09)
+mesh = SubResource("BoxMesh_290")
+material_override = SubResource("ToolWornOak")
+
+[node name="ReceiverBackWall" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(22.46, 1.68, 8.72)
+mesh = SubResource("BoxMesh_291")
+material_override = SubResource("SaltBrick")
+
+[node name="ReceiverSkewSlate" type="Node3D" parent="OppositePier"]
+
+
+[node name="WaterFacingPitch" type="MeshInstance3D" parent="OppositePier/ReceiverSkewSlate"]
+position = Vector3(21.415, 3.165, 9.35)
+mesh = SubResource("BoxMesh_292")
+material_override = SubResource("PrintedSlate")
+rotation = Vector3(0.686818, 0, 0)
+
+[node name="BackPitch" type="MeshInstance3D" parent="OppositePier/ReceiverSkewSlate"]
+position = Vector3(21.415, 3.125, 8.855)
+mesh = SubResource("BoxMesh_293")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(-0.785398, 0, 0)
+
+[node name="RidgeCap" type="MeshInstance3D" parent="OppositePier/ReceiverSkewSlate"]
+position = Vector3(21.415, 3.425, 9.1)
+mesh = SubResource("BoxMesh_294")
+material_override = SubResource("RoofShadow")
+
+[node name="WaterFacingFascia" type="MeshInstance3D" parent="OppositePier/ReceiverSkewSlate"]
+position = Vector3(21.415, 2.9, 9.6)
+mesh = SubResource("BoxMesh_295")
+material_override = SubResource("RoofShadow")
+
+[node name="ReceiverRoofSeam0" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(20.24, 3.243, 9.35)
+mesh = SubResource("BoxMesh_296")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.686818, 0, 0)
+
+[node name="ReceiverRoofSeam1" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(20.78, 3.243, 9.35)
+mesh = SubResource("BoxMesh_296")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.686818, 0, 0)
+
+[node name="ReceiverRoofSeam2" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.34, 3.243, 9.35)
+mesh = SubResource("BoxMesh_296")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.686818, 0, 0)
+
+[node name="ReceiverRoofSeam3" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(21.97, 3.243, 9.35)
+mesh = SubResource("BoxMesh_296")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.686818, 0, 0)
+
+[node name="ReceiverRoofSeam4" type="MeshInstance3D" parent="OppositePier"]
+position = Vector3(22.54, 3.243, 9.35)
+mesh = SubResource("BoxMesh_296")
+material_override = SubResource("RoofShadow")
+rotation = Vector3(0.686818, 0, 0)
+
+[node name="ReceiverPulleyHeel" type="MeshInstance3D" parent="OppositePier"]
+transform = Transform3D(0.999491, 0.031899, -0.000000, -0.029738, 0.931778, -0.361808, -0.011541, 0.361623, 0.932253, 21.520000, 1.720000, 8.645000)
+mesh = SubResource("BoxMesh_297")
+material_override = SubResource("ToolWornOak")
+
+[node name="ReceiverLoadKnee" type="MeshInstance3D" parent="OppositePier"]
+transform = Transform3D(0.896975, 0.442081, -0.000000, -0.421006, 0.854215, -0.305077, -0.134868, 0.273646, 0.952328, 21.835000, 1.480000, 8.610000)
+mesh = SubResource("BoxMesh_298")
+material_override = SubResource("TideSoakedOak")
+
+[node name="KitCanvasDispatchCrate" parent="OppositePier" instance=ExtResource("wood_box")]
+position = Vector3(22.86, 0.75, 8.03)
+rotation = Vector3(0, 0.11, 0)
+scale = Vector3(0.25, 0.26, 0.24)
+
+[node name="ReceiverLanternReflection" type="MeshInstance3D" parent="HarborWater"]
+position = Vector3(21.33, -0.867, 10.14)
+mesh = SubResource("BoxMesh_299")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="ReceiverLanternReflectionTip" type="MeshInstance3D" parent="HarborWater"]
+position = Vector3(21.68, -0.867, 10.43)
+mesh = SubResource("BoxMesh_300")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[node name="ReceiverLanternReflectionEnd" type="MeshInstance3D" parent="HarborWater"]
+position = Vector3(21.47, -0.867, 10.7)
+mesh = SubResource("BoxMesh_301")
+material_override = SubResource("DistantTrim")
+cast_shadow = 0
+
+[editable path="InlandBorough/StoneWarehouseFromBoroughLibrary"]
