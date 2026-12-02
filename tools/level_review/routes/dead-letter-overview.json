@@ -1,0 +1,8 @@
+{
+  "scene": "res://Levels/DeadLetterLift.tscn",
+  "steps": [
+    {"name":"Warm the scene and player camera","wait":45,"capture":"01-landfall"},
+    {"name":"Map the landfall, court, service bridge and dispatch","overview":{"name":"00-full-overview","eye":[4,53,32],"look":[2,0,0],"size":36,"hide":["HUD"]}},
+    {"name":"Sample ordinary gameplay draw cost","profile":90}
+  ]
+}

@@ -1,0 +1,1267 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Levels/DeadLetterLift/lift.gd" id="lift"]
+[ext_resource type="Script" path="res://Levels/DeadLetterLift/rook.gd" id="rook"]
+[ext_resource type="PackedScene" path="res://scenes/Player_v2.tscn" id="player"]
+[ext_resource type="Script" path="res://Levels/DeadLetterLift/watch.gd" id="guard"]
+[ext_resource type="PackedScene" path="res://Modules/Gameplay/LastBarrel/quay_hound.tscn" id="hound"]
+[ext_resource type="PackedScene" path="res://Modules/Gameplay/LastBarrel/quay_mouse.tscn" id="mouse"]
+[ext_resource type="Script" path="res://scripts/stealth_exposure_sensor.gd" id="exposure"]
+[ext_resource type="PackedScene" path="res://Mesh/MidnightExchange/Crank.glb" id="crank"]
+[ext_resource type="PackedScene" path="res://UI/alert_eye.tscn" id="eye"]
+[ext_resource type="FontFile" path="res://UI/Fonts/QuayBlockPrint-Regular.ttf" id="font"]
+[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/press.wav" id="press_audio"]
+[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/cable.wav" id="cable_audio"]
+[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/answer.wav" id="answer_audio"]
+[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/harbor.wav" id="harbor_audio"]
+
+[sub_resource type="StandardMaterial3D" id="Stone"]
+albedo_color = Color(0.40784, 0.39216, 0.33725, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.45882, 0.41961, 0.33725, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Shelter"]
+albedo_color = Color(0.25490, 0.25098, 0.22745, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Rope"]
+albedo_color = Color(0.28627, 0.27451, 0.23922, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Endgrain"]
+albedo_color = Color(0.54118, 0.47843, 0.38431, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.16471, 0.16471, 0.15686, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.62745, 0.51765, 0.31373, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.90196, 0.85098, 0.68235, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="SealInk"]
+albedo_color = Color(0.45098, 0.26275, 0.23137, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Water"]
+albedo_color = Color(0.34118, 0.35686, 0.32549, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Cable"]
+albedo_color = Color(0.18039, 0.18039, 0.16078, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Lamp"]
+albedo_color = Color(0.95686, 0.86275, 0.65882, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="FarDeck"]
+albedo_color = Color(0.32157, 0.32941, 0.28627, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="FarWall"]
+albedo_color = Color(0.23529, 0.25098, 0.22353, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="WindowDark"]
+albedo_color = Color(0.13333, 0.14510, 0.12157, 1)
+roughness = 1.0
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.73333, 0.70196, 0.59216, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72157, 0.78039, 0.81176, 1)
+ambient_light_energy = 0.44
+
+[sub_resource type="NavigationMesh" id="Navigation"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 1.5
+agent_radius = 0.25
+agent_max_climb = 0.25
+
+[sub_resource type="BoxMesh" id="Mesh_BlockoutWater"]
+material = SubResource("Water")
+size = Vector3(85, 0.1, 77)
+
+[sub_resource type="BoxMesh" id="Mesh_Landfall"]
+material = SubResource("Stone")
+size = Vector3(9.05, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="Shape_Landfall"]
+size = Vector3(9.05, 0.5, 5)
+
+[sub_resource type="BoxMesh" id="Mesh_RopeCourt"]
+material = SubResource("Stone")
+size = Vector3(13, 0.5, 8)
+
+[sub_resource type="BoxShape3D" id="Shape_RopeCourt"]
+size = Vector3(13, 0.5, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_ShelteredTurn"]
+material = SubResource("Stone")
+size = Vector3(1.8, 0.5, 3.77)
+
+[sub_resource type="BoxShape3D" id="Shape_ShelteredTurn"]
+size = Vector3(1.8, 0.5, 3.77)
+
+[sub_resource type="BoxMesh" id="Mesh_Ramp"]
+material = SubResource("Deck")
+size = Vector3(4.17612, 0.32, 2.7)
+
+[sub_resource type="BoxShape3D" id="Shape_Ramp"]
+size = Vector3(4.17612, 0.32, 2.7)
+
+[sub_resource type="BoxMesh" id="Mesh_StampRoom"]
+material = SubResource("Deck")
+size = Vector3(3.6, 0.5, 6.85)
+
+[sub_resource type="BoxShape3D" id="Shape_StampRoom"]
+size = Vector3(3.6, 0.5, 6.85)
+
+[sub_resource type="BoxMesh" id="Mesh_ServiceBridge"]
+material = SubResource("Deck")
+size = Vector3(6.01, 0.5, 2.24)
+
+[sub_resource type="BoxShape3D" id="Shape_ServiceBridge"]
+size = Vector3(6.01, 0.5, 2.24)
+
+[sub_resource type="BoxMesh" id="Mesh_DispatchLanding"]
+material = SubResource("Deck")
+size = Vector3(5, 0.5, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_DispatchLanding"]
+size = Vector3(5, 0.5, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_WatchGallery"]
+material = SubResource("Deck")
+size = Vector3(8.5, 0.5, 2.3)
+
+[sub_resource type="BoxShape3D" id="Shape_WatchGallery"]
+size = Vector3(8.5, 0.5, 2.3)
+
+[sub_resource type="BoxMesh" id="Mesh_GalleryReturn"]
+material = SubResource("Deck")
+size = Vector3(1.95, 0.5, 0.42)
+
+[sub_resource type="BoxShape3D" id="Shape_GalleryReturn"]
+size = Vector3(1.95, 0.5, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_LandfallRetainingWall"]
+material = SubResource("Shelter")
+size = Vector3(8.05, 1.24, 0.24)
+
+[sub_resource type="BoxShape3D" id="Shape_LandfallRetainingWall"]
+size = Vector3(8.05, 1.24, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_InlandTurnScreen"]
+material = SubResource("Rope")
+size = Vector3(0.22, 1.24, 1.4)
+
+[sub_resource type="BoxShape3D" id="Shape_InlandTurnScreen"]
+size = Vector3(0.22, 1.24, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_ThresholdScreen"]
+material = SubResource("Rope")
+size = Vector3(0.55, 1.36, 1.63)
+
+[sub_resource type="BoxShape3D" id="Shape_ThresholdScreen"]
+size = Vector3(0.55, 1.36, 1.63)
+
+[sub_resource type="BoxMesh" id="Mesh_DryingFrameWest"]
+material = SubResource("Rope")
+size = Vector3(3.1, 1.56, 0.58)
+
+[sub_resource type="BoxShape3D" id="Shape_DryingFrameWest"]
+size = Vector3(3.1, 1.56, 0.58)
+
+[sub_resource type="BoxMesh" id="Mesh_DryingFrameEast"]
+material = SubResource("Rope")
+size = Vector3(3.52, 1.46, 0.58)
+
+[sub_resource type="BoxShape3D" id="Shape_DryingFrameEast"]
+size = Vector3(3.52, 1.46, 0.58)
+
+[sub_resource type="BoxMesh" id="Mesh_CoilingBin"]
+material = SubResource("Rope")
+size = Vector3(0.63, 0.92, 1.03)
+
+[sub_resource type="BoxShape3D" id="Shape_CoilingBin"]
+size = Vector3(0.63, 0.92, 1.03)
+
+[sub_resource type="BoxMesh" id="Mesh_InlandRetainingWall"]
+material = SubResource("Shelter")
+size = Vector3(13, 1.44, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_InlandRetainingWall"]
+size = Vector3(13, 1.44, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_StampWestWall"]
+material = SubResource("Shelter")
+size = Vector3(0.28, 1.58, 4.6)
+
+[sub_resource type="BoxShape3D" id="Shape_StampWestWall"]
+size = Vector3(0.28, 1.58, 4.6)
+
+[sub_resource type="BoxMesh" id="Mesh_StampBackWall"]
+material = SubResource("Shelter")
+size = Vector3(3.61, 1.64, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_StampBackWall"]
+size = Vector3(3.61, 1.64, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_BridgePocketWall"]
+material = SubResource("Shelter")
+size = Vector3(0.26, 1.56, 1.86)
+
+[sub_resource type="BoxShape3D" id="Shape_BridgePocketWall"]
+size = Vector3(0.26, 1.56, 1.86)
+
+[sub_resource type="BoxMesh" id="Mesh_StampEastPier"]
+material = SubResource("Shelter")
+size = Vector3(0.29, 1.44, 2.51)
+
+[sub_resource type="BoxShape3D" id="Shape_StampEastPier"]
+size = Vector3(0.29, 1.44, 2.51)
+
+[sub_resource type="BoxMesh" id="Mesh_BridgeNorthRail"]
+material = SubResource("Iron")
+size = Vector3(5.8, 0.42, 0.12)
+
+[sub_resource type="BoxShape3D" id="Shape_BridgeNorthRail"]
+size = Vector3(5.8, 0.42, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_LandingScreen"]
+material = SubResource("Shelter")
+size = Vector3(1.38, 1.18, 0.33)
+
+[sub_resource type="BoxShape3D" id="Shape_LandingScreen"]
+size = Vector3(1.38, 1.18, 0.33)
+
+[sub_resource type="BoxMesh" id="Mesh_RampFootRailing"]
+material = SubResource("Shelter")
+size = Vector3(1.45, 0.56, 0.12)
+
+[sub_resource type="BoxShape3D" id="Shape_RampFootRailing"]
+size = Vector3(1.45, 0.56, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_PressPlinth"]
+material = SubResource("Iron")
+size = Vector3(1.12, 0.72, 0.66)
+
+[sub_resource type="BoxShape3D" id="Shape_PressPlinth"]
+size = Vector3(1.12, 0.72, 0.66)
+
+[sub_resource type="BoxMesh" id="Mesh_PressBed"]
+material = SubResource("Brass")
+size = Vector3(1.04, 0.13, 0.66)
+
+[sub_resource type="BoxMesh" id="Mesh_PressUpright"]
+material = SubResource("Iron")
+size = Vector3(0.17, 0.6, 0.23)
+
+[sub_resource type="BoxMesh" id="Mesh_PressYoke"]
+material = SubResource("Iron")
+size = Vector3(0.65, 0.14, 0.22)
+
+[sub_resource type="CylinderMesh" id="Mesh_PressDie"]
+material = SubResource("Brass")
+top_radius = 0.105
+bottom_radius = 0.105
+height = 0.32
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_ArmHandle"]
+material = SubResource("Iron")
+size = Vector3(0.68, 0.073, 0.078)
+
+[sub_resource type="BoxMesh" id="Mesh_ArmGrip"]
+material = SubResource("Endgrain")
+size = Vector3(0.19, 0.092, 0.096)
+
+[sub_resource type="BoxMesh" id="Mesh_DispatchPaper"]
+material = SubResource("Paper")
+size = Vector3(0.37, 0.015, 0.27)
+
+[sub_resource type="CylinderMesh" id="Mesh_SealImpression"]
+material = SubResource("SealInk")
+top_radius = 0.073
+bottom_radius = 0.073
+height = 0.012
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_PressLampHousing"]
+material = SubResource("Iron")
+size = Vector3(0.33, 0.15, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_PressLampGlass"]
+material = SubResource("Lamp")
+size = Vector3(0.24, 0.06, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_WindlassStand"]
+material = SubResource("Iron")
+size = Vector3(0.72, 0.78, 0.55)
+
+[sub_resource type="BoxShape3D" id="Shape_WindlassStand"]
+size = Vector3(0.72, 0.78, 0.55)
+
+[sub_resource type="BoxMesh" id="Mesh_DispatchLampShade"]
+material = SubResource("Iron")
+size = Vector3(0.37, 0.17, 0.33)
+
+[sub_resource type="BoxMesh" id="Mesh_DispatchLampGlass"]
+material = SubResource("Lamp")
+size = Vector3(0.17, 0.11, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_SenderCablePost"]
+material = SubResource("Iron")
+size = Vector3(0.2, 2.03, 0.21)
+
+[sub_resource type="BoxMesh" id="Mesh_ReceiverCablePost"]
+material = SubResource("FarWall")
+size = Vector3(0.2, 2.03, 0.21)
+
+[sub_resource type="BoxMesh" id="Mesh_SenderCrossbar"]
+material = SubResource("Iron")
+size = Vector3(0.67, 0.15, 0.68)
+
+[sub_resource type="BoxMesh" id="Mesh_ReceiverCrossbar"]
+material = SubResource("FarWall")
+size = Vector3(0.21, 0.15, 0.66)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan00"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.533255)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan01"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.532538)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan02"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.531195)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan03"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.529395)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan04"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.52736)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan05"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.52533)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan06"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.52353)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan07"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.522134)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan08"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.521237)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan09"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.520851)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan10"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.5209)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan11"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.521247)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan12"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.52172)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan13"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.52215)
+
+[sub_resource type="BoxMesh" id="Mesh_CableSpan14"]
+material = SubResource("Cable")
+size = Vector3(0.027, 0.027, 0.522402)
+
+[sub_resource type="BoxMesh" id="Mesh_BasketFloor"]
+material = SubResource("Endgrain")
+size = Vector3(0.57, 0.077, 0.43)
+
+[sub_resource type="BoxMesh" id="Mesh_BasketBack"]
+material = SubResource("Iron")
+size = Vector3(0.57, 0.21, 0.065)
+
+[sub_resource type="BoxMesh" id="Mesh_BasketFront"]
+material = SubResource("Iron")
+size = Vector3(0.57, 0.17, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_BasketLeft"]
+material = SubResource("Iron")
+size = Vector3(0.06, 0.28, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_BasketRight"]
+material = SubResource("Iron")
+size = Vector3(0.06, 0.28, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_BasketStrap"]
+material = SubResource("Brass")
+size = Vector3(0.042, 0.57, 0.052)
+
+[sub_resource type="CylinderMesh" id="Mesh_BasketSheave"]
+material = SubResource("Iron")
+top_radius = 0.076
+bottom_radius = 0.076
+height = 0.08
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_Dispatch"]
+material = SubResource("Paper")
+size = Vector3(0.32, 0.2, 0.041)
+
+[sub_resource type="BoxMesh" id="Mesh_ReceiverPlatform"]
+material = SubResource("FarDeck")
+size = Vector3(4.02, 0.39, 2.64)
+
+[sub_resource type="BoxMesh" id="Mesh_ReceiverFrontage"]
+material = SubResource("FarWall")
+size = Vector3(2.53, 2.3, 0.58)
+
+[sub_resource type="BoxMesh" id="Mesh_ReceiverOpening"]
+material = SubResource("WindowDark")
+size = Vector3(0.7, 0.89, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_AnswerWindow"]
+material = SubResource("Lamp")
+size = Vector3(0.6, 0.76, 0.022)
+
+[sub_resource type="StyleBoxFlat" id="ObjectivePaper"]
+bg_color = Color(0.91373, 0.84706, 0.67059, 1)
+content_margin_left = 17.0
+content_margin_top = 11.0
+content_margin_right = 17.0
+content_margin_bottom = 10.0
+shadow_color = Color(0.107, 0.102, 0.085, 0.8)
+shadow_size = 3
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="CaptionInk"]
+bg_color = Color(0.107, 0.102, 0.085, 0.93)
+content_margin_left = 17.0
+content_margin_top = 9.0
+content_margin_right = 17.0
+content_margin_bottom = 9.0
+
+[node name="DeadLetterLift" type="Node3D"]
+script = ExtResource("lift")
+
+[node name="LevelCamera" type="Camera3D" parent="."]
+projection = 1
+size = 7.35
+near = 0.05
+far = 110.0
+
+[node name="BlockoutAtmosphere" type="Node3D" parent="."]
+visible = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="BlockoutAtmosphere"]
+environment = SubResource("Environment")
+
+[node name="Key" type="DirectionalLight3D" parent="BlockoutAtmosphere"]
+rotation = Vector3(-0.95, -0.36, 0)
+light_color = Color(0.96078, 0.89020, 0.74902, 1)
+light_energy = 0.78
+shadow_enabled = true
+directional_shadow_max_distance = 37.0
+
+[node name="Harbor" type="Node3D" parent="."]
+
+[node name="BlockoutWater" type="MeshInstance3D" parent="Harbor" groups=["dead_letter_blockout"]]
+position = Vector3(6, -0.93, 12)
+mesh = SubResource("Mesh_BlockoutWater")
+cast_shadow = 0
+
+[node name="Walkable" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("Navigation")
+
+[node name="Landfall" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-14.475, -0.25, 2.5)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/Landfall"]
+shape = SubResource("Shape_Landfall")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/Landfall" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_Landfall")
+
+[node name="RopeCourt" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-3.5, -0.25, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/RopeCourt"]
+shape = SubResource("Shape_RopeCourt")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/RopeCourt" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_RopeCourt")
+
+[node name="ShelteredTurn" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-10.85, -0.25, -1.765)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/ShelteredTurn"]
+shape = SubResource("Shape_ShelteredTurn")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/ShelteredTurn" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_ShelteredTurn")
+
+[node name="Ramp" type="StaticBody3D" parent="Walkable"]
+position = Vector3(3.54598, 0.446748, 0.5)
+rotation = Vector3(0, 0, 0.291457)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/Ramp"]
+shape = SubResource("Shape_Ramp")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/Ramp" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_Ramp")
+
+[node name="StampRoom" type="StaticBody3D" parent="Walkable"]
+position = Vector3(7.27, 0.95, -1.575)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampRoom"]
+shape = SubResource("Shape_StampRoom")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampRoom" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_StampRoom")
+
+[node name="ServiceBridge" type="StaticBody3D" parent="Walkable"]
+position = Vector3(12.035, 0.95, -2)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/ServiceBridge"]
+shape = SubResource("Shape_ServiceBridge")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/ServiceBridge" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_ServiceBridge")
+
+[node name="DispatchLanding" type="StaticBody3D" parent="Walkable"]
+position = Vector3(17.5, 0.95, -1)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/DispatchLanding"]
+shape = SubResource("Shape_DispatchLanding")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/DispatchLanding" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_DispatchLanding")
+
+[node name="WatchGallery" type="StaticBody3D" parent="Walkable"]
+position = Vector3(14.25, 0.95, -5.5)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/WatchGallery"]
+shape = SubResource("Shape_WatchGallery")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/WatchGallery" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_WatchGallery")
+
+[node name="GalleryReturn" type="StaticBody3D" parent="Walkable"]
+position = Vector3(17.525, 0.95, -4.16)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/GalleryReturn"]
+shape = SubResource("Shape_GalleryReturn")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/GalleryReturn" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_GalleryReturn")
+
+[node name="LandfallRetainingWall" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-15.06, 0.62, 0.12)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/LandfallRetainingWall"]
+shape = SubResource("Shape_LandfallRetainingWall")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/LandfallRetainingWall" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_LandfallRetainingWall")
+
+[node name="InlandTurnScreen" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-9.65, 0.62, 0.28)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/InlandTurnScreen"]
+shape = SubResource("Shape_InlandTurnScreen")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandTurnScreen" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_InlandTurnScreen")
+
+[node name="ThresholdScreen" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-9.57, 0.68, 2.89)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/ThresholdScreen"]
+shape = SubResource("Shape_ThresholdScreen")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/ThresholdScreen" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_ThresholdScreen")
+
+[node name="DryingFrameWest" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-6.9, 0.78, -1.27)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/DryingFrameWest"]
+shape = SubResource("Shape_DryingFrameWest")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameWest" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_DryingFrameWest")
+
+[node name="DryingFrameEast" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-2.29, 0.73, -1.28)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/DryingFrameEast"]
+shape = SubResource("Shape_DryingFrameEast")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameEast" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_DryingFrameEast")
+
+[node name="CoilingBin" type="StaticBody3D" parent="Walkable"]
+position = Vector3(0.2, 0.46, -2.2)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/CoilingBin"]
+shape = SubResource("Shape_CoilingBin")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/CoilingBin" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_CoilingBin")
+
+[node name="InlandRetainingWall" type="StaticBody3D" parent="Walkable"]
+position = Vector3(-3.48, 0.72, -3.96)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/InlandRetainingWall"]
+shape = SubResource("Shape_InlandRetainingWall")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandRetainingWall" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_InlandRetainingWall")
+
+[node name="StampWestWall" type="StaticBody3D" parent="Walkable"]
+position = Vector3(5.52, 1.99, -2.7)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampWestWall"]
+shape = SubResource("Shape_StampWestWall")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampWestWall" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_StampWestWall")
+
+[node name="StampBackWall" type="StaticBody3D" parent="Walkable"]
+position = Vector3(7.27, 2.02, -4.94)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampBackWall"]
+shape = SubResource("Shape_StampBackWall")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampBackWall" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_StampBackWall")
+
+[node name="BridgePocketWall" type="StaticBody3D" parent="Walkable"]
+position = Vector3(8.94, 1.98, -3.96)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/BridgePocketWall"]
+shape = SubResource("Shape_BridgePocketWall")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgePocketWall" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_BridgePocketWall")
+
+[node name="StampEastPier" type="StaticBody3D" parent="Walkable"]
+position = Vector3(8.96, 1.92, 0.43)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampEastPier"]
+shape = SubResource("Shape_StampEastPier")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampEastPier" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_StampEastPier")
+
+[node name="BridgeNorthRail" type="StaticBody3D" parent="Walkable"]
+position = Vector3(12.07, 1.41, -3.06)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/BridgeNorthRail"]
+shape = SubResource("Shape_BridgeNorthRail")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgeNorthRail" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_BridgeNorthRail")
+
+[node name="LandingScreen" type="StaticBody3D" parent="Walkable"]
+position = Vector3(15.71, 1.79, -3.63)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/LandingScreen"]
+shape = SubResource("Shape_LandingScreen")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/LandingScreen" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_LandingScreen")
+
+[node name="RampFootRailing" type="StaticBody3D" parent="Walkable"]
+position = Vector3(2.21, 0.28, 1.84)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Walkable/RampFootRailing"]
+shape = SubResource("Shape_RampFootRailing")
+
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/RampFootRailing" groups=["dead_letter_blockout"]]
+mesh = SubResource("Mesh_RampFootRailing")
+
+[node name="Points" type="Node3D" parent="."]
+
+[node name="Landfall" type="Marker3D" parent="Points"]
+position = Vector3(-16, 0.5, 3)
+
+[node name="CourtThreshold" type="Marker3D" parent="Points"]
+position = Vector3(-10.6, 0.5, 2.66)
+
+[node name="OpenLane" type="Marker3D" parent="Points"]
+position = Vector3(-3.5, 0.5, 2.04)
+
+[node name="ShelteredTurn" type="Marker3D" parent="Points"]
+position = Vector3(-10.65, 0.5, -2.93)
+
+[node name="DryingFrames" type="Marker3D" parent="Points"]
+position = Vector3(-8.9, 0.5, -2.93)
+
+[node name="InlandEnd" type="Marker3D" parent="Points"]
+position = Vector3(1.23, 0.5, -2.96)
+
+[node name="RampFoot" type="Marker3D" parent="Points"]
+position = Vector3(1.25, 0.5, 0.53)
+
+[node name="RampTop" type="Marker3D" parent="Points"]
+position = Vector3(6.03, 1.7, 0.53)
+
+[node name="Press" type="Marker3D" parent="Points"]
+position = Vector3(6.6, 1.7, -3)
+
+[node name="Checkpoint" type="Marker3D" parent="Points"]
+position = Vector3(6.8, 1.7, -0.67)
+
+[node name="BridgeApproach" type="Marker3D" parent="Points"]
+position = Vector3(7.9, 1.7, -2.12)
+
+[node name="Bridge" type="Marker3D" parent="Points"]
+position = Vector3(12, 1.7, -1.95)
+
+[node name="Windlass" type="Marker3D" parent="Points"]
+position = Vector3(17.15, 1.7, -0.08)
+
+[node name="FarLanding" type="Marker3D" parent="Points"]
+position = Vector3(21.25, 2.15, 7.9)
+
+[node name="Routes" type="Node3D" parent="."]
+
+[node name="CourtWatch" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/CourtWatch"]
+position = Vector3(-5.74, 0, 0.68)
+
+[node name="Point1" type="Marker3D" parent="Routes/CourtWatch"]
+position = Vector3(-2.5, 0, 0.68)
+
+[node name="Point2" type="Marker3D" parent="Routes/CourtWatch"]
+position = Vector3(-0.86, 0, 2.7)
+
+[node name="Point3" type="Marker3D" parent="Routes/CourtWatch"]
+position = Vector3(-5.74, 0, 2.87)
+
+[node name="BridgeWatch" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/BridgeWatch"]
+position = Vector3(13.25, 1.2, -4.94)
+
+[node name="Point1" type="Marker3D" parent="Routes/BridgeWatch"]
+position = Vector3(13.25, 1.2, -6.05)
+
+[node name="Point2" type="Marker3D" parent="Routes/BridgeWatch"]
+position = Vector3(17.58, 1.2, -6.05)
+
+[node name="Point3" type="Marker3D" parent="Routes/BridgeWatch"]
+position = Vector3(17.58, 1.2, -4.83)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(-16, 0.5, 3)
+collision_layer = 4
+floor_snap_length = 0.35
+script = ExtResource("rook")
+overview_camera_path = NodePath("../LevelCamera")
+jump_velocity = 5.0
+side_plane_z = 3.0
+
+[node name="ExposureSensor" type="Node3D" parent="Player"]
+script = ExtResource("exposure")
+sample_offsets = PackedVector3Array(0, 0.15, 0, 0, 0.55, 0)
+
+[node name="Guards" type="Node3D" parent="."]
+
+[node name="CourtWatch" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(-5.74, 0.04, 0.68)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("guard")
+guard_title = "ROPE WATCH"
+player_path = NodePath("../../Player")
+route_path = NodePath("../../Routes/CourtWatch")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.65
+pause_min_seconds = 1.12
+pause_max_seconds = 1.12
+start_delay_seconds = 0.85
+navigation_height_offset = 0.5
+sight_range = 7.7
+field_of_view_degrees = 84.0
+seconds_to_detect = 0.92
+hearing_range = 8.5
+sound_wall_transmission = 0.24
+lamp_range = 6.35
+lamp_fov_degrees = 46.0
+lamp_height_offset = 0.40
+lamp_downward_angle_degrees = 16.0
+floor_snap_length = 0.28
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/CourtWatch" groups=["stealth_lights"]]
+light_color = Color(1.00000, 0.85490, 0.69804, 1)
+light_energy = 3.35
+spot_attenuation = 0.7
+spot_angle_attenuation = 0.43
+shadow_enabled = true
+
+[node name="BridgeWatch" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(13.25, 1.24, -4.94)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("guard")
+guard_title = "GALLERY WATCH"
+player_path = NodePath("../../Player")
+route_path = NodePath("../../Routes/BridgeWatch")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.44
+pause_min_seconds = 1.12
+pause_max_seconds = 1.12
+start_delay_seconds = 0.85
+navigation_height_offset = 0.3
+sight_range = 7.7
+field_of_view_degrees = 84.0
+seconds_to_detect = 0.92
+hearing_range = 8.5
+sound_wall_transmission = 0.24
+lamp_range = 6.35
+lamp_fov_degrees = 46.0
+lamp_height_offset = 0.40
+lamp_downward_angle_degrees = 16.0
+floor_snap_length = 0.28
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/BridgeWatch" groups=["stealth_lights"]]
+light_color = Color(1.00000, 0.85490, 0.69804, 1)
+light_energy = 3.35
+spot_attenuation = 0.7
+spot_angle_attenuation = 0.43
+shadow_enabled = true
+
+[node name="Machinery" type="Node3D" parent="."]
+
+[node name="PressPlinth" type="StaticBody3D" parent="Machinery"]
+position = Vector3(6.6, 1.56, -3.86)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Machinery/PressPlinth"]
+shape = SubResource("Shape_PressPlinth")
+
+[node name="Mesh" type="MeshInstance3D" parent="Machinery/PressPlinth"]
+mesh = SubResource("Mesh_PressPlinth")
+
+[node name="PressBed" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.6, 1.96, -3.8)
+mesh = SubResource("Mesh_PressBed")
+
+[node name="PressUpright" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.3, 2.17, -4.02)
+mesh = SubResource("Mesh_PressUpright")
+
+[node name="PressYoke" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.53, 2.43, -4.02)
+mesh = SubResource("Mesh_PressYoke")
+
+[node name="PressDie" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.63, 2.23, -3.91)
+mesh = SubResource("Mesh_PressDie")
+
+[node name="PressArm" type="Node3D" parent="Machinery"]
+position = Vector3(6.61, 2.49, -4.02)
+
+[node name="ArmHandle" type="MeshInstance3D" parent="Machinery/PressArm"]
+position = Vector3(0.31, 0.028, 0.04)
+rotation = Vector3(0, 0, 0.16)
+mesh = SubResource("Mesh_ArmHandle")
+
+[node name="ArmGrip" type="MeshInstance3D" parent="Machinery/PressArm"]
+position = Vector3(0.58, 0.079, 0.04)
+rotation = Vector3(0, 0, 0.16)
+mesh = SubResource("Mesh_ArmGrip")
+
+[node name="DispatchPaper" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.66, 2.034, -3.71)
+rotation = Vector3(0, -0.13, 0)
+mesh = SubResource("Mesh_DispatchPaper")
+
+[node name="SealImpression" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.65, 2.05, -3.71)
+mesh = SubResource("Mesh_SealImpression")
+
+[node name="PressLampHousing" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.71, 3.16, -4.04)
+mesh = SubResource("Mesh_PressLampHousing")
+
+[node name="PressLampGlass" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(6.71, 3.08, -3.99)
+mesh = SubResource("Mesh_PressLampGlass")
+
+[node name="PressLamp" type="SpotLight3D" parent="Machinery"]
+position = Vector3(6.71, 3.04, -3.97)
+rotation = Vector3(-1.07, 0, 0)
+light_color = Color(1.00000, 0.80784, 0.55686, 1)
+light_energy = 2.6
+spot_range = 3.33
+spot_angle = 42.0
+shadow_enabled = true
+
+[node name="WindlassStand" type="StaticBody3D" parent="Machinery"]
+position = Vector3(17.66, 1.59, 0.73)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Machinery/WindlassStand"]
+shape = SubResource("Shape_WindlassStand")
+
+[node name="Mesh" type="MeshInstance3D" parent="Machinery/WindlassStand"]
+mesh = SubResource("Mesh_WindlassStand")
+
+[node name="WindlassCrank" type="Node3D" parent="Machinery"]
+position = Vector3(17.66, 2.02, 0.73)
+
+[node name="CrankModel" parent="Machinery/WindlassCrank" instance=ExtResource("crank")]
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="DispatchLampShade" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(18.24, 3.19, 1.51)
+mesh = SubResource("Mesh_DispatchLampShade")
+
+[node name="DispatchLampGlass" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(18.2, 3.06, 1.42)
+mesh = SubResource("Mesh_DispatchLampGlass")
+
+[node name="DispatchLamp" type="SpotLight3D" parent="Machinery"]
+position = Vector3(18.21, 3.04, 1.4)
+rotation = Vector3(-0.78, 0.8, 0)
+light_color = Color(1.00000, 0.85490, 0.60784, 1)
+light_energy = 2.75
+spot_range = 3.0
+spot_angle = 46.0
+shadow_enabled = true
+
+[node name="SenderCablePost" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(18.24, 2.23, 1.55)
+mesh = SubResource("Mesh_SenderCablePost")
+
+[node name="ReceiverCablePost" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(21.46, 1.71, 8.31)
+mesh = SubResource("Mesh_ReceiverCablePost")
+
+[node name="SenderCrossbar" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(18, 3.24, 1.26)
+mesh = SubResource("Mesh_SenderCrossbar")
+
+[node name="ReceiverCrossbar" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(21.46, 2.72, 8.04)
+mesh = SubResource("Mesh_ReceiverCrossbar")
+
+[node name="CableOrigin" type="Marker3D" parent="Machinery"]
+position = Vector3(17.75, 2.7, 1.05)
+
+[node name="CableEnd" type="Marker3D" parent="Machinery"]
+position = Vector3(21.25, 2.15, 7.9)
+
+[node name="Cable" type="Node3D" parent="Machinery"]
+
+[node name="CableSpan00" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(17.8667, 3.1932, 1.27833)
+rotation = Vector3(0.217987, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan00")
+cast_shadow = 0
+
+[node name="CableSpan01" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(18.1, 3.08129, 1.735)
+rotation = Vector3(0.211729, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan01")
+cast_shadow = 0
+
+[node name="CableSpan02" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(18.3333, 2.97435, 2.19167)
+rotation = Vector3(0.199438, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan02")
+cast_shadow = 0
+
+[node name="CableSpan03" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(18.5667, 2.87544, 2.64833)
+rotation = Vector3(0.181569, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan03")
+cast_shadow = 0
+
+[node name="CableSpan04" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(18.8, 2.7873, 3.105)
+rotation = Vector3(0.158808, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan04")
+cast_shadow = 0
+
+[node name="CableSpan05" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(19.0333, 2.71217, 3.56167)
+rotation = Vector3(0.132076, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan05")
+cast_shadow = 0
+
+[node name="CableSpan06" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(19.2667, 2.65173, 4.01833)
+rotation = Vector3(0.102499, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan06")
+cast_shadow = 0
+
+[node name="CableSpan07" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(19.5, 2.60703, 4.475)
+rotation = Vector3(0.071378, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan07")
+cast_shadow = 0
+
+[node name="CableSpan08" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(19.7333, 2.5784, 4.93167)
+rotation = Vector3(0.0401179, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan08")
+cast_shadow = 0
+
+[node name="CableSpan09" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(19.9667, 2.56551, 5.38833)
+rotation = Vector3(0.0101496, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan09")
+cast_shadow = 0
+
+[node name="CableSpan10" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(20.2, 2.5673, 5.845)
+rotation = Vector3(-0.0171565, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan10")
+cast_shadow = 0
+
+[node name="CableSpan11" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(20.4333, 2.58211, 6.30167)
+rotation = Vector3(-0.0405694, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan11")
+cast_shadow = 0
+
+[node name="CableSpan12" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(20.6667, 2.60768, 6.75833)
+rotation = Vector3(-0.0590574, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan12")
+cast_shadow = 0
+
+[node name="CableSpan13" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(20.9, 2.64129, 7.215)
+rotation = Vector3(-0.0718279, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan13")
+cast_shadow = 0
+
+[node name="CableSpan14" type="MeshInstance3D" parent="Machinery/Cable"]
+position = Vector3(21.1333, 2.67987, 7.67167)
+rotation = Vector3(-0.078347, 0.472368, 0)
+mesh = SubResource("Mesh_CableSpan14")
+cast_shadow = 0
+
+[node name="Basket" type="Node3D" parent="Machinery"]
+position = Vector3(17.75, 2.7, 1.05)
+
+[node name="BasketFloor" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(0, -0.22, 0)
+mesh = SubResource("Mesh_BasketFloor")
+
+[node name="BasketBack" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(0, -0.11, -0.18)
+mesh = SubResource("Mesh_BasketBack")
+
+[node name="BasketFront" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(0, -0.13, 0.18)
+mesh = SubResource("Mesh_BasketFront")
+
+[node name="BasketLeft" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(-0.255, -0.1, 0)
+mesh = SubResource("Mesh_BasketLeft")
+
+[node name="BasketRight" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(0.255, -0.1, 0)
+mesh = SubResource("Mesh_BasketRight")
+
+[node name="BasketStrap" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(0, 0.26, 0)
+mesh = SubResource("Mesh_BasketStrap")
+
+[node name="BasketSheave" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_BasketSheave")
+
+[node name="Dispatch" type="MeshInstance3D" parent="Machinery/Basket"]
+position = Vector3(0, -0.029, 0)
+rotation = Vector3(-0.36, 0.1, 0)
+mesh = SubResource("Mesh_Dispatch")
+visible = false
+
+[node name="Receiver" type="Node3D" parent="Machinery"]
+
+[node name="ReceiverPlatform" type="MeshInstance3D" parent="Machinery/Receiver" groups=["dead_letter_blockout"]]
+position = Vector3(21.4, 0.56, 8.35)
+mesh = SubResource("Mesh_ReceiverPlatform")
+
+[node name="ReceiverFrontage" type="MeshInstance3D" parent="Machinery/Receiver" groups=["dead_letter_blockout"]]
+position = Vector3(21.36, 1.91, 8.99)
+mesh = SubResource("Mesh_ReceiverFrontage")
+
+[node name="ReceiverOpening" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(21.2, 2.42, 9.305)
+mesh = SubResource("Mesh_ReceiverOpening")
+
+[node name="AnswerWindow" type="MeshInstance3D" parent="Machinery"]
+position = Vector3(21.2, 2.42, 9.32)
+mesh = SubResource("Mesh_AnswerWindow")
+visible = false
+
+[node name="AnswerLamp" type="OmniLight3D" parent="Machinery"]
+position = Vector3(21.2, 2.38, 9.47)
+visible = false
+light_color = Color(0.97255, 0.82745, 0.58039, 1)
+light_energy = 2.3
+omni_range = 2.45
+
+[node name="PressAudio" type="AudioStreamPlayer3D" parent="Machinery"]
+position = Vector3(6.59, 1.97, -3.8)
+stream = ExtResource("press_audio")
+volume_db = -10.0
+unit_size = 6.0
+max_distance = 24.0
+
+[node name="CableAudio" type="AudioStreamPlayer3D" parent="Machinery"]
+position = Vector3(17.75, 2.7, 1.05)
+stream = ExtResource("cable_audio")
+volume_db = -12.0
+unit_size = 6.0
+max_distance = 24.0
+pitch_scale = 0.67
+
+[node name="AnswerAudio" type="AudioStreamPlayer3D" parent="Machinery"]
+position = Vector3(21.25, 2.15, 7.9)
+stream = ExtResource("answer_audio")
+volume_db = -12.0
+unit_size = 6.0
+max_distance = 24.0
+
+[node name="HarborAudio" type="AudioStreamPlayer" parent="Machinery"]
+stream = ExtResource("harbor_audio")
+volume_db = -21.0
+autoplay = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Objective" type="PanelContainer" parent="HUD"]
+mouse_filter = 2
+offset_left = 43.0
+offset_top = 36.0
+theme_override_styles/panel = SubResource("ObjectivePaper")
+
+[node name="Contents" type="VBoxContainer" parent="HUD/Objective"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Chapter" type="Label" parent="HUD/Objective/Contents"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.39216, 0.32941, 0.26667, 1)
+theme_override_font_sizes/font_size = 13
+text = "1–2   THE DEAD LETTER LIFT"
+
+[node name="Text" type="Label" parent="HUD/Objective/Contents"]
+mouse_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16863, 0.14510, 0.11373, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = ExtResource("font")
+text = "Press the Night Seal"
+
+[node name="Prompt" type="PanelContainer" parent="HUD"]
+mouse_filter = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = -106.0
+theme_override_styles/panel = SubResource("CaptionInk")
+offset_bottom = -106.0
+offset_right = 42.0
+grow_vertical = 0
+
+[node name="Text" type="Label" parent="HUD/Prompt"]
+mouse_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96078, 0.90196, 0.72941, 1)
+theme_override_font_sizes/font_size = 22
+text = ""
+
+[node name="Caption" type="PanelContainer" parent="HUD"]
+mouse_filter = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = -42.0
+theme_override_styles/panel = SubResource("CaptionInk")
+offset_bottom = -42.0
+offset_right = 42.0
+grow_vertical = 0
+
+[node name="Text" type="Label" parent="HUD/Caption"]
+mouse_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96078, 0.90196, 0.72941, 1)
+theme_override_font_sizes/font_size = 23
+text = ""
+
+[node name="AlertEye" parent="HUD" instance=ExtResource("eye")]
+position = Vector2(46, 111)
+scale = Vector2(0.36, 0.36)

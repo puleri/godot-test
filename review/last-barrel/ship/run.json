@@ -1,0 +1,5939 @@
+{
+  "route": "res://tools/level_review/routes/last-barrel-ship.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Boarding start",
+      "start_tick": 0,
+      "end_tick": 30,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.15,
+          0.478,
+          -21.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.741,
+            4.792,
+            -13.843
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "step": 2,
+      "name": "Approach the tally",
+      "start_tick": 30,
+      "destination": [
+        2.85,
+        0.49,
+        -22.75
+      ],
+      "end_tick": 80,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.77,
+          0.478,
+          -22.698
+        ],
+        "floor": true,
+        "velocity": [
+          2.126,
+          0.0,
+          -1.378
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.453,
+            4.798,
+            -15.602
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "step": 3,
+      "name": "Read the manifest tally",
+      "start_tick": 80,
+      "end_tick": 83,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.782,
+          0.478,
+          -22.706
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.434,
+            4.798,
+            -15.59
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "step": 4,
+      "name": "Line up with the hatch stairs",
+      "start_tick": 83,
+      "destination": [
+        3.7,
+        0.0,
+        -21.8
+      ],
+      "end_tick": 105,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          3.609,
+          0.478,
+          -21.89
+        ],
+        "floor": true,
+        "velocity": [
+          1.803,
+          0.0,
+          1.78
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            6.273,
+            4.794,
+            -14.685
+          ],
+          "rotation_degrees": [
+            -27.129,
+            15.994,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "step": 5,
+      "name": "Descend the hatch stairs",
+      "start_tick": 105,
+      "destination": [
+        7.35,
+        -1.2,
+        -21.8
+      ],
+      "end_tick": 159,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          7.27,
+          -0.722,
+          -21.8
+        ],
+        "floor": true,
+        "velocity": [
+          0.867,
+          0.0,
+          0.002
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.46,
+            2.101,
+            -16.0
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "step": 6,
+      "name": "Approach the sailcloth case",
+      "start_tick": 159,
+      "destination": [
+        8.4,
+        -0.71,
+        -23.35
+      ],
+      "end_tick": 189,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          8.324,
+          -0.722,
+          -23.24
+        ],
+        "floor": true,
+        "velocity": [
+          1.444,
+          0.0,
+          -2.081
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            10.48,
+            2.0,
+            -17.518
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "step": 7,
+      "name": "Check the triangle tag",
+      "start_tick": 189,
+      "end_tick": 192,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          8.332,
+          -0.722,
+          -23.252
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            10.467,
+            1.999,
+            -17.5
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "step": 8,
+      "name": "Return to the central aisle",
+      "start_tick": 192,
+      "destination": [
+        9.25,
+        -1.2,
+        -21.7
+      ],
+      "end_tick": 222,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          9.209,
+          -0.722,
+          -21.77
+        ],
+        "floor": true,
+        "velocity": [
+          1.29,
+          0.0,
+          2.18
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            11.358,
+            1.998,
+            -15.889
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "step": 9,
+      "name": "Follow the central aisle",
+      "start_tick": 222,
+      "destination": [
+        12.7,
+        -1.2,
+        -21.7
+      ],
+      "end_tick": 273,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.6,
+          -0.722,
+          -21.698
+        ],
+        "floor": true,
+        "velocity": [
+          0.867,
+          0.0,
+          -0.015
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.79,
+            1.998,
+            -15.9
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "step": 10,
+      "name": "Approach the silver case",
+      "start_tick": 273,
+      "destination": [
+        12.7,
+        -0.71,
+        -19.65
+      ],
+      "end_tick": 306,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.698,
+          -0.722,
+          -19.774
+        ],
+        "floor": true,
+        "velocity": [
+          0.046,
+          0.0,
+          2.533
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.801,
+            1.998,
+            -13.878
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "step": 11,
+      "name": "Check the diamond tag",
+      "start_tick": 306,
+      "end_tick": 309,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.698,
+          -0.722,
+          -19.759
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.801,
+            1.998,
+            -13.892
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "step": 12,
+      "name": "Return to the aisle",
+      "start_tick": 309,
+      "destination": [
+        12.7,
+        -1.2,
+        -21.7
+      ],
+      "end_tick": 340,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.7,
+          -0.722,
+          -21.622
+        ],
+        "floor": true,
+        "velocity": [
+          0.003,
+          0.0,
+          -2.533
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.8,
+            1.998,
+            -15.916
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "step": 13,
+      "name": "Walk past freight toward the matching crate",
+      "start_tick": 340,
+      "destination": [
+        15.25,
+        -1.2,
+        -21.7
+      ],
+      "end_tick": 380,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.132,
+          -0.722,
+          -21.706
+        ],
+        "floor": true,
+        "velocity": [
+          2.53,
+          0.0,
+          0.136
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.33,
+            1.998,
+            -15.902
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "step": 14,
+      "name": "Approach the crescent-marked crate",
+      "start_tick": 380,
+      "destination": [
+        15.25,
+        -0.71,
+        -23.15
+      ],
+      "end_tick": 405,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.256,
+          -0.722,
+          -23.069
+        ],
+        "floor": true,
+        "velocity": [
+          -0.2,
+          0.0,
+          -2.525
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.357,
+            1.998,
+            -17.359
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "step": 15,
+      "name": "Open the matching crate",
+      "start_tick": 405,
+      "end_tick": 438,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.285
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 2,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A velvet lining and a dent where the box sat. There’s a slip in the lid."
+      }
+    },
+    {
+      "step": 16,
+      "name": "Read the transfer slip and take the key",
+      "start_tick": 438,
+      "end_tick": 441,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.285
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "step": 17,
+      "name": "Wait for fire to block both alternative passages",
+      "start_tick": 441,
+      "end_tick": 1562,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "step": 18,
+      "name": "Cross the stern approach",
+      "start_tick": 1562,
+      "destination": [
+        17.25,
+        -1.2,
+        -23.15
+      ],
+      "end_tick": 1594,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          17.116,
+          -0.722,
+          -23.146
+        ],
+        "floor": true,
+        "velocity": [
+          2.532,
+          0.0,
+          -0.084
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.312,
+            1.998,
+            -17.349
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "step": 19,
+      "name": "Line up with the remaining stair",
+      "start_tick": 1594,
+      "destination": [
+        17.35,
+        -1.2,
+        -24.35
+      ],
+      "end_tick": 1615,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          17.349,
+          -0.722,
+          -24.278
+        ],
+        "floor": true,
+        "velocity": [
+          0.038,
+          0.0,
+          -2.533
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.462,
+            1.998,
+            -18.564
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "step": 20,
+      "name": "Climb the starboard stair",
+      "start_tick": 1615,
+      "destination": [
+        21.95,
+        1.14,
+        -24.35
+      ],
+      "end_tick": 1697,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          21.89,
+          1.128,
+          -24.352
+        ],
+        "floor": true,
+        "velocity": [
+          0.866,
+          0.0,
+          0.025
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            24.045,
+            3.673,
+            -18.791
+          ],
+          "rotation_degrees": [
+            -21.108,
+            14.747,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "step": 21,
+      "name": "Approach the purser’s strongbox",
+      "start_tick": 1697,
+      "destination": [
+        25.0,
+        1.14,
+        -23.1
+      ],
+      "end_tick": 1747,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.802,
+          0.0,
+          0.328
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.628,
+            3.648,
+            -18.459
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "step": 22,
+      "name": "Use the dispatch key",
+      "start_tick": 1747,
+      "end_tick": 1780,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.546,
+            3.648,
+            -18.492
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "There you are."
+      }
+    },
+    {
+      "step": 23,
+      "name": "Recover the Night Seal",
+      "start_tick": 1780,
+      "end_tick": 1783,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.546,
+            3.648,
+            -18.493
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 12,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": true,
+        "comic.panel": 0,
+        "_caption._body.text": "There you are."
+      }
+    },
+    {
+      "step": 24,
+      "name": "Advance the four ending panels",
+      "start_tick": 1783,
+      "end_tick": 1786,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.545,
+            3.648,
+            -18.493
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 12,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": true,
+        "comic.panel": 1,
+        "_caption._body.text": "There you are."
+      }
+    },
+    {
+      "step": 25,
+      "name": "Advance the four ending panels",
+      "start_tick": 1786,
+      "end_tick": 1789,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.545,
+            3.648,
+            -18.493
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 12,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": true,
+        "comic.panel": 2,
+        "_caption._body.text": "There you are."
+      }
+    },
+    {
+      "step": 26,
+      "name": "Reveal the watcher’s speech bubble",
+      "start_tick": 1789,
+      "end_tick": 1792,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.545,
+            3.648,
+            -18.493
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 12,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": true,
+        "comic.panel": 3,
+        "_caption._body.text": "There you are."
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "phase",
+      "expected": 11.0,
+      "actual": 11,
+      "pass": true
+    },
+    {
+      "property": "checkpoint",
+      "expected": 3.0,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "checkpoint",
+      "expected": 4.0,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 2.0,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 3.0,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "property": "checkpoint",
+      "expected": 5.0,
+      "actual": 5,
+      "pass": true
+    },
+    {
+      "property": "Ships/Fire/DeckShortcut/FireLight:visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 4.0,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "property": "seal.visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "seal.collected",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 12.0,
+      "actual": 12,
+      "pass": true
+    },
+    {
+      "property": "seal.collected",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "comic.panel",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 12.0,
+      "actual": 12,
+      "pass": true
+    },
+    {
+      "property": "comic.panel",
+      "expected": 3.0,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "property": "comic.bubble.text",
+      "expected": "YOU",
+      "actual": "YOU",
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.15,
+          0.478,
+          -21.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.681,
+            4.751,
+            -13.796
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.15,
+          0.478,
+          -21.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.739,
+            4.791,
+            -13.842
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.737,
+          0.478,
+          -21.381
+        ],
+        "floor": true,
+        "velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            3.397,
+            4.797,
+            -14.269
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          1.619,
+          0.478,
+          -21.952
+        ],
+        "floor": true,
+        "velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.302,
+            4.798,
+            -14.856
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.5,
+          0.478,
+          -22.523
+        ],
+        "floor": true,
+        "velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.186,
+            4.798,
+            -15.429
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.898,
+          0.478,
+          -22.591
+        ],
+        "floor": true,
+        "velocity": [
+          1.993,
+          0.0,
+          1.967
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.54,
+            4.798,
+            -15.441
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          3.609,
+          0.478,
+          -21.89
+        ],
+        "floor": true,
+        "velocity": [
+          1.803,
+          0.0,
+          1.78
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            6.273,
+            4.794,
+            -14.685
+          ],
+          "rotation_degrees": [
+            -27.129,
+            15.994,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          4.552,
+          0.239,
+          -21.806
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            7.138,
+            4.35,
+            -14.937
+          ],
+          "rotation_degrees": [
+            -25.997,
+            15.816,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          5.602,
+          -0.181,
+          -21.804
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            7.98,
+            3.3,
+            -15.528
+          ],
+          "rotation_degrees": [
+            -23.318,
+            15.408,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          6.653,
+          -0.602,
+          -21.801
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            8.871,
+            2.371,
+            -15.964
+          ],
+          "rotation_degrees": [
+            -20.88,
+            15.051,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          7.391,
+          -0.722,
+          -21.906
+        ],
+        "floor": true,
+        "velocity": [
+          1.836,
+          0.0,
+          -2.121
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.557,
+            2.053,
+            -16.122
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          7.98,
+          -0.722,
+          -22.745
+        ],
+        "floor": true,
+        "velocity": [
+          2.394,
+          0.0,
+          -3.451
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            10.14,
+            2.006,
+            -17.019
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          8.344,
+          -0.722,
+          -23.232
+        ],
+        "floor": true,
+        "velocity": [
+          0.475,
+          0.0,
+          0.803
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            10.473,
+            1.999,
+            -17.466
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          8.795,
+          -0.722,
+          -22.469
+        ],
+        "floor": true,
+        "velocity": [
+          2.139,
+          0.0,
+          3.615
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            10.942,
+            1.998,
+            -16.603
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          9.311,
+          -0.722,
+          -21.688
+        ],
+        "floor": true,
+        "velocity": [
+          2.418,
+          0.0,
+          1.351
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            11.461,
+            1.998,
+            -15.821
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          10.303,
+          -0.722,
+          -21.659
+        ],
+        "floor": true,
+        "velocity": [
+          4.199,
+          0.0,
+          -0.072
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.497,
+            1.998,
+            -15.849
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          11.353,
+          -0.722,
+          -21.677
+        ],
+        "floor": true,
+        "velocity": [
+          4.199,
+          0.0,
+          -0.072
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            13.556,
+            1.998,
+            -15.877
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.403,
+          -0.722,
+          -21.695
+        ],
+        "floor": true,
+        "velocity": [
+          4.199,
+          0.0,
+          -0.072
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.607,
+            1.998,
+            -15.896
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.671,
+          -0.722,
+          -21.216
+        ],
+        "floor": true,
+        "velocity": [
+          0.077,
+          0.0,
+          4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.8,
+            1.998,
+            -15.358
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.691,
+          -0.722,
+          -20.166
+        ],
+        "floor": true,
+        "velocity": [
+          0.077,
+          0.0,
+          4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.797,
+            1.998,
+            -14.269
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A triangle. Spare sailcloth, still rolled around its spar."
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.698,
+          -0.722,
+          -19.923
+        ],
+        "floor": true,
+        "velocity": [
+          0.003,
+          0.0,
+          -2.8
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.799,
+            1.998,
+            -14.114
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.699,
+          -0.722,
+          -20.949
+        ],
+        "floor": true,
+        "velocity": [
+          0.004,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.8,
+            1.998,
+            -15.236
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          12.8,
+          -0.722,
+          -21.773
+        ],
+        "floor": true,
+        "velocity": [
+          1.998,
+          0.0,
+          -1.324
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.916,
+            1.998,
+            -16.044
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "tick": 360,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          13.762,
+          -0.722,
+          -21.78
+        ],
+        "floor": true,
+        "velocity": [
+          4.194,
+          0.0,
+          0.226
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.949,
+            1.998,
+            -15.988
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "tick": 375,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          14.811,
+          -0.722,
+          -21.724
+        ],
+        "floor": true,
+        "velocity": [
+          4.194,
+          0.0,
+          0.226
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.012,
+            1.998,
+            -15.92
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "tick": 390,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.336,
+          -0.722,
+          -22.051
+        ],
+        "floor": true,
+        "velocity": [
+          0.017,
+          0.0,
+          -3.784
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.481,
+            1.998,
+            -16.293
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "tick": 405,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.256,
+          -0.722,
+          -23.069
+        ],
+        "floor": true,
+        "velocity": [
+          -0.2,
+          0.0,
+          -2.525
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.357,
+            1.998,
+            -17.359
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A diamond. Silver plate for the officers’ mess."
+      }
+    },
+    {
+      "tick": 420,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.298
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 2,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A velvet lining and a dent where the box sat. There’s a slip in the lid."
+      }
+    },
+    {
+      "tick": 435,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.286
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 2,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "A velvet lining and a dent where the box sat. There’s a slip in the lid."
+      }
+    },
+    {
+      "tick": 450,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 465,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 480,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 495,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 510,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 525,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 540,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 555,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 570,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 585,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 600,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 615,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 630,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 645,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 660,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 675,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 690,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 705,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 720,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 735,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 750,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 765,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 780,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 795,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 810,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 825,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 840,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 855,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 870,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 885,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 900,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 915,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 930,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 945,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 975,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 990,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1020,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1050,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1065,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1080,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1095,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1110,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1125,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1155,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1170,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1200,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1215,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1230,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1245,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1260,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1275,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1290,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1305,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1320,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1335,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1350,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1365,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1380,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "“Purser.” A little brass key pinned underneath. His cabin’s up the starboard stair."
+      }
+    },
+    {
+      "tick": 1395,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1410,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1425,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1440,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1455,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1470,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1485,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1500,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1515,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1530,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1560,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.255,
+          -0.722,
+          -23.084
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.355,
+            1.998,
+            -17.284
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1575,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          15.815,
+          -0.722,
+          -23.102
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          -0.14
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.979,
+            1.998,
+            -17.304
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1590,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          16.864,
+          -0.722,
+          -23.137
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          -0.14
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.062,
+            1.998,
+            -17.34
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1605,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          17.339,
+          -0.722,
+          -23.606
+        ],
+        "floor": true,
+        "velocity": [
+          0.062,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.48,
+            1.998,
+            -17.862
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1620,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          17.452,
+          -0.722,
+          -24.429
+        ],
+        "floor": true,
+        "velocity": [
+          2.028,
+          0.0,
+          -1.316
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.574,
+            1.998,
+            -18.695
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1635,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          18.298,
+          -0.463,
+          -24.458
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.124
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            20.552,
+            2.116,
+            -18.665
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1650,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          19.163,
+          -0.063,
+          -24.432
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.453,
+            2.466,
+            -18.628
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1665,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          20.028,
+          0.337,
+          -24.406
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            22.324,
+            2.858,
+            -18.601
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1680,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          20.893,
+          0.737,
+          -24.381
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.122
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            23.189,
+            3.257,
+            -18.575
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1695,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          21.764,
+          1.129,
+          -24.355
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.12
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            23.982,
+            3.623,
+            -18.736
+          ],
+          "rotation_degrees": [
+            -20.996,
+            14.814,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1710,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          22.509,
+          1.128,
+          -24.117
+        ],
+        "floor": true,
+        "velocity": [
+          3.888,
+          0.0,
+          1.587
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            24.482,
+            3.718,
+            -18.87
+          ],
+          "rotation_degrees": [
+            -21.798,
+            14.331,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1725,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          23.481,
+          1.128,
+          -23.72
+        ],
+        "floor": true,
+        "velocity": [
+          3.888,
+          0.0,
+          1.587
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            25.264,
+            3.659,
+            -18.941
+          ],
+          "rotation_degrees": [
+            -22.926,
+            13.643,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1740,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.453,
+          1.128,
+          -23.323
+        ],
+        "floor": true,
+        "velocity": [
+          3.888,
+          0.0,
+          1.587
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.2,
+            3.647,
+            -18.634
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 3,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "The port passage is catching. The starboard stair is clear."
+      }
+    },
+    {
+      "tick": 1755,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.579,
+            3.648,
+            -18.479
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "There you are."
+      }
+    },
+    {
+      "tick": 1770,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.55,
+            3.648,
+            -18.491
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "There you are."
+      }
+    },
+    {
+      "tick": 1785,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          24.895,
+          1.128,
+          -23.143
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            26.545,
+            3.648,
+            -18.493
+          ],
+          "rotation_degrees": [
+            -23.164,
+            13.496,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 12,
+        "checkpoint": 5,
+        "ship_step": 4,
+        "seal.collected": true,
+        "comic.panel": 1,
+        "_caption._body.text": "There you are."
+      }
+    }
+  ]
+}

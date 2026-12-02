@@ -1,0 +1,5 @@
+name = "level_builder"
+description = "Build authored level geometry and gameplay."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Read the approved chapter contract and .agents/skills/level-design/SKILL.md. Own the approved chapter scene, traversable geometry and encounter placement. Preserve player and camera contracts. Deliver a complete playable blockout for input validation before environmental detail."

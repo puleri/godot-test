@@ -1,0 +1,33 @@
+{
+  "scene": "res://Levels/TheLastBarrelShip.tscn",
+  "watch": ["phase", "checkpoint", "ship_step", "seal.collected", "comic.panel", "_caption._body.text"],
+  "steps": [
+    {"name":"Boarding start", "wait":30, "expect":{"phase":11,"checkpoint":3,"ship_step":0}, "capture":"01-freight-deck"},
+    {"name":"Approach the tally", "move":[2.85,0.49,-22.75]},
+    {"name":"Read the manifest tally", "keys":["E"], "expect":{"ship_step":1,"checkpoint":4}, "capture":"02-cargo-slate"},
+    {"name":"Line up with the hatch stairs", "move":[3.7,0,-21.8]},
+    {"name":"Descend the hatch stairs", "move":[7.35,-1.2,-21.8], "capture":"03-hatch-transit"},
+    {"name":"Approach the sailcloth case", "move":[8.4,-0.71,-23.35]},
+    {"name":"Check the triangle tag", "keys":["E"], "expect":{"ship_step":1}, "capture":"04-sailcloth-tag"},
+    {"name":"Return to the central aisle", "move":[9.25,-1.2,-21.7]},
+    {"name":"Follow the central aisle", "move":[12.7,-1.2,-21.7], "capture":"05-lower-hold-aisle"},
+    {"name":"Approach the silver case", "move":[12.7,-0.71,-19.65]},
+    {"name":"Check the diamond tag", "keys":["E"], "expect":{"ship_step":1}},
+    {"name":"Return to the aisle", "move":[12.7,-1.2,-21.7]},
+    {"name":"Walk past freight toward the matching crate", "move":[15.25,-1.2,-21.7]},
+    {"name":"Approach the crescent-marked crate", "move":[15.25,-0.71,-23.15]},
+    {"name":"Open the matching crate", "keys":["E"], "wait":30, "expect":{"ship_step":2}, "capture":"06-crescent-crate"},
+    {"name":"Read the transfer slip and take the key", "buttons":[1], "expect":{"ship_step":3,"checkpoint":5}, "capture":"07-transfer-slip"},
+    {"name":"Wait for fire to block both alternative passages", "until":{"Ships/Fire/PortAisle/FireLight:visible":true}, "timeout":1800, "expect":{"Ships/Fire/DeckShortcut/FireLight:visible":true}, "capture":"08-passages-on-fire"},
+    {"name":"Cross the stern approach", "move":[17.25,-1.2,-23.15]},
+    {"name":"Line up with the remaining stair", "move":[17.35,-1.2,-24.35]},
+    {"name":"Climb the starboard stair", "move":[21.95,1.14,-24.35], "capture":"09-starboard-stair"},
+    {"name":"Approach the purser’s strongbox", "move":[25.0,1.14,-23.10], "capture":"10-purser-cabin"},
+    {"name":"Use the dispatch key", "keys":["E"], "wait":30, "expect":{"ship_step":4,"seal.visible":true,"seal.collected":false}, "capture":"11-open-strongbox"},
+    {"name":"Recover the Night Seal", "keys":["E"], "expect":{"phase":12,"seal.collected":true,"comic.panel":0}},
+    {"name":"Advance the four ending panels", "keys":["Space"]},
+    {"name":"Advance the four ending panels", "keys":["Space"]},
+    {"name":"Reveal the watcher’s speech bubble", "keys":["Space"], "expect":{"phase":12,"comic.panel":3,"comic.bubble.text":"YOU"}, "capture":"12-night-seal-and-watcher"},
+    {"name":"Advance again to the playable Dead Letter Lift","keys":["Space"],"until":{"scene_file_path":"res://Levels/DeadLetterLift.tscn"},"wait":8,"expect":{"scene_file_path":"res://Levels/DeadLetterLift.tscn","phase":0,"pressed":false,"completed":false},"capture":"13-dead-letter-handoff"}
+  ]
+}

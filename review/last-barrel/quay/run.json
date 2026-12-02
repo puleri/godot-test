@@ -1,0 +1,2551 @@
+{
+  "route": "res://tools/level_review/routes/last-barrel-quay.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Authored establishing shot",
+      "start_tick": 0,
+      "end_tick": 45,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.23333333333334,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "Break the establishing shot with movement",
+      "start_tick": 45,
+      "end_tick": 65,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -5.03,
+          3.278,
+          28.675
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.805,
+            10.018,
+            35.222
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "Follow fish steps to gate",
+      "start_tick": 65,
+      "destination": [
+        -4.75,
+        0.0,
+        14.0
+      ],
+      "end_tick": 278,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.752,
+          0.478,
+          14.112
+        ],
+        "floor": true,
+        "velocity": [
+          0.017,
+          0.0,
+          -0.867
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.5,
+            5.871,
+            20.615
+          ],
+          "rotation_degrees": [
+            -32.677,
+            16.595,
+            0.015
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "Turn around approach cargo",
+      "start_tick": 278,
+      "destination": [
+        -2.55,
+        0.0,
+        13.35
+      ],
+      "end_tick": 315,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -2.631,
+          0.478,
+          13.376
+        ],
+        "floor": true,
+        "velocity": [
+          2.413,
+          0.0,
+          -0.772
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -0.254,
+            5.334,
+            19.962
+          ],
+          "rotation_degrees": [
+            -29.822,
+            16.595,
+            0.014
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "name": "Cross behind cargo",
+      "start_tick": 315,
+      "destination": [
+        0.5,
+        0.0,
+        13.35
+      ],
+      "end_tick": 359,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.388,
+          0.478,
+          13.35
+        ],
+        "floor": true,
+        "velocity": [
+          0.867,
+          0.0,
+          -0.001
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.765,
+            5.317,
+            19.98
+          ],
+          "rotation_degrees": [
+            -29.729,
+            16.595,
+            0.014
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "name": "Expose Rook to the dock watch on the direct approach",
+      "start_tick": 359,
+      "destination": [
+        0.5,
+        0.0,
+        -4.0
+      ],
+      "end_tick": 559,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.488,
+          0.478,
+          -0.153
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.739,
+            4.818,
+            6.373
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": true,
+        "_caption._body.text": "Rook was spotted.  Retrying from the checkpoint…",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.844
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "name": "Wait for the checkpoint to restore arrival",
+      "start_tick": 559,
+      "end_tick": 638,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.5,
+            9.828,
+            36.765
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "name": "Explicit restart returns to fresh arrival",
+      "start_tick": 638,
+      "end_tick": 654,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.85,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "name": "Ordinary arrival performance sample",
+      "start_tick": 654,
+      "performance": {
+        "frames": 60,
+        "frame_ms_p50": 16.68,
+        "frame_ms_p95": 17.013,
+        "draw_calls_mean": 1942.9,
+        "primitives_mean": 398413.0,
+        "viewport_pixels": "(872.0, 545.0)",
+        "refresh_mode": 1
+      },
+      "end_tick": 718,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 4.78333333333334,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "name": "Draw the quay and ship together",
+      "start_tick": 718,
+      "end_tick": 719,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 4.78333333333334,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "phase",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "checkpoint",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "_restart_queued",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "checkpoint",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.75,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.5,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.25,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.954,
+          3.278,
+          28.93
+        ],
+        "floor": true,
+        "velocity": [
+          -1.2,
+          0.0,
+          -4.025
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.731,
+            10.018,
+            35.472
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -5.023,
+          3.278,
+          28.325
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.782,
+            10.018,
+            34.867
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -5.003,
+          3.278,
+          27.275
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.753,
+            10.018,
+            33.772
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.983,
+          3.278,
+          26.225
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.731,
+            10.018,
+            32.713
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.024,
+          0.0,
+          6.824
+        ]
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.963,
+          2.8,
+          25.162
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.711,
+            9.807,
+            31.659
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -1.747,
+          0.0,
+          6.501
+        ]
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.943,
+          2.332,
+          24.111
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.69,
+            9.343,
+            30.599
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -1.465,
+          0.0,
+          6.151
+        ]
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.923,
+          1.864,
+          23.06
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.67,
+            8.877,
+            29.547
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -1.182,
+          0.0,
+          5.801
+        ]
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.903,
+          1.397,
+          22.009
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.65,
+            8.41,
+            28.496
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -0.899,
+          0.0,
+          5.451
+        ]
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.883,
+          0.931,
+          20.958
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.63,
+            7.943,
+            27.445
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -0.616,
+          0.0,
+          5.101
+        ]
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.863,
+          0.478,
+          19.908
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.61,
+            7.477,
+            26.394
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -0.333,
+          0.0,
+          4.751
+        ]
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.843,
+          0.478,
+          18.858
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.59,
+            7.269,
+            25.344
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -0.051,
+          0.0,
+          4.401
+        ]
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.823,
+          0.478,
+          17.808
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.57,
+            7.228,
+            24.294
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.232,
+          0.0,
+          4.051
+        ]
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.803,
+          0.478,
+          16.758
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.55,
+            7.22,
+            23.244
+          ],
+          "rotation_degrees": [
+            -39.09,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.515,
+          0.0,
+          3.701
+        ]
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.783,
+          0.478,
+          15.708
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.53,
+            6.983,
+            22.194
+          ],
+          "rotation_degrees": [
+            -38.042,
+            16.595,
+            0.017
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.798,
+          0.0,
+          3.351
+        ]
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.763,
+          0.478,
+          14.659
+        ],
+        "floor": true,
+        "velocity": [
+          0.08,
+          0.0,
+          -4.199
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.51,
+            6.297,
+            21.144
+          ],
+          "rotation_degrees": [
+            -34.814,
+            16.595,
+            0.016
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.588,
+          0.478,
+          14.006
+        ],
+        "floor": true,
+        "velocity": [
+          2.799,
+          0.0,
+          -1.18
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.308,
+            5.789,
+            20.552
+          ],
+          "rotation_degrees": [
+            -32.253,
+            16.595,
+            0.015
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -3.605,
+          0.478,
+          13.688
+        ],
+        "floor": true,
+        "velocity": [
+          4.0,
+          0.0,
+          -1.28
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -1.24,
+            5.55,
+            20.266
+          ],
+          "rotation_degrees": [
+            -30.991,
+            16.595,
+            0.014
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -2.631,
+          0.478,
+          13.376
+        ],
+        "floor": true,
+        "velocity": [
+          2.413,
+          0.0,
+          -0.772
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -0.254,
+            5.334,
+            19.962
+          ],
+          "rotation_degrees": [
+            -29.822,
+            16.595,
+            0.014
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -1.629,
+          0.478,
+          13.354
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          -0.007
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            0.76,
+            5.319,
+            19.974
+          ],
+          "rotation_degrees": [
+            -29.741,
+            16.595,
+            0.014
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -0.579,
+          0.478,
+          13.352
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          -0.007
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            1.814,
+            5.318,
+            19.98
+          ],
+          "rotation_degrees": [
+            -29.735,
+            16.595,
+            0.014
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "tick": 360,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.388,
+          0.478,
+          13.35
+        ],
+        "floor": true,
+        "velocity": [
+          0.867,
+          0.0,
+          -0.001
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.765,
+            5.317,
+            19.98
+          ],
+          "rotation_degrees": [
+            -29.729,
+            16.595,
+            0.014
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.948,
+          0.0,
+          3.136
+        ]
+      }
+    },
+    {
+      "tick": 375,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.45,
+          0.478,
+          12.587
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.729,
+            4.925,
+            19.119
+          ],
+          "rotation_degrees": [
+            -27.535,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.913,
+          0.0,
+          3.059
+        ]
+      }
+    },
+    {
+      "tick": 390,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.453,
+          0.478,
+          11.537
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.709,
+            4.818,
+            18.032
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.857,
+          0.0,
+          2.696
+        ]
+      }
+    },
+    {
+      "tick": 405,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.456,
+          0.478,
+          10.487
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.708,
+            4.818,
+            16.974
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.8,
+          0.0,
+          2.249
+        ]
+      }
+    },
+    {
+      "tick": 420,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.459,
+          0.478,
+          9.437
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.71,
+            4.818,
+            15.923
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.744,
+          0.0,
+          1.803
+        ]
+      }
+    },
+    {
+      "tick": 435,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.462,
+          0.478,
+          8.387
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.713,
+            4.818,
+            14.873
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.688,
+          0.0,
+          1.356
+        ]
+      }
+    },
+    {
+      "tick": 450,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.466,
+          0.478,
+          7.337
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.716,
+            4.818,
+            13.823
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.631,
+          0.0,
+          0.91
+        ]
+      }
+    },
+    {
+      "tick": 465,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.469,
+          0.478,
+          6.287
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.719,
+            4.818,
+            12.773
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.575,
+          0.0,
+          0.463
+        ]
+      }
+    },
+    {
+      "tick": 480,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.472,
+          0.478,
+          5.237
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.722,
+            4.818,
+            11.723
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.519,
+          0.0,
+          0.017
+        ]
+      }
+    },
+    {
+      "tick": 495,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.475,
+          0.478,
+          4.187
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.726,
+            4.818,
+            10.673
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.462,
+          0.0,
+          -0.43
+        ]
+      }
+    },
+    {
+      "tick": 510,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.478,
+          0.478,
+          3.137
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.729,
+            4.818,
+            9.623
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.814
+        ]
+      }
+    },
+    {
+      "tick": 525,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.482,
+          0.478,
+          2.087
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.732,
+            4.818,
+            8.573
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.852
+        ]
+      }
+    },
+    {
+      "tick": 540,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.485,
+          0.478,
+          1.037
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.735,
+            4.818,
+            7.523
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.852
+        ]
+      }
+    },
+    {
+      "tick": 555,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.488,
+          0.478,
+          -0.013
+        ],
+        "floor": true,
+        "velocity": [
+          0.013,
+          0.0,
+          -4.2
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.738,
+            4.818,
+            6.473
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.852
+        ]
+      }
+    },
+    {
+      "tick": 570,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.488,
+          0.478,
+          -0.153
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.738,
+            4.818,
+            6.442
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": true,
+        "_caption._body.text": "Rook was spotted.  Retrying from the checkpoint…",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.844
+        ]
+      }
+    },
+    {
+      "tick": 585,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.488,
+          0.478,
+          -0.153
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.738,
+            4.818,
+            6.47
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": true,
+        "_caption._body.text": "Rook was spotted.  Retrying from the checkpoint…",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.844
+        ]
+      }
+    },
+    {
+      "tick": 600,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.488,
+          0.478,
+          -0.153
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.738,
+            4.818,
+            6.476
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": true,
+        "_caption._body.text": "Rook was spotted.  Retrying from the checkpoint…",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.844
+        ]
+      }
+    },
+    {
+      "tick": 615,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          0.488,
+          0.478,
+          -0.153
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.738,
+            4.818,
+            6.477
+          ],
+          "rotation_degrees": [
+            -26.918,
+            16.595,
+            0.013
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 0.0,
+        "_restart_queued": true,
+        "_caption._body.text": "Rook was spotted.  Retrying from the checkpoint…",
+        "Guards/DockWatch:global_position": [
+          0.431,
+          0.0,
+          -0.844
+        ]
+      }
+    },
+    {
+      "tick": 630,
+      "state": {
+        "scene": "",
+        "phase": null,
+        "checkpoint": null,
+        "modal": null,
+        "player.quay_intro": null,
+        "_restart_queued": null,
+        "_caption._body.text": null,
+        "Guards/DockWatch:global_position": null
+      }
+    },
+    {
+      "tick": 645,
+      "state": {
+        "scene": "",
+        "phase": null,
+        "checkpoint": null,
+        "modal": null,
+        "player.quay_intro": null,
+        "_restart_queued": null,
+        "_caption._body.text": null,
+        "Guards/DockWatch:global_position": null
+      }
+    },
+    {
+      "tick": 660,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.76666666666667,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 675,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.51666666666667,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 690,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.26666666666667,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    },
+    {
+      "tick": 705,
+      "state": {
+        "scene": "res://Levels/TheLastBarrel.tscn",
+        "player": [
+          -4.75,
+          3.278,
+          29.6
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.0,
+            29.2,
+            46.0
+          ],
+          "rotation_degrees": [
+            -34.048,
+            19.747,
+            -1.751
+          ],
+          "fov": 46.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 0,
+        "checkpoint": 0,
+        "modal": 0,
+        "player.quay_intro": 5.01666666666667,
+        "_restart_queued": false,
+        "_caption._body.text": "The fish stalls are shut. If the tip is right, the Night Seal sails from the quay below.",
+        "Guards/DockWatch:global_position": [
+          -2.1,
+          0.0,
+          6.9
+        ]
+      }
+    }
+  ]
+}

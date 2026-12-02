@@ -319,9 +319,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if phase == Phase.ENDING:
 		if event.is_action_pressed("dialogue_advance"):
-			comic.controller = controller
-			comic.advance()
 			get_viewport().set_input_as_handled()
+			if comic.panel == Comic.CAPTIONS.size() - 1:
+				get_tree().change_scene_to_file("res://Levels/DeadLetterLift.tscn")
+			else:
+				comic.controller = controller
+				comic.advance()
 		return
 	if _restart_queued or phase == Phase.LOADING or _quarters_intro > 0.0:
 		return
