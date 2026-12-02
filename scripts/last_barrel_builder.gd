@@ -37,6 +37,7 @@ func build() -> Node3D:
 	_office(office)
 	_build_upper_floor(office)
 	_build_break_court(quay)
+	_lived_in_details(office, quay)
 	var ships := kit.group(level, "Ships")
 	_ships(ships)
 	var cargo := kit.group(level, "Cargo")
@@ -69,13 +70,13 @@ func build() -> Node3D:
 
 func _quay(quay: Node3D) -> void:
 	var paving := kit.group(quay, "Paving")
-	kit.box(paving, Vector3(28, 0.34, 28), Vector3(0, -0.17, 3))
-	_wall_span(quay, Vector3(-14, 0, -11), Vector3.RIGHT, 19.0, true)
+	kit.box(paving, Vector3(46, 0.34, 28), Vector3(-9, -0.17, 3))
+	_wall_span(quay, Vector3(-32, 0, -11), Vector3.RIGHT, 37.0, true)
 	_wall_span(quay, Vector3(7, 0, -11), Vector3.RIGHT, 7.0)
-	_wall_span(quay, Vector3(-14, 0, -11), Vector3.BACK, 28.0)
+	_wall_span(quay, Vector3(-32, 0, -11), Vector3.BACK, 28.0)
 	_wall_span(quay, Vector3(14, 0, -11), Vector3.BACK, 17.5)
 	_wall_span(quay, Vector3(14, 0, 9.4), Vector3.BACK, 7.6)
-	_wall_span(quay, Vector3(-14, 0, 17), Vector3.RIGHT, 7.75, true)
+	_wall_span(quay, Vector3(-32, 0, 17), Vector3.RIGHT, 25.75, true)
 	_wall_span(quay, Vector3(-3.25, 0, 17), Vector3.RIGHT, 17.25, true)
 	_market_approach(quay)
 	for x in [-6.2, -3.3]:
@@ -188,12 +189,20 @@ func _descent(parent: Node3D, title: String, x: float, width: float, start: floa
 
 func _office(office: Node3D) -> void:
 	var ground := kit.group(office, "GroundFloor")
+	var coat_rack := preload("res://Modules/Gameplay/LastBarrel/coat_rack.tscn").instantiate() as Node3D
+	coat_rack.position = OFFICE.COAT_RACK
+	coat_rack.rotation.y = OFFICE.COAT_RACK_YAW
+	ground.add_child(coat_rack)
 	var loft := kit.group(office, "UpperFloor")
 	var shell := kit.group(office, "ExteriorWalls")
 	var width: float = OFFICE.EAST - OFFICE.WEST
 	var depth: float = OFFICE.FRONT - OFFICE.REAR
-	_wall_span(ground, Vector3(OFFICE.WEST, 0, OFFICE.REAR), Vector3.RIGHT, width)
-	_wall_span(ground, Vector3(OFFICE.WEST, 0, OFFICE.REAR), Vector3.BACK, depth)
+	_wall_span(ground, Vector3(-7.45, 0, OFFICE.REAR), Vector3.RIGHT, OFFICE.EAST + 7.45)
+	_build_kitchen(ground)
+	_wall_span(ground, Vector3(OFFICE.WEST, 0, OFFICE.REAR), Vector3.BACK, 3.45)
+	_wall_span(ground, Vector3(OFFICE.WEST, 0, 0.95), Vector3.BACK, OFFICE.FRONT - 0.95)
+	_build_west_rooms(office)
+	_build_west_exterior(office)
 	_wall_span(shell, Vector3(OFFICE.EAST, 0, OFFICE.REAR), Vector3.BACK, depth)
 	# The window opening is visual only. Its wall still blocks traversal.
 	kit.box(shell, Vector3(5.55, 2.6, 0.6), Vector3(-9.825, 1.3, OFFICE.FRONT))
@@ -231,6 +240,177 @@ func _office(office: Node3D) -> void:
 	_solid(loft, "WritingCabinet", Vector3(-4.1, 3.45, -1.1), Vector3(0.52, 1.3, 1.8), WOOD)
 	_box(loft, "OfficeRunner", Vector3(-7.7, 2.821, -1.6), Vector3(2.1, 0.025, 3.0), Color("63524b"))
 	_sign(office, "SHIPMASTER", Vector3(-6.1, 2.93, 4.5))
+
+
+func _build_west_rooms(office: Node3D) -> void:
+	# Two broad rooms share a doorway; each stays on its own render layer.
+	for spec in [["DiningRoom", -17.125], ["SleepingRoom", -26.175]]:
+		var room := kit.group(office, spec[0])
+		var x: float = spec[1]
+		_solid(room, "Floor", Vector3(x, -0.04, 0.05), Vector3(9.05, 0.16, 8.9), WOOD)
+		for board in 18:
+			_box(room, "Floorboard", Vector3(x - 4.27 + board * 0.50, 0.052, 0.05), Vector3(0.485, 0.025, 8.65), WOOD.lightened(0.025 * (board % 4)))
+		if spec[0] == "SleepingRoom":
+			_solid(room, "NorthWallWest", Vector3(-28.25, 1.3, -4.4), Vector3(4.9, 2.6, 0.25), TRIM)
+			_solid(room, "NorthWallEast", Vector3(-22.725, 1.3, -4.4), Vector3(2.15, 2.6, 0.25), TRIM)
+		else:
+			_solid(room, "NorthWall", Vector3(x, 1.3, -4.4), Vector3(9.05, 2.6, 0.25), TRIM)
+		_solid(room, "SouthWall", Vector3(x, 1.3, 4.5), Vector3(9.05, 2.6, 0.25), TRIM)
+	_solid(office.get_node("SleepingRoom"), "WestWall", Vector3(-30.7, 1.3, 0.05), Vector3(0.25, 2.6, 8.9), TRIM)
+	var dining := office.get_node("DiningRoom")
+	for z in [-2.675, 2.725]:
+		_solid(dining, "Partition", Vector3(-21.65, 1.3, z), Vector3(0.25, 2.6, 3.45), TRIM)
+	_solid(dining, "DiningTable", Vector3(-17.1, 0.45, -1.9), Vector3(2.8, 0.9, 1.1), WOOD)
+	_solid(dining, "Sideboard", Vector3(-18.3, 0.6, -3.95), Vector3(2.8, 1.2, 0.65), WOOD)
+	var sleeping := office.get_node("SleepingRoom")
+	_solid(sleeping, "BedFrame", Vector3(-28.1, 0.30, -2.35), Vector3(2.4, 0.6, 3.2), WOOD)
+	_box(sleeping, "Bedding", Vector3(-28.1, 0.65, -2.35), Vector3(2.2, 0.2, 2.9), Color("777d79"))
+	_box(sleeping, "Pillow", Vector3(-28.1, 0.8, -3.3), Vector3(1.2, 0.15, 0.5), Color("d5c6aa"))
+	_solid(sleeping, "Chest", Vector3(-23.0, 0.4, -3.5), Vector3(1.4, 0.8, 0.7), WOOD)
+	var rear := kit.group(sleeping, "BackDoor")
+	rear.position = Vector3(-25.8, 0, -4.4)
+	_solid(rear, "Leaf", Vector3(0.9, 1.15, 0), Vector3(1.8, 2.3, 0.14), WOOD)
+	_box(rear, "Handle", Vector3(1.55, 1.05, 0.12), Vector3(0.12, 0.12, 0.12), BRASS)
+	var chair := kit.group(sleeping, "DoorChair")
+	chair.position = Vector3(-24.9, 0, -3.65)
+	_solid(chair, "Seat", Vector3(0, 0.42, 0), Vector3(0.62, 0.14, 0.62), WOOD)
+	_box(chair, "Back", Vector3(0, 0.84, -0.25), Vector3(0.62, 0.8, 0.12), WOOD)
+	for x in [-0.24, 0.24]:
+		for z in [-0.24, 0.24]:
+			_box(chair, "Leg", Vector3(x, 0.2, z), Vector3(0.10, 0.4, 0.10), WOOD)
+	for room in [dining, sleeping]:
+		var lamp := OmniLight3D.new()
+		lamp.position = Vector3(-17.1 if room == dining else -26.2, 2.3, 0)
+		lamp.light_color = Color("ffcb86")
+		lamp.light_energy = 1.2
+		lamp.omni_range = 8.0
+		room.add_child(lamp)
+	for data in [["DiningDoor", -12.6], ["BedroomDoor", -21.65]]:
+		var hinge := kit.group(office.get_node("GroundFloor") if data[0] == "DiningDoor" else dining, data[0])
+		hinge.position = Vector3(data[1], 0, -0.92)
+		_solid(hinge, "Leaf", Vector3(0, 1.15, 0.92), Vector3(0.13, 2.3, 1.84), WOOD)
+		_box(hinge, "Handle", Vector3(0.12, 1.05, 1.55), Vector3(0.12, 0.12, 0.12), BRASS)
+
+
+func _build_west_exterior(office: Node3D) -> void:
+	# Exterior-only shell: the interior remains on its room visibility layers.
+	var facade := kit.group(office, "WestExterior")
+	for side in [-1, 1]:
+		var roof := _box(facade, "WingSlateRoof", Vector3(-21.65, 3.35, 2.32 * side), Vector3(18.35, 0.18, 4.9), Color("283546"))
+		roof.rotation.x = 0.24 * side
+	# Different infill on the dining and bedroom wings gives each its own character.
+	for x in [-28.3, -26.7, -23.3, -19.9, -18.2, -16.4, -14.7]:
+		_box(facade, "FacadeBay", Vector3(x, 1.36, 4.63), Vector3(1.35, 2.25, 0.08), Color("625b59") if x < -21.65 else Color("706158"))
+	for z in [-4.43, 4.53]:
+		if z < 0:
+			_box(facade, "StoneFacade", Vector3(-28.25, 1.25, z), Vector3(4.9, 2.5, 0.20), Color("514c50"))
+			_box(facade, "StoneFacade", Vector3(-18.2, 1.25, z), Vector3(11.2, 2.5, 0.20), Color("514c50"))
+		else:
+			_box(facade, "StoneFacade", Vector3(-21.65, 1.25, z), Vector3(18.1, 2.5, 0.20), Color("514c50"))
+		for x in [-30.5, -27.5, -24.5, -21.65, -18.6, -15.5, -12.8]:
+			if z < 0 and x == -24.5:
+				continue
+			_box(facade, "TimberPost", Vector3(x, 1.45, z), Vector3(0.20, 2.9, 0.25), WOOD)
+		_box(facade, "EavesBeam", Vector3(-21.65, 2.7, z), Vector3(18.3, 0.25, 0.3), WOOD)
+		for x in [-28.5, -22.7, -18.4, -15.2]:
+			_box(facade, "Window", Vector3(x, 1.55, z + (0.12 if z > 0 else -0.12)), Vector3(1.25, 1.0, 0.08), Color("d69b5b"))
+			_box(facade, "Mullion", Vector3(x, 1.55, z + (0.18 if z > 0 else -0.18)), Vector3(0.08, 1.0, 0.08), TRIM)
+	_box(facade, "WestGable", Vector3(-30.72, 1.5, 0.05), Vector3(0.22, 3.0, 9.0), Color("514c50"))
+	# A visible door on the rear facade is decorative; the room's hinged leaf supplies collision.
+
+	var yard := kit.group(office.get_parent(), "SailRepairYard")
+	_solid(yard, "SailBench", Vector3(-24.0, 0.45, 10.0), Vector3(3.1, 0.9, 1.0), WOOD)
+	_box(yard, "Canvas", Vector3(-24.0, 0.93, 10.0), Vector3(2.0, 0.06, 0.75), Color("c9bd9f"))
+	for x in [-28.0, -25.0]:
+		_solid(yard, "DryingPost", Vector3(x, 1.2, 13.0), Vector3(0.16, 2.4, 0.16), WOOD)
+	_box(yard, "DryingRail", Vector3(-26.5, 2.2, 13.0), Vector3(3.15, 0.14, 0.14), WOOD)
+	_box(yard, "HangingSail", Vector3(-26.5, 1.35, 13.0), Vector3(2.35, 1.55, 0.08), Color("beb49c"))
+	_barrel(yard, Vector3(-29, 0, 9), 1.1)
+	_barrel(yard, Vector3(-27.8, 0, 9), 1.1)
+	_sign(yard, "SAIL REPAIR", Vector3(-26.5, 2.6, 13.0))
+	var yard_light := OmniLight3D.new()
+	yard_light.position = Vector3(-24.0, 2.6, 10.0)
+	yard_light.light_color = Color("ffca85")
+	yard_light.light_energy = 1.0
+	yard_light.omni_range = 6.5
+	yard.add_child(yard_light)
+
+
+func _lived_in_details(office: Node3D, quay: Node3D) -> void:
+	# Pass 1: daily routines in the quarters, kept against furniture and walls.
+	var dining := office.get_node("DiningRoom") as Node3D
+	_box(dining, "TableRunner", Vector3(-17.1, 0.914, -1.9), Vector3(1.8, 0.025, 0.43), Color("986b50"))
+	for x in [-17.8, -16.4]:
+		_box(dining, "PlaceMat", Vector3(x, 0.935, -1.9), Vector3(0.48, 0.015, 0.38), Color("d3c1a0"))
+		_box(dining, "Plate", Vector3(x, 0.96, -1.9), Vector3(0.27, 0.04, 0.27), Color("d9d2bd"))
+	_box(dining, "Cup", Vector3(-17.1, 1.0, -1.9), Vector3(0.14, 0.15, 0.14), Color("9c7356"))
+	_box(dining, "FoldedCloth", Vector3(-18.8, 1.22, -3.95), Vector3(0.52, 0.08, 0.38), Color("b7ad96"))
+	_box(dining, "Ledger", Vector3(-17.8, 1.23, -3.95), Vector3(0.48, 0.08, 0.34), Color("6a5144"))
+	var sleeping := office.get_node("SleepingRoom") as Node3D
+	_box(sleeping, "BedThrow", Vector3(-28.1, 0.77, -1.65), Vector3(2.16, 0.06, 0.65), Color("675b53"))
+	_box(sleeping, "BedsideRug", Vector3(-26.1, 0.08, -1.4), Vector3(1.05, 0.025, 2.0), Color("765343"))
+	_box(sleeping, "SeaChart", Vector3(-27.0, 1.48, -4.245), Vector3(1.2, 0.7, 0.025), Color("b7a483"))
+	_box(sleeping, "ChartRail", Vector3(-27.0, 1.86, -4.21), Vector3(1.35, 0.06, 0.06), WOOD)
+	var kitchen := office.get_node("GroundFloor/Kitchen") as Node3D
+	_box(kitchen, "ChoppingBoard", Vector3(-10.4, 1.052, -7.5), Vector3(0.9, 0.025, 0.48), Color("a77c55"))
+	for x in [-11.25, -10.95]:
+		_box(kitchen, "CupboardJar", Vector3(x, 1.17, -7.57), Vector3(0.18, 0.25, 0.18), Color("7f8d7b"))
+	# Pass 2: the repair yard tells the story of work paused for the night.
+	var yard := quay.get_node("SailRepairYard") as Node3D
+	_box(yard, "CanvasPatch", Vector3(-23.9, 0.974, 10), Vector3(0.55, 0.018, 0.37), Color("9f957e"))
+	_box(yard, "WoodenMallet", Vector3(-22.95, 0.96, 10.1), Vector3(0.6, 0.07, 0.09), WOOD)
+	_box(yard, "MalletHead", Vector3(-22.68, 1.0, 10.1), Vector3(0.18, 0.16, 0.24), TRIM)
+	_box(yard, "SpareSail", Vector3(-29.9, 0.10, 12.5), Vector3(1.2, 0.2, 0.6), Color("aaa28f"))
+	_box(yard, "YardNotice", Vector3(-28.02, 1.55, 13.1), Vector3(0.5, 0.46, 0.03), Color("caba99"))
+	# Pass 3: subtle traces of use, with no new obstacles in circulation routes.
+	var ground := office.get_node("GroundFloor") as Node3D
+	_box(ground, "DoorMat", Vector3(-6.1, 0.04, 3.95), Vector3(1.05, 0.035, 0.55), Color("6f5c49"))
+	_box(dining, "WornRunner", Vector3(-17.0, 0.08, 1.85), Vector3(3.0, 0.025, 1.15), Color("6c5550"))
+	var loft := office.get_node("UpperFloor") as Node3D
+	_box(loft, "LooseLetter", Vector3(-11.2, 3.01, 2.15), Vector3(0.38, 0.02, 0.25), Color("c2af8d"))
+	_box(yard, "WornCanvas", Vector3(-21.0, 0.025, 11.9), Vector3(1.35, 0.025, 0.62), Color("847d6c"))
+	# A few asymmetric personal and workshop details break the repeated grid.
+	_box(sleeping, "BookOnChest", Vector3(-23.1, 0.83, -3.45), Vector3(0.42, 0.08, 0.28), Color("825948"))
+	_box(sleeping, "FoldedBlanket", Vector3(-27.85, 0.81, -1.2), Vector3(0.55, 0.12, 0.36), Color("9b8066"))
+	_box(dining, "Shelf", Vector3(-20.7, 1.55, -4.22), Vector3(1.2, 0.1, 0.32), WOOD)
+	for x in [-21.0, -20.7, -20.4]:
+		_box(dining, "ShelfCup", Vector3(x, 1.68, -4.21), Vector3(0.16, 0.18, 0.16), Color("b3a18b"))
+	_box(kitchen, "HangingTowel", Vector3(-12.43, 1.1, -6.9), Vector3(0.05, 0.65, 0.38), Color("b3a996"))
+	_box(yard, "ThreadSpool", Vector3(-25.15, 1.03, 10.05), Vector3(0.16, 0.20, 0.16), Color("cbb995"))
+	_box(yard, "PatchBundle", Vector3(-29.8, 0.24, 12.5), Vector3(0.48, 0.1, 0.4), Color("d1bfa2"))
+
+
+func _build_kitchen(ground: Node3D) -> void:
+	var kitchen := kit.group(ground, "Kitchen")
+	_solid(kitchen, "KitchenFloor", Vector3(-10.02, -0.07, -6.2), Vector3(5.15, 0.14, 3.6), WOOD)
+	_wall_span(kitchen, Vector3(-12.6, 0, -8.0), Vector3.RIGHT, 5.15)
+	_wall_span(kitchen, Vector3(-12.6, 0, -8.0), Vector3.BACK, 3.6)
+	_wall_span(kitchen, Vector3(-7.45, 0, -8.0), Vector3.BACK, 3.6)
+	_solid(kitchen, "KitchenCounter", Vector3(-10.15, 0.48, -7.55), Vector3(3.65, 0.96, 0.68), WOOD)
+	_box(kitchen, "CounterTop", Vector3(-10.15, 0.99, -7.55), Vector3(3.8, 0.10, 0.78), WOOD.lightened(0.20))
+	var cheese := MeshInstance3D.new()
+	cheese.name = "Cheese"
+	var wedge := PrismMesh.new()
+	wedge.size = Vector3(0.42, 0.23, 0.34)
+	wedge.material = _material(Color("e8b94e"))
+	cheese.mesh = wedge
+	cheese.position = Vector3(-10.65, 1.15, -7.52)
+	kitchen.add_child(cheese)
+	_box(kitchen, "KnifeBlade", Vector3(-10.08, 1.055, -7.53), Vector3(0.36, 0.025, 0.09), Color("b9c2c3"))
+	_box(kitchen, "KnifeHandle", Vector3(-9.80, 1.065, -7.53), Vector3(0.20, 0.045, 0.08), TRIM)
+	var table := kit.group(kitchen, "KitchenTable")
+	table.position = Vector3(-9.8, 0, -5.7)
+	_box(table, "Tabletop", Vector3(0, 0.94, 0), Vector3(1.9, 0.14, 1.2), WOOD.lightened(0.12))
+	for x in [-0.78, 0.78]:
+		for z in [-0.46, 0.46]:
+			_solid(table, "TableLeg", Vector3(x, 0.45, z), Vector3(0.12, 0.9, 0.12), WOOD)
+	var lamp := OmniLight3D.new()
+	lamp.name = "KitchenLight"
+	lamp.position = Vector3(-10.2, 2.35, -6.4)
+	lamp.light_color = Color("ffcb86")
+	lamp.light_energy = 1.1
+	lamp.omni_range = 5.5
+	kitchen.add_child(lamp)
 
 
 func _build_upper_floor(office: Node3D) -> void:

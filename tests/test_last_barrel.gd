@@ -136,12 +136,21 @@ func _play_quay() -> void:
 	var landing: MeshInstance3D = level.get_node("Quay/Office/UpperFloor/Landing")
 	var tread: MeshInstance3D = level.get_node("Quay/Office/Staircase/OakTread")
 	var outside_mask: int = level.camera.cull_mask
-	level._place_player(Vector3(-8.0, 0.49, -5.35))
+	level._place_player(Vector3(-7.0, 0.49, -5.35))
 	_check(level.camera.global_position.y > level.OFFICE.ROOF_PEAK and roof.is_visible_in_tree()
 		and (level.camera.cull_mask & roof.layers) != 0,
 		"The exterior camera clears the roof even from behind the office")
 	level._place_player(Vector3(-6.1, 0.49, 5.45))
-	_check(await _walk(Vector3(-6.1, 0, 2.55), 1.9), "Rook can cross the picked doorway")
+	_check(await _walk(Vector3(-6.1, 0, 3.84), 1.9, true), "Rook can cross the picked doorway")
+	_check(level._quarters_intro > 0.0 and level.player.interaction_locked, "The doorway starts the hiding cutscene and locks movement")
+	for frame in 240:
+		if level._quarters_intro == 0.0:
+			break
+		await physics_frame
+	_check(level._behind_coats() and not level._seen() and not level.player.interaction_locked,
+		"The cutscene returns control while Rook is hidden behind the coats")
+	_check(await _walk(Vector3(-6.1, 0, 3.84), 1.9) and await _walk(Vector3(-6.1, 0, 2.55), 1.9),
+		"Rook can leave the coats and reach the stair approach during the opening")
 	level._place_player(level.player.position)
 	var downstairs_mask: int = level.camera.cull_mask
 	_check(level.camera.environment != null and level.camera.environment.background_color == Color.BLACK
@@ -209,6 +218,7 @@ func _play_quay() -> void:
 		return
 	_check(await _walk(Vector3(-6.10, 0, 3.55), 1.9), "Rook can approach the door from the foot of the stairs")
 	level._place_player(level.player.position)
+	await create_timer(0.4).timeout
 	_check(level.camera.cull_mask == downstairs_mask and level.phase == level.Phase.LEAVE_OFFICE,
 		"The lower view returns on descent and the office objective stays active inside")
 	await _tap(KEY_E)
@@ -367,20 +377,22 @@ func _check_checkpoints() -> void:
 	_check(level.get_node("Ships/Fire/PortAisle/FireLight").visible, "The starboard passage remains the clear route on a late retry")
 
 
-func _walk(destination: Vector3, speed := 4.2) -> bool:
+func _walk(destination: Vector3, speed := 4.2, expect_entry := false) -> bool:
 	var player: CharacterBody3D = level.player
 	for frame in 700:
 		await physics_frame
 		if not is_instance_valid(player):
 			return false
 		if player.interaction_locked:
+			if expect_entry and level._quarters_intro > 0.0:
+				return true
 			print("Movement interrupted at ", player.position, " toward ", destination, " / ", level._caption.displayed_text())
 			return false
 		var offset := destination - player.position
 		offset.y = 0
 		if offset.length() < 0.12:
 			player.velocity = Vector3.ZERO
-			return true
+			return not expect_entry
 		player.velocity = offset.normalized() * minf(speed, offset.length() * 60.0)
 		player.velocity.y = -2.0
 		player.move_and_slide()

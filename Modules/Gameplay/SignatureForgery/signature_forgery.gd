@@ -190,7 +190,7 @@ func _draw_draft() -> void:
 			draw_rect(box.grow(2), CYAN, false, 2.0)
 		draw_texture_rect(_stroke_icons[index], box.grow(-6), false)
 	var action := "Submit" if draft.size() == target.size() else "Ink stroke"
-	var controls := "Stick / D-pad   Pick     Circle   %s     Cross   Undo     Triangle   Tuck away" if using_controller else "← →   Pick      E   %s      Space   Undo      Q   Tuck away"
+	var controls := "Stick or D-pad   Pick     Circle   %s     Cross   Undo     Triangle   Tuck away" if using_controller else "← →   Pick      E   %s      Space   Undo      Q   Tuck away"
 	_write(controls % action, Vector2(24, 341), 16, CREAM)
 
 

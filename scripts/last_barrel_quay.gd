@@ -42,17 +42,17 @@ func _lay_setts(paving: Node3D) -> void:
 		joinery.materials[color] = stone
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1842
-	var bedding := _group(paving, "MortarBed", Vector3(0,-0.14,3))
-	joinery.box(bedding, "soot", Vector3.ZERO, Vector3(28,0.24,28))
+	var bedding := _group(paving, "MortarBed", Vector3(-9,-0.14,3))
+	joinery.box(bedding, "soot", Vector3.ZERO, Vector3(46,0.24,28))
 	# Hand-laid courses, broken joints and dressed edges read in low raking light.
 	for course in 48:
 		var z := -11.0 + course * 28.0 / 48.0
-		var strip := _group(paving, "GraniteCourse%02d" % course, Vector3(-14,0,z))
+		var strip := _group(paving, "GraniteCourse%02d" % course, Vector3(-32,0,z))
 		var x := 0.0
-		while x < 27.99:
-			var length := minf(28.0-x, rng.randf_range(0.82,1.53))
-			if 28.0-x-length < 0.3:
-				length = 28.0-x
+		while x < 45.99:
+			var length := minf(46.0-x, rng.randf_range(0.82,1.53))
+			if 46.0-x-length < 0.3:
+				length = 46.0-x
 			var tone: String = STONE_COLORS[rng.randi_range(0,STONE_COLORS.size()-1)]
 			_flagstone(strip, tone, Vector3(x+length/2,0,28.0/96.0), length-0.016, 28.0/48.0-0.016, rng.randf_range(0.015,0.043))
 			x += length
@@ -275,16 +275,38 @@ func _harbor_life(level: Node3D, quay: Node3D, office: Node3D) -> void:
 	for z in [-1.1, 1.1]:
 		joinery.timber(canopy, "oak_dark", Vector3(0.81, -2.9, z), Vector3(0.81, 0, z), 0.11, 0.11)
 
+	# These are the far-shore backdrop. Keep every roof and wall beyond the
+	# expanded quay's west boundary (x = -32), clear of the quarters and yard.
 	var town := _group(quay, "ShoreWarehouses")
-	joinery.box(town, "ironblue", Vector3(-20, -0.79, 13), Vector3(12, 1.53, 32))
-	for z in [6.4, 13.6, 20.8]:
-		var shed := _group(town, "Warehouse", Vector3(-17.1, 0, z))
-		joinery.box(shed, "wainscot", Vector3(0, 1.8, 0), Vector3(4.6, 3.6, 6.6))
+	joinery.box(town, "ironblue", Vector3(-37.1, -0.79, 6.3), Vector3(8.8, 1.53, 35.5))
+	# Different setbacks, spans and roof heights suggest buildings accumulated
+	# around the old waterfront rather than one repeated warehouse module.
+	for spec in [
+		[-36.3, -6.8, 5.3, 4.2, 5.2, "ironblue"],
+		[-37.2, 0.2, 6.0, 5.1, 7.1, "wainscot"],
+		[-36.0, 8.3, 4.9, 3.7, 6.3, "oak_dark"],
+		[-37.0, 16.3, 5.7, 4.6, 6.7, "ironblue"],
+		[-36.5, 23.8, 5.1, 4.0, 6.0, "wainscot"],
+	]:
+		var x: float = spec[0]
+		var z: float = spec[1]
+		var width: float = spec[2]
+		var height: float = spec[3]
+		var depth: float = spec[4]
+		var shed := _group(town, "Warehouse", Vector3(x, 0, z))
+		joinery.box(shed, spec[5], Vector3(0, height * 0.5, 0), Vector3(width, height, depth))
 		for side in [-1.0, 1.0]:
-			joinery.box(shed, "blue", Vector3(side * 1.25, 3.94, 0), Vector3(2.75, 0.18, 7.05), Basis(Vector3.BACK, -side * 0.31))
-		for window_z in [-1.7, 1.7]:
-			joinery.box(shed, "lamp", Vector3(2.32, 2.52, window_z), Vector3(0.04, 0.53, 0.62))
-			joinery.box(shed, "frame", Vector3(2.36, 2.52, window_z), Vector3(0.05, 0.56, 0.07))
+			joinery.box(shed, "blue" if height > 4.0 else "ironblue",
+				Vector3(side * width * 0.25, height + 0.32, 0),
+				Vector3(width * 0.55, 0.18, depth + 0.45), Basis(Vector3.BACK, -side * 0.31))
+		var front := width * 0.5 + 0.035
+		# Working loading doors and sparse lit windows face the quay.
+		joinery.box(shed, "oak_dark", Vector3(front, 1.0, -depth * 0.19), Vector3(0.07, 2.0, 1.45))
+		for offset in [-0.46, 0.0, 0.46]:
+			joinery.box(shed, "frame", Vector3(front + 0.04, 1.0, -depth * 0.19 + offset), Vector3(0.05, 1.92, 0.06))
+		joinery.box(shed, "lamp", Vector3(front, height * 0.68, depth * 0.20), Vector3(0.06, 0.56, 0.66))
+		joinery.box(shed, "frame", Vector3(front + 0.04, height * 0.68, depth * 0.20), Vector3(0.05, 0.59, 0.07))
+		joinery.box(shed, "oak", Vector3(front, height - 0.18, 0), Vector3(0.12, 0.18, depth + 0.2))
 
 	var lighter := _group(level.get_node("Ships/PotatoLighter"), "LighterFittings", Vector3(-8.3, 0, -17.7))
 	for side in [-1.0, 1.0]:

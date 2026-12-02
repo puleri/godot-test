@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://depi1bcdq0ukw"]
+
+[ext_resource type="PackedScene" uid="uid://oyedjp3kxcwe" path="res://Levels/TheLastBarrel.tscn" id="level"]
+
+[node name="TheLastBarrelQuarters" unique_id=27911890 instance=ExtResource("level")]
+start_in_quarters = true
+
+[node name="CoatRack" parent="Quay/Office/GroundFloor" parent_id_path=PackedInt32Array(1727798032) index="0"]
+transform = Transform3D(0.63196564, 0, 0.7749966, 0, 1, 0, -0.7749966, 0, 0.63196564, -4.900217, 0, 2.9901958)

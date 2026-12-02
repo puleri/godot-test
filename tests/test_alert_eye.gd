@@ -16,6 +16,17 @@ func _run() -> void:
 	root.add_child(eye)
 	var bar: TextureProgressBar = eye.texture_progress_bar
 	_check(bar.value == 0 and bar.tint_over.a == 0, "No guards starts empty and clear")
+	eye.location_hidden = true
+	eye.refresh()
+	await create_timer(0.4).timeout
+	_check(eye._closed_target and eye._closed_amount > 0.99, "Location cover closes the eye")
+	eye.extra_awareness = 0.4
+	eye.refresh()
+	await create_timer(0.4).timeout
+	_check(not eye._closed_target and eye._closed_amount < 0.01 and is_equal_approx(bar.value, 40), "Awareness reopens the eye in cover")
+	eye.extra_awareness = 0.0
+	eye.location_hidden = false
+	eye.refresh()
 	var first := _guard()
 	var second := _guard()
 	_check(first.is_in_group("stealth_guards"), "Real guard ready registers the shared group")
