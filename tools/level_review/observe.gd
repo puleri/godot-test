@@ -12,6 +12,7 @@ var _rendered: bool
 var _events: Array[Dictionary] = []
 var _checks: Array[Dictionary] = []
 var _trace: Array[Dictionary] = []
+var _capture_names: Dictionary = {}
 var _physics_tick := 0
 var _failed := false
 var _recording := false
@@ -314,9 +315,10 @@ func _record_frame() -> void:
 
 
 func _capture(label: String) -> bool:
-	if not label.is_valid_filename():
-		printerr("Invalid capture label: ", label)
+	if not label.is_valid_filename() or _capture_names.has(label):
+		printerr("Invalid or repeated capture label: ", label)
 		return false
+	_capture_names[label] = true
 	var was_paused := paused
 	paused = true
 	await process_frame

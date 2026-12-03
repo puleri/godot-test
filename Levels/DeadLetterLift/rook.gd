@@ -2,6 +2,7 @@ extends "res://scripts/exchange_player.gd"
 ## Keep the shared movement and noise model while framing the harbor as a cutaway.
 
 const FOLLOW_OFFSET := Vector3(2.2, 5.2, 8.6)
+const BRIDGE_OFFSET := Vector3(-1.65, 5.2, 8.6)
 const DISPATCH_OFFSET := Vector3(-1.6, 5.7, 8.6)
 const FOLLOW_FRAMING := 7.35
 const DISPATCH_FRAMING := 10.65
@@ -34,11 +35,14 @@ func _update_phase_camera() -> void:
 	var bridge := _bridge_view_weight()
 	var dispatch := 1.0 if _show_delivery else _dispatch_view_weight()
 	var target := _follow_target() + Vector3(2.85, 0.08, -0.72) * bridge
-	target = _delivery_focus if _show_delivery else target + Vector3(3.55, -0.68, 4.65) * dispatch
+	target = _delivery_focus if _show_delivery else target + Vector3(4.3, -0.8, 4.95) * dispatch
 	_focus = _focus.lerp(target, ease)
 	var width := FOLLOW_FRAMING - _inside_room_weight() * 0.9
 	width = lerpf(lerpf(width, 9.8, bridge), DISPATCH_FRAMING, dispatch)
-	_camera_offset = _camera_offset.lerp(FOLLOW_OFFSET.lerp(DISPATCH_OFFSET, dispatch), ease)
+	var bridge_angle := smoothstep(7.05, 7.9, global_position.x) * (1.0 - smoothstep(13.0, 15.45, global_position.x))
+	bridge_angle *= smoothstep(-3.0, -2.4, global_position.z)
+	var offset := FOLLOW_OFFSET.lerp(BRIDGE_OFFSET, bridge_angle).lerp(DISPATCH_OFFSET, dispatch)
+	_camera_offset = _camera_offset.lerp(offset, ease)
 	_frame_camera(lerpf(overview_camera.size, width, ease))
 
 
@@ -58,7 +62,7 @@ func _bridge_view_weight() -> float:
 
 
 func _dispatch_view_weight() -> float:
-	return smoothstep(15.25, 16.9, global_position.x) * smoothstep(-2.35, -0.45, global_position.z)
+	return smoothstep(15.25, 16.5, global_position.x) * smoothstep(-2.35, -0.8, global_position.z)
 
 
 func _frame_camera(framing: float) -> void:

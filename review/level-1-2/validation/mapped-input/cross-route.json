@@ -1,0 +1,153 @@
+{
+  "scene": "res://Levels/DeadLetterLift.tscn",
+  "watch": [
+    "phase",
+    "pressed",
+    "capture_count",
+    "completed",
+    "retry_pending",
+    "_caption.text",
+    "Guards/CourtWatch:global_position",
+    "Guards/BridgeWatch:global_position",
+    "controller",
+    "scene_file_path"
+  ],
+  "steps": [
+    {
+      "name": "Begin on the landfall after the merchant escape",
+      "wait": 24,
+      "expect": {
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0
+      },
+      "capture": "01-landfall"
+    },
+    {
+      "name": "Look down into the rope court from the threshold",
+      "move": "Points/CourtThreshold",
+      "capture": "02-court-threshold"
+    },
+    {
+      "name": "Turn behind the threshold wall",
+      "move": "Points/ShelteredTurn",
+      "quiet": true
+    },
+    {
+      "name": "Walk behind the drying frames",
+      "move": "Points/DryingFrames",
+      "quiet": true,
+      "capture": "03-drying-frames"
+    },
+    {
+      "name": "Quietly cross gaps between the racks",
+      "move": "Points/InlandEnd",
+      "quiet": true,
+      "capture": "04-sheltered-traversal"
+    },
+    {
+      "name": "Return to the ramp at the end of the court",
+      "move": "Points/RampFoot",
+      "quiet": true
+    },
+    {
+      "name": "Climb to the working floor",
+      "move": "Points/RampTop",
+      "height_tolerance": 0.15,
+      "capture": "05-ramp-transit"
+    },
+    {
+      "name": "Approach the press",
+      "move": "Points/Press",
+      "capture": "06-press-before"
+    },
+    {
+      "name": "Press the seal with the contextual interaction",
+      "wait": 14,
+      "expect": {
+        "phase": 1,
+        "pressed": true,
+        "Machinery/SealImpression:visible": true,
+        "controller": true
+      },
+      "capture": "07-impression",
+      "buttons": [
+        1
+      ]
+    },
+    {
+      "name": "Operate E again after stamping",
+      "keys": [
+        "E"
+      ],
+      "expect": {
+        "phase": 1,
+        "pressed": true,
+        "Machinery/SealImpression:visible": true
+      }
+    },
+    {
+      "name": "Reach the bridge shelter",
+      "move": "Points/BridgeApproach",
+      "capture": "08-bridge-approach"
+    },
+    {
+      "name": "Cross the cable bridge",
+      "move": "Points/Bridge",
+      "capture": "09-bridge-traversal"
+    },
+    {
+      "name": "Stay on the bridge until land is underfoot",
+      "move": [
+        15.4,
+        1.7,
+        -2.05
+      ]
+    },
+    {
+      "name": "Approach the windlass",
+      "move": "Points/Windlass",
+      "capture": "10-dispatch-before"
+    },
+    {
+      "name": "Send the dispatch with the controller action",
+      "wait": 95,
+      "expect": {
+        "phase": 2,
+        "Machinery/Basket/Dispatch:visible": true,
+        "controller": false
+      },
+      "capture": "11-basket-in-motion",
+      "keys": [
+        "E"
+      ]
+    },
+    {
+      "name": "Wait for Kit's answer across the water",
+      "until": {
+        "completed": true
+      },
+      "expect": {
+        "phase": 3,
+        "pressed": true,
+        "capture_count": 0,
+        "Machinery/AnswerWindow:visible": true
+      },
+      "capture": "12-far-bank-response"
+    },
+    {
+      "name": "Replay the completed chapter with Cross",
+      "buttons": [
+        0
+      ],
+      "wait": 12,
+      "expect": {
+        "scene_file_path": "res://Levels/DeadLetterLift.tscn",
+        "phase": 0,
+        "pressed": false,
+        "completed": false,
+        "capture_count": 0
+      }
+    }
+  ]
+}

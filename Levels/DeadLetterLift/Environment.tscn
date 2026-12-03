@@ -1197,6 +1197,9 @@ size = Vector3(0.37, 0.01, 0.042)
 [sub_resource type="BoxMesh" id="BoxMesh_301"]
 size = Vector3(0.18, 0.01, 0.03)
 
+[sub_resource type="BoxMesh" id="OldPostalLine"]
+size = Vector3(4.25, 0.022, 0.024)
+
 [node name="Environment" type="Node3D"]
 
 
@@ -2412,6 +2415,33 @@ position = Vector3(-18.74, -0.868, 8.11)
 mesh = SubResource("BoxMesh_103")
 material_override = SubResource("DistantTrim")
 rotation = Vector3(0, 0.14, 0)
+cast_shadow = 0
+
+[node name="OldPostalSupport" type="Node3D" parent="Landfall"]
+position = Vector3(-21.2, 0, 1.25)
+
+[node name="Pile" type="MeshInstance3D" parent="Landfall/OldPostalSupport"]
+position = Vector3(0, 0.733, 0)
+mesh = SubResource("BoxMesh_257")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="Crossbar" type="MeshInstance3D" parent="Landfall/OldPostalSupport"]
+position = Vector3(-0.5, 2.27, 0)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("BoxMesh_258")
+material_override = SubResource("MiddleDistanceRoof")
+
+[node name="Knee" type="MeshInstance3D" parent="Landfall/OldPostalSupport"]
+position = Vector3(-0.4, 1.89, 0)
+rotation = Vector3(0, 0, 0.83)
+mesh = SubResource("BoxMesh_259")
+material_override = SubResource("ToolWornOak")
+
+[node name="OldMailLine" type="MeshInstance3D" parent="Landfall/OldPostalSupport"]
+position = Vector3(-3.38, 1.93, -0.39)
+rotation = Vector3(0, -0.18, 0.113)
+mesh = SubResource("OldPostalLine")
+material_override = SubResource("TarredRigging")
 cast_shadow = 0
 
 [node name="RopeCourtSetts" type="MeshInstance3D" parent="RopeCourt"]
@@ -3780,12 +3810,12 @@ mesh = SubResource("BoxMesh_266")
 material_override = SubResource("ToolWornOak")
 
 [node name="OutwardPlaque" type="MeshInstance3D" parent="Dispatch"]
-position = Vector3(17.2, 0.62, 1.851)
+position = Vector3(17.2, 0.38, 1.851)
 mesh = SubResource("BoxMesh_267")
 material_override = SubResource("WhitewashedSill")
 
 [node name="HarborTrafficPost" type="Label3D" parent="Dispatch"]
-position = Vector3(17.2, 0.62, 1.868)
+position = Vector3(17.2, 0.38, 1.868)
 rotation = Vector3(0, 0, 0)
 font = ExtResource("print_font")
 text = "OUTWARD"

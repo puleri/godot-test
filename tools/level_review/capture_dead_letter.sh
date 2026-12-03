@@ -32,6 +32,7 @@ if [[ ${2:-} == --movie ]]; then
     if command -v ffmpeg >/dev/null 2>&1; then
         ffmpeg -nostdin -n -loglevel warning -framerate 15 -i "$review_movie_tmp/frames/%06d.jpg" \
             -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$output/walkthrough.mp4"
+        ffmpeg -nostdin -v error -xerror -i "$output/walkthrough.mp4" -f null -
     else
         swift -module-cache-path "$review_movie_tmp/swift-cache" \
           tools/level_review/encode_recording.swift "$review_movie_tmp/frames" "$output/walkthrough.mp4"

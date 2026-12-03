@@ -24,11 +24,11 @@
     {"name":"Fall from the bridge and see the failure state","move":[10.5,-2.0,4.0],"stop_when":{"retry_pending":true},"expect":{"pressed":true,"capture_count":1,"_caption.text":"Rook slipped into the harbor."},"capture":"15-harbor-failure"},
     {"name":"Return to the stamped checkpoint after the fall","until":{"phase":1,"pressed":true,"capture_count":1,"retry_pending":false},"expect":{"Machinery/SealImpression:visible":true},"capture":"16-pressed-checkpoint"},
     {"name":"Return safely to the bridge pocket","move":"Points/BridgeApproach"},
-    {"name":"Cross the cable bridge","move":"Points/Bridge","capture":"09-bridge-traversal"},
+    {"name":"Cross the cable bridge","move":"Points/Bridge","capture":"17-recovered-bridge"},
     {"name":"Stay on the bridge until land is underfoot","move":[15.4,1.7,-2.05]},
-    {"name":"Approach the windlass","move":"Points/Windlass","capture":"10-dispatch-before"},
-    {"name":"Send the dispatch with the controller action","buttons":[1],"wait":95,"expect":{"phase":2,"Machinery/Basket/Dispatch:visible":true},"capture":"11-basket-in-motion"},
-    {"name":"Complete the dispatch after a real failure","until":{"completed":true},"expect":{"phase":3,"pressed":true,"capture_count":1,"Machinery/AnswerWindow:visible":true},"capture":"17-recovered-completion"},
-    {"name":"Use the fresh restart binding","keys":["R"],"wait":12,"expect":{"phase":0,"pressed":false,"completed":false,"capture_count":0},"capture":"18-fresh-restart"}
+    {"name":"Approach the windlass","move":"Points/Windlass","capture":"18-recovered-windlass"},
+    {"name":"Send the dispatch with the controller action","buttons":[1],"wait":95,"expect":{"phase":2,"Machinery/Basket/Dispatch:visible":true},"capture":"19-recovered-basket"},
+    {"name":"Complete the dispatch after a real failure","until":{"completed":true},"expect":{"phase":3,"pressed":true,"capture_count":1,"Machinery/AnswerWindow:visible":true},"capture":"20-recovered-completion"},
+    {"name":"Use the fresh restart binding","keys":["R"],"wait":12,"expect":{"phase":0,"pressed":false,"completed":false,"capture_count":0},"capture":"21-fresh-restart"}
   ]
 }
