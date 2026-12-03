@@ -70,3 +70,9 @@ Independent critic rounds completed: **0/5**. No critic has yet assessed the dre
 The included five-hour window reached 94% used while the separate credit balance remained unchanged. A new independent review batch cannot be safely budgeted in that window. Manual resumption in this chat after the account's five-hour reset is the recovery path. Keep this critic count and the existing goal.
 
 Final local captures: recovery passed (24 assertions), watch-capture passed (3 assertions). The account now reports ordinary usage unavailable and five-hour usage at 100%. Stop at this checkpoint per the subscription-only instruction. The reported reset is 5:36 PM Pacific on December 2.
+
+## Independent review and correction assignment
+
+Resumed from 8c5a380 with included usage available. Dispatched the three configured independent critic roles against round1 captures. Art identified two major camera/silhouette problems: the OUTWARD sign masks the bridge watch and the basket overlaps dark timber during delivery. Moderate finding: recurring stone mottling and the rear wall compete with the bird and the wreck at landfall. Preserve the stamp room and physical response lamp. Correction assignment before dispatch: a Sol level builder owns the local camera, sign, surface/value adjustments, receiver framing and any scoped gameplay refinements accepted from design review. A separate Sol engineer owns the final movie encoding and regression evidence, independent of scene changes.
+
+All three critics returned. Round 1 of 5 is complete. See review/level-1-2/round1/critics.md for findings, evidence and the approved correction list. Sol refinement owns the fixes. The resumed Sol observer owns the final input, recording and regression evidence. After corrected frames exist, return them to the independent critics for round 2 and decide acceptance against actual observations.
