@@ -8,6 +8,7 @@ enum Phase { FIND_PRESS, SEND_DISPATCH, SENDING, COMPLETE }
 
 const INTERACT_REACH := 1.35
 const DELIVERY_SECONDS := 4.6
+const CABLE_SAG := 0.37
 const HARBOR_DEPTH := -1.5
 
 static var _retry_state: Dictionary = {}
@@ -160,15 +161,15 @@ func _send() -> void:
 	_caption.get_parent().hide()
 	$Machinery/Basket/Dispatch.show()
 	var center := _cable_origin.global_position.lerp(_cable_end.global_position, 0.45)
-	player.frame_delivery(center + Vector3(-0.40, -0.65, -0.2))
+	player.frame_delivery(center + Vector3(0.25, -1.13, 0.1))
 	_cable_sound.play()
 
 
 func _tick_delivery(delta: float) -> void:
 	_delivery_elapsed += delta
-	var progress := smoothstep(0.06, 0.89, _delivery_elapsed / DELIVERY_SECONDS)
+	var progress := smoothstep(0.01, 0.90, _delivery_elapsed / DELIVERY_SECONDS)
 	_basket.global_position = _cable_origin.global_position.lerp(_cable_end.global_position, progress)
-	_basket.global_position.y -= sin(progress * PI) * 0.37
+	_basket.global_position.y -= sin(progress * PI) * CABLE_SAG
 	_basket.rotation.z = sin(_delivery_elapsed * 5.0) * 0.055 * sin(progress * PI)
 	_crank.rotation.x = _crank_angle - progress * TAU * 2.0
 	if _delivery_elapsed >= DELIVERY_SECONDS:
@@ -223,7 +224,7 @@ func _on_noise(at: Vector3, radius: float, kind: String) -> void:
 
 func _near(target: Marker3D) -> bool:
 	var offset: Vector3 = target.global_position - player.global_position
-	return absf(offset.y) < 0.65 and Vector2(offset.x, offset.z).length() <= INTERACT_REACH
+	return player.is_on_floor() and absf(offset.y) < 0.65 and Vector2(offset.x, offset.z).length() <= INTERACT_REACH
 
 
 func _show_caption(line: String, seconds: float) -> void:

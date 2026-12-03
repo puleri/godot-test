@@ -18,7 +18,7 @@ void vertex() {
 void fragment() {
 	// Two open wedges catch the paper tone. The intervening quays sit in cool ink.
 	float west = exp(-pow((harbor.x + 16.0 + (harbor.y - 4.0) * 0.35) / 8.0, 2.0));
-	float east = exp(-pow((harbor.x - 20.4 - (harbor.y - 6.0) * 0.17) / 7.1, 2.0));
+	float east = exp(-pow((harbor.x - 22.2 - (harbor.y - 6.0) * 0.58) / 7.4, 2.0));
 	float lagoon = max(east, west * 0.84);
 	lagoon *= smoothstep(-7.0, 5.0, harbor.y);
 	float streak_y = harbor.y * 5.2 + sin(harbor.x * 0.68) * 0.28;
@@ -31,8 +31,8 @@ void fragment() {
 	float edge = abs(fract(streak_y + TIME * 0.17) - 0.5);
 	float ripple = (1.0 - smoothstep(0.11 - taper * 0.33, 0.14 - taper * 0.33, edge)) *
 		(1.0 - smoothstep(0.55, 0.94, point));
-	float glint = ripple * step(0.78, plate) * (0.14 + lagoon * 0.54);
-	float ink = ripple * (1.0 - step(0.61, plate)) * 0.12;
+	float glint = ripple * step(0.82, plate) * (0.14 + lagoon * 0.43);
+	float ink = ripple * (1.0 - step(0.61, plate)) * 0.085;
 	vec3 wash = mix(harbor_ink.rgb, bloom.rgb, lagoon * 0.77);
 	ALBEDO = mix(wash, broken_glint.rgb, glint) * (1.0 - ink);
 }

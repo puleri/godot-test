@@ -109,6 +109,13 @@ shader_parameter/ink = Color(0.505882, 0.482353, 0.439216, 1)
 shader_parameter/grain = 0.36
 shader_parameter/ash_fill = 0.18
 
+[sub_resource type="ShaderMaterial" id="LimewashedSlipWall"]
+shader = ExtResource("wall_print")
+shader_parameter/paper = Color(0.65, 0.61, 0.51, 1)
+shader_parameter/ink = Color(0.47, 0.45, 0.40, 1)
+shader_parameter/grain = 0.23
+shader_parameter/ash_fill = 0.21
+
 [sub_resource type="ShaderMaterial" id="SaltBrick"]
 shader = ExtResource("wall_print")
 shader_parameter/paper = Color(0.419608, 0.384314, 0.333333, 1)
@@ -185,20 +192,20 @@ shader = ExtResource("water_print")
 [sub_resource type="ShaderMaterial" id="CutStoneSlabs"]
 shader = ExtResource("deck_print")
 shader_parameter/paper = Color(0.768627, 0.741176, 0.654902, 1)
-shader_parameter/ink = Color(0.333333, 0.356863, 0.337255, 1)
+shader_parameter/ink = Color(0.50, 0.50, 0.45, 1)
 shader_parameter/chipped_edge = Color(0.905882, 0.831373, 0.639216, 1)
-shader_parameter/board_size = Vector2(1.46, 0.66)
+shader_parameter/board_size = Vector2(1.76, 0.8)
 shader_parameter/stone = 1.0
-shader_parameter/salt = 0.29
+shader_parameter/salt = 0.15
 
 [sub_resource type="ShaderMaterial" id="SaltCourtSetts"]
 shader = ExtResource("deck_print")
 shader_parameter/paper = Color(0.698039, 0.686275, 0.619608, 1)
-shader_parameter/ink = Color(0.321569, 0.360784, 0.345098, 1)
+shader_parameter/ink = Color(0.44, 0.46, 0.423529, 1)
 shader_parameter/chipped_edge = Color(0.913725, 0.862745, 0.729412, 1)
 shader_parameter/board_size = Vector2(0.93, 0.57)
 shader_parameter/stone = 1.0
-shader_parameter/salt = 0.32
+shader_parameter/salt = 0.17
 
 [sub_resource type="ShaderMaterial" id="WornWorkerDeck"]
 shader = ExtResource("deck_print")
@@ -576,10 +583,10 @@ size = Vector3(13, 1.44, 0.2)
 size = Vector3(13, 0.115, 0.26)
 
 [sub_resource type="BoxMesh" id="BoxMesh_110"]
-size = Vector3(0.55, 1.36, 1.17)
+size = Vector3(0.55, 1.36, 1.63)
 
 [sub_resource type="BoxMesh" id="BoxMesh_111"]
-size = Vector3(0.6, 0.105, 1.23)
+size = Vector3(0.6, 0.105, 1.63)
 
 [sub_resource type="BoxMesh" id="BoxMesh_112"]
 size = Vector3(0.18, 1.3, 0.14)
@@ -1215,6 +1222,7 @@ size = Vector3(0.18, 0.01, 0.03)
 
 
 [node name="OppositePier" type="Node3D" parent="."]
+position = Vector3(5.4, 0, 1.2)
 
 
 [node name="PaperWater" type="MeshInstance3D" parent="HarborWater"]
@@ -2194,7 +2202,7 @@ material_override = SubResource("WroughtIron")
 [node name="RetainingWall" type="MeshInstance3D" parent="Landfall/OldSlipway"]
 position = Vector3(-15.06, 0.62, 0.12)
 mesh = SubResource("BoxMesh_76")
-material_override = SubResource("SaltBrick")
+material_override = SubResource("LimewashedSlipWall")
 
 [node name="CutStoneCoping" type="MeshInstance3D" parent="Landfall/OldSlipway"]
 position = Vector3(-15.06, 1.23, 0.12)
@@ -2437,12 +2445,12 @@ mesh = SubResource("BoxMesh_109")
 material_override = SubResource("WhitewashedSill")
 
 [node name="WatchThresholdTimber" type="MeshInstance3D" parent="RopeCourt"]
-position = Vector3(-9.57, 0.68, 3.07)
+position = Vector3(-9.57, 0.68, 2.89)
 mesh = SubResource("BoxMesh_110")
 material_override = SubResource("TideSoakedOak")
 
 [node name="WatchThresholdCap" type="MeshInstance3D" parent="RopeCourt"]
-position = Vector3(-9.57, 1.36, 3.07)
+position = Vector3(-9.57, 1.36, 2.89)
 mesh = SubResource("BoxMesh_111")
 material_override = SubResource("SplitAndBleached")
 
@@ -2452,7 +2460,7 @@ rotation = Vector3(0, 0, 0)
 scale = Vector3(0.62, 0.66, 0.66)
 
 [node name="OverlappingFender" type="MeshInstance3D" parent="RopeCourt"]
-position = Vector3(-9.82, 0.65, 2.55)
+position = Vector3(-9.82, 0.65, 2.145)
 mesh = SubResource("BoxMesh_112")
 material_override = SubResource("ToolWornOak")
 
@@ -3771,13 +3779,13 @@ position = Vector3(15.71, 2.395, -3.63)
 mesh = SubResource("BoxMesh_266")
 material_override = SubResource("ToolWornOak")
 
-[node name="DispatchCoverFreshPaint" type="MeshInstance3D" parent="Dispatch"]
-position = Vector3(15.73, 2.11, -3.443)
+[node name="OutwardPlaque" type="MeshInstance3D" parent="Dispatch"]
+position = Vector3(17.2, 0.62, 1.851)
 mesh = SubResource("BoxMesh_267")
 material_override = SubResource("WhitewashedSill")
 
 [node name="HarborTrafficPost" type="Label3D" parent="Dispatch"]
-position = Vector3(15.73, 2.11, -3.421)
+position = Vector3(17.2, 0.62, 1.868)
 rotation = Vector3(0, 0, 0)
 font = ExtResource("print_font")
 text = "OUTWARD"
@@ -4033,19 +4041,19 @@ position = Vector3(22.86, 0.75, 8.03)
 rotation = Vector3(0, 0.11, 0)
 scale = Vector3(0.25, 0.26, 0.24)
 
-[node name="ReceiverLanternReflection" type="MeshInstance3D" parent="HarborWater"]
+[node name="ReceiverLanternReflection" type="MeshInstance3D" parent="OppositePier"]
 position = Vector3(21.33, -0.867, 10.14)
 mesh = SubResource("BoxMesh_299")
 material_override = SubResource("DistantTrim")
 cast_shadow = 0
 
-[node name="ReceiverLanternReflectionTip" type="MeshInstance3D" parent="HarborWater"]
+[node name="ReceiverLanternReflectionTip" type="MeshInstance3D" parent="OppositePier"]
 position = Vector3(21.68, -0.867, 10.43)
 mesh = SubResource("BoxMesh_300")
 material_override = SubResource("DistantTrim")
 cast_shadow = 0
 
-[node name="ReceiverLanternReflectionEnd" type="MeshInstance3D" parent="HarborWater"]
+[node name="ReceiverLanternReflectionEnd" type="MeshInstance3D" parent="OppositePier"]
 position = Vector3(21.47, -0.867, 10.7)
 mesh = SubResource("BoxMesh_301")
 material_override = SubResource("DistantTrim")
