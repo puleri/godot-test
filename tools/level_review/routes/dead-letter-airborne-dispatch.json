@@ -1,0 +1,24 @@
+{
+  "scene": "res://Levels/DeadLetterLift.tscn",
+  "watch": ["phase","pressed","capture_count","completed","retry_pending","_caption.text","Guards/CourtWatch:global_position","Guards/BridgeWatch:global_position","Player:velocity.y","player.interaction_locked"],
+  "steps": [
+    {"name":"Begin on the landfall after the merchant escape","wait":24,"expect":{"phase":0,"pressed":false,"capture_count":0}},
+    {"name":"Look down into the rope court from the threshold","move":"Points/CourtThreshold"},
+    {"name":"Turn behind the threshold wall","move":"Points/ShelteredTurn","quiet":true},
+    {"name":"Walk behind the drying frames","move":"Points/DryingFrames","quiet":true},
+    {"name":"Quietly cross gaps between the racks","move":"Points/InlandEnd","quiet":true},
+    {"name":"Return to the ramp at the end of the court","move":"Points/RampFoot","quiet":true},
+    {"name":"Climb to the working floor","move":"Points/RampTop","height_tolerance":0.15},
+    {"name":"Approach the press","move":"Points/Press"},
+    {"name":"Press the seal with the contextual interaction","keys":["E"],"wait":14,"expect":{"phase":1,"pressed":true,"Machinery/SealImpression:visible":true}},
+    {"name":"Reach the bridge shelter","move":"Points/BridgeApproach"},
+    {"name":"Cross the cable bridge","move":"Points/Bridge"},
+    {"name":"Stay on the bridge until land is underfoot","move":[15.4,1.7,-2.05]},
+    {"name":"Approach the windlass","move":"Points/Windlass"},
+    {"name":"Jump beside the windlass","keys":["Space"],"frames":4,"expect":{"phase":1,"player.interaction_locked":false},"capture":"13-airborne"},
+    {"name":"Press E before landing","keys":["E"],"expect":{"phase":1,"pressed":true,"player.interaction_locked":false},"capture":"14-airborne-interaction"},
+    {"name":"Land with the windlass still available","wait":95,"expect":{"phase":1,"pressed":true,"player.interaction_locked":false,"Player:velocity.y":0},"capture":"15-grounded"},
+    {"name":"Press E again while grounded","keys":["E"],"wait":95,"expect":{"phase":2,"player.interaction_locked":true,"Machinery/Basket/Dispatch:visible":true},"capture":"16-grounded-send"},
+    {"name":"Wait for Kit's answer across the water","until":{"completed":true},"expect":{"phase":3,"pressed":true,"capture_count":0,"Machinery/AnswerWindow:visible":true},"capture":"17-delivered"}
+  ]
+}

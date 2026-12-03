@@ -1,0 +1,68 @@
+[
+  {
+    "path": "review/level-1-2/validation/airborne-dispatch/run.json",
+    "check": "E while airborne did not start dispatch or lock input",
+    "observed": {
+      "floor": false,
+      "phase": 1,
+      "player": [
+        17.075,
+        2.122,
+        -0.166
+      ],
+      "player.interaction_locked": false
+    },
+    "passed": true
+  },
+  {
+    "path": "review/level-1-2/validation/airborne-dispatch/run.json",
+    "check": "Rook landed with input unlocked and dispatch pending",
+    "observed": {
+      "floor": true,
+      "phase": 1,
+      "player": [
+        17.075,
+        1.679,
+        -0.166
+      ],
+      "player.interaction_locked": false
+    },
+    "passed": true
+  },
+  {
+    "path": "review/level-1-2/validation/airborne-dispatch/run.json",
+    "check": "Grounded E started a delivery that completed",
+    "observed": {
+      "grounded": true,
+      "send_phase": 2,
+      "final_phase": 3,
+      "completed": true
+    },
+    "passed": true
+  },
+  {
+    "path": "review/level-1-2/validation/bridge-safe/run.json",
+    "check": "Immediate traversal cleared the span at zero sampled awareness",
+    "observed": {
+      "peak_span_awareness": 0.0,
+      "capture_count": 0
+    },
+    "passed": true
+  },
+  {
+    "path": "review/level-1-2/validation/bridge-exposed/run.json",
+    "check": "Overexposure provoked a confirmed pursuit while Rook stood on the span",
+    "observed": {
+      "phase": 1,
+      "player": [
+        14.337,
+        1.678,
+        -1.963
+      ],
+      "awareness": 1.0,
+      "guard_state": 2,
+      "final_capture_count": 0
+    },
+    "passed": true
+  }
+]

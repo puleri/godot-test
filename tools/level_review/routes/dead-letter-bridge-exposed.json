@@ -1,0 +1,20 @@
+{
+  "scene": "res://Levels/DeadLetterLift.tscn",
+  "watch": ["phase","pressed","capture_count","completed","retry_pending","_caption.text","Guards/CourtWatch:global_position","Guards/BridgeWatch:global_position","Guards/BridgeWatch:global_position","Guards/BridgeWatch:global_rotation_degrees","Guards/BridgeWatch:awareness","Guards/BridgeWatch:guard_state","Guards/BridgeWatch:visible_exposure","Guards/BridgeWatch:recognition_strength"],
+  "steps": [
+    {"name":"Begin on the landfall after the merchant escape","wait":24,"expect":{"phase":0,"pressed":false,"capture_count":0}},
+    {"name":"Look down into the rope court from the threshold","move":"Points/CourtThreshold"},
+    {"name":"Turn behind the threshold wall","move":"Points/ShelteredTurn","quiet":true},
+    {"name":"Walk behind the drying frames","move":"Points/DryingFrames","quiet":true},
+    {"name":"Quietly cross gaps between the racks","move":"Points/InlandEnd","quiet":true},
+    {"name":"Return to the ramp at the end of the court","move":"Points/RampFoot","quiet":true},
+    {"name":"Climb to the working floor","move":"Points/RampTop","height_tolerance":0.15},
+    {"name":"Approach the press","move":"Points/Press"},
+    {"name":"Press the seal with the contextual interaction","keys":["E"],"wait":14,"expect":{"phase":1,"pressed":true,"Machinery/SealImpression:visible":true}},
+    {"name":"Reach the bridge shelter","move":"Points/BridgeApproach"},
+    {"name":"Observe the watch from the bridge pocket","expect":{"phase":1,"capture_count":0,"Guards/BridgeWatch:awareness":0},"capture":"09-watch-from-bridge-pocket","wait":144},
+    {"name":"Enter the bridge span","move":[14.45,1.7,-1.96]},
+    {"name":"Remain on the span until the gallery watch confirms Rook","until":{"Guards/BridgeWatch:awareness":1.0},"timeout":540,"expect":{"phase":1,"capture_count":0,"retry_pending":false},"capture":"10-gallery-watch-confirmed"},
+    {"name":"Reach the dispatch side without capture","move":[15.41,1.7,-2.01],"expect":{"phase":1,"capture_count":0},"capture":"11-bridge-exit"}
+  ]
+}
