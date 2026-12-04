@@ -1,0 +1,142 @@
+{
+  "scene": "res://Levels/DeadLetterLift.tscn",
+  "watch": [
+    "phase",
+    "pressed",
+    "capture_count",
+    "completed",
+    "retry_pending",
+    "_caption.text",
+    "Guards/CourtWatch:global_position",
+    "Guards/BridgeWatch:global_position"
+  ],
+  "steps": [
+    {
+      "name": "Begin on the landfall after the merchant escape",
+      "wait": 24,
+      "expect": {
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0
+      },
+      "capture": "01-landfall"
+    },
+    {
+      "name": "Look down into the rope court from the threshold",
+      "move": "Points/CourtThreshold",
+      "capture": "02-court-threshold"
+    },
+    {
+      "name": "Turn behind the threshold wall",
+      "move": "Points/ShelteredTurn",
+      "quiet": true
+    },
+    {
+      "name": "Walk behind the drying frames",
+      "move": "Points/DryingFrames",
+      "quiet": true,
+      "capture": "01-gameplay-camera"
+    },
+    {
+      "name": "02-roof-front",
+      "overview": {
+        "name": "02-roof-front",
+        "eye": [
+          -6.69,
+          4.3,
+          2.8
+        ],
+        "look": [
+          -6.69,
+          2.45,
+          -5.63
+        ],
+        "size": 4.2,
+        "hide": [
+          "HUD"
+        ]
+      }
+    },
+    {
+      "name": "03-roof-west",
+      "overview": {
+        "name": "03-roof-west",
+        "eye": [
+          -12.4,
+          5.6,
+          -1.9
+        ],
+        "look": [
+          -6.69,
+          2.45,
+          -5.83
+        ],
+        "size": 4.5,
+        "hide": [
+          "HUD"
+        ]
+      }
+    },
+    {
+      "name": "04-roof-east",
+      "overview": {
+        "name": "04-roof-east",
+        "eye": [
+          -0.35,
+          5.65,
+          -1.9
+        ],
+        "look": [
+          -6.69,
+          2.45,
+          -5.83
+        ],
+        "size": 4.5,
+        "hide": [
+          "HUD"
+        ]
+      }
+    },
+    {
+      "name": "05-roof-rear",
+      "overview": {
+        "name": "05-roof-rear",
+        "eye": [
+          -6.67,
+          7.8,
+          -12.6
+        ],
+        "look": [
+          -6.69,
+          2.45,
+          -5.83
+        ],
+        "size": 4.5,
+        "hide": [
+          "HUD",
+          "PostalStation/InlandBorough"
+        ]
+      }
+    },
+    {
+      "name": "06-eave-front",
+      "overview": {
+        "name": "06-eave-front",
+        "eye": [
+          -6.69,
+          2.24,
+          -1.78
+        ],
+        "look": [
+          -6.69,
+          2.24,
+          -5.65
+        ],
+        "size": 3,
+        "hide": [
+          "HUD"
+        ]
+      }
+    }
+  ]
+}
