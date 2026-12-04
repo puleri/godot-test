@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)
+
+CAPTURE /Users/mattpuleri/Desktop/godot-test/review/level-1-2/final/overview/01-landfall.png (1120, 700)
+REVIEW 1 Warm the scene and player camera { "scene": "res://Levels/DeadLetterLift.tscn", "player": [-16.0, 0.478, 3.0], "floor": true, "velocity": [0.0, 0.0, 0.0], "real_velocity": [0.0, 0.0, 0.0], "camera": { "name": "LevelCamera", "position": [-14.6, 5.608, 11.84], "rotation_degrees": [-30.361, 14.349, 0.0], "fov": 75.0, "size": 7.34999990463257, "projection": 1 } }
+CAPTURE /Users/mattpuleri/Desktop/godot-test/review/level-1-2/final/overview/00-full-overview.png (1120, 700)
+REVIEW 2 Map the landfall, court, service bridge and dispatch { "scene": "res://Levels/DeadLetterLift.tscn", "player": [-16.0, 0.478, 3.0], "floor": true, "velocity": [0.0, 0.0, 0.0], "real_velocity": [0.0, 0.0, 0.0], "camera": { "name": "LevelCamera", "position": [-14.6, 5.608, 11.84], "rotation_degrees": [-30.361, 14.349, 0.0], "fov": 75.0, "size": 7.34999990463257, "projection": 1 } }
+REVIEW 3 Sample ordinary gameplay draw cost { "scene": "res://Levels/DeadLetterLift.tscn", "player": [-16.0, 0.478, 3.0], "floor": true, "velocity": [0.0, 0.0, 0.0], "real_velocity": [0.0, 0.0, 0.0], "camera": { "name": "LevelCamera", "position": [-14.6, 5.608, 11.84], "rotation_degrees": [-30.361, 14.349, 0.0], "fov": 75.0, "size": 7.34999990463257, "projection": 1 } }

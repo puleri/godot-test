@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://epw8kpmpelve"
+path="res://.godot/imported/MerchantSternGallery.obj-4c3ae827f5b20c605ec058874ed80794.mesh"
+
+[deps]
+
+files=["res://.godot/imported/MerchantSternGallery.obj-4c3ae827f5b20c605ec058874ed80794.mesh"]
+
+source_file="res://Levels/MidnightManhunt/HarborArt/MerchantSternGallery.obj"
+dest_files=["res://.godot/imported/MerchantSternGallery.obj-4c3ae827f5b20c605ec058874ed80794.mesh", "res://.godot/imported/MerchantSternGallery.obj-4c3ae827f5b20c605ec058874ed80794.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

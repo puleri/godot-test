@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)
+
+CAPTURE /tmp/rook-manhunt-dark-harbor/01-lookout.png (1120, 700)
+REVIEW 1 Begin on the quay beneath the burning merchant { "scene": "res://Levels/MidnightManhunt.tscn", "player": [-33.3, 0.478, 8.0], "floor": true, "velocity": [0.0, 0.0, 0.0], "real_velocity": [0.0, 0.0, 0.0], "camera": { "name": "LevelCamera", "position": [-32.65, 12.213, 30.8], "rotation_degrees": [-30.47, 11.31, 0.0], "fov": 75.0, "size": 15.5, "projection": 1 }, "phase": 0, "retry_pending": false, "Guards/Lookout:global_position": [-30.3, 0.0, 8.6] }
+CAPTURE /tmp/rook-manhunt-dark-harbor/02-rook-answers.png (1120, 700)
+REVIEW 2 Rook answers after the lookout's warning { "scene": "res://Levels/MidnightManhunt.tscn", "player": [-33.3, 0.478, 8.0], "floor": true, "velocity": [0.0, 0.0, 0.0], "real_velocity": [0.0, 0.0, 0.0], "camera": { "name": "LevelCamera", "position": [-32.65, 12.208, 30.8], "rotation_degrees": [-30.47, 11.31, 0.0], "fov": 75.0, "size": 15.5, "projection": 1 }, "phase": 0, "retry_pending": false, "Guards/Lookout:global_position": [-30.3, 0.0, 8.6] }
+CAPTURE /tmp/rook-manhunt-dark-harbor/03-quay-rise.png (1120, 700)
+REVIEW 3 Walk uphill toward the market { "scene": "res://Levels/MidnightManhunt.tscn", "player": [-24.136, 1.464, 8.0], "floor": true, "velocity": [2.533, 0.0, 0.0], "real_velocity": [2.28, 0.76, 0.0], "camera": { "name": "LevelCamera", "position": [-21.073, 13.505, 18.06], "rotation_degrees": [-47.532, 10.491, 0.0], "fov": 75.0, "size": 10.8778047561646, "projection": 1 }, "phase": 0, "retry_pending": false, "Guards/Lookout:global_position": [-27.436, 0.0, 8.693] }

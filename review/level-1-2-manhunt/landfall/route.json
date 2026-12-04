@@ -1,0 +1,9 @@
+{
+  "scene": "res://Levels/MidnightManhunt.tscn",
+  "watch": ["phase", "retry_pending", "Guards/Lookout:global_position"],
+  "steps": [
+    {"name":"Begin on the quay beneath the burning merchant","wait":20,"expect":{"phase":0,"retry_pending":false},"capture":"01-lookout"},
+    {"name":"Rook answers after the lookout's warning","wait":111,"expect":{"phase":0,"retry_pending":false},"capture":"02-rook-answers"},
+    {"name":"Walk uphill toward the market","move":[-24,1,8],"height_tolerance":0.6,"expect":{"phase":0},"capture":"03-quay-rise"}
+  ]
+}

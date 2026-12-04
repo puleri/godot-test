@@ -1,0 +1,16 @@
+{
+  "scene": "res://Levels/TheLastBarrel.tscn",
+  "watch": ["phase", "checkpoint", "modal", "player.quay_intro", "_restart_queued", "_caption._body.text", "Guards/DockWatch:global_position"],
+  "steps": [
+    {"name":"Authored establishing shot", "wait":45, "expect":{"phase":0,"checkpoint":0}, "capture":"01-arrival-establishing"},
+    {"name":"Break the establishing shot with movement", "keys":["W"], "frames":18, "capture":"02-market-follow"},
+    {"name":"Follow fish steps to gate", "move":[-4.75,0,14.0], "capture":"03-quay-gate"},
+    {"name":"Turn around approach cargo", "move":[-2.55,0,13.35]},
+    {"name":"Cross behind cargo", "move":[0.5,0,13.35], "capture":"04-quay-traversal"},
+    {"name":"Expose Rook to the dock watch on the direct approach", "move":[0.5,0,-4], "stop_when":{"_restart_queued":true}, "expect":{"_restart_queued":true}, "capture":"05-watch-capture"},
+    {"name":"Wait for the checkpoint to restore arrival", "until":{"_restart_queued":false,"phase":0,"checkpoint":0}, "capture":"06-arrival-retry"},
+    {"name":"Explicit restart returns to fresh arrival", "keys":["R"], "wait":12, "expect":{"phase":0,"checkpoint":0}, "capture":"07-fresh-restart"},
+    {"name":"Ordinary arrival performance sample", "profile":60},
+    {"name":"Draw the quay and ship together", "overview":{"name":"00-quay-and-ship-overview","eye":[1,80,62],"look":[0,0,1],"size":63,"layers":4194303,"hide":["_styled_hud","_caption","_dialogue","_prompt","_objective"]}}
+  ]
+}

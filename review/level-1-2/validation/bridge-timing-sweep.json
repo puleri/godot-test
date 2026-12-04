@@ -1,0 +1,5018 @@
+[
+  {
+    "wait": 0,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.303,
+          1.678,
+          -2.079
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.116
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.116
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.664,
+            7.231,
+            5.481
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.52357959747314,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.735,
+          0.0,
+          0.74
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.52,
+          1.2,
+          -4.554
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 0,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 990,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.472,
+          1.678,
+          -2.091
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.06
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.06
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.145,
+            7.237,
+            5.432
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.76909351348877,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.715,
+          0.0,
+          0.737
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 0,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.303,
+          1.678,
+          -2.079
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.116
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.116
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.664,
+            7.231,
+            5.481
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.52357959747314,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.735,
+          0.0,
+          0.74
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.52,
+          1.2,
+          -4.554
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 0,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.303,
+          1.678,
+          -2.084
+        ],
+        "floor": true,
+        "velocity": [
+          4.199,
+          0.0,
+          0.101
+        ],
+        "real_velocity": [
+          4.199,
+          0.0,
+          0.101
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.664,
+            7.231,
+            5.476
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.52358055114746,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.735,
+          0.0,
+          0.74
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.52,
+          1.2,
+          -4.554
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 0,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 990,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.472,
+          1.678,
+          -2.097
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.052
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.052
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.145,
+            7.237,
+            5.426
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.76907253265381,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.715,
+          0.0,
+          0.737
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 0,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.303,
+          1.678,
+          -2.084
+        ],
+        "floor": true,
+        "velocity": [
+          4.199,
+          0.0,
+          0.101
+        ],
+        "real_velocity": [
+          4.199,
+          0.0,
+          0.101
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.664,
+            7.231,
+            5.476
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.52358055114746,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.735,
+          0.0,
+          0.74
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.52,
+          1.2,
+          -4.554
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 36,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.732,
+          1.678,
+          -2.09
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.29,
+            7.237,
+            5.435
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.75737953186035,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.511,
+          0.0,
+          0.73
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 36,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1020,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.243,
+          1.678,
+          -2.106
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.946,
+            7.238,
+            5.411
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79813766479492,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.121,
+          0.0,
+          0.723
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 36,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.732,
+          1.678,
+          -2.09
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.29,
+            7.237,
+            5.435
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.75737953186035,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.511,
+          0.0,
+          0.73
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 36,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.732,
+          1.678,
+          -2.098
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.29,
+            7.237,
+            5.428
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.75733184814453,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.511,
+          0.0,
+          0.73
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 36,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1020,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.243,
+          1.678,
+          -2.113
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.946,
+            7.238,
+            5.405
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79813766479492,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.121,
+          0.0,
+          0.723
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 36,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.732,
+          1.678,
+          -2.098
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.29,
+            7.237,
+            5.428
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.75733184814453,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -5.511,
+          0.0,
+          0.73
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 72,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.312,
+          1.678,
+          -2.104
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.932,
+            7.238,
+            5.41
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79920482635498,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.708,
+          0.0,
+          0.716
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 72,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1050,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.054,
+          1.678,
+          -2.113
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.76,
+            7.238,
+            5.404
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79984664916992,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.296,
+          0.0,
+          0.71
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 72,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.312,
+          1.678,
+          -2.104
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.932,
+            7.238,
+            5.41
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79920482635498,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.708,
+          0.0,
+          0.716
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 72,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.312,
+          1.678,
+          -2.111
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.933,
+            7.238,
+            5.404
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79920387268066,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.708,
+          0.0,
+          0.716
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 72,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1050,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.054,
+          1.678,
+          -2.118
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.76,
+            7.238,
+            5.399
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79984664916992,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.296,
+          0.0,
+          0.71
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 72,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.312,
+          1.678,
+          -2.111
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.933,
+            7.238,
+            5.404
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79920387268066,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.708,
+          0.0,
+          0.716
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 108,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1080,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.942,
+          1.678,
+          -2.083
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.436,
+            7.235,
+            5.457
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.70874404907227,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -3.471,
+          0.0,
+          0.696
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 108,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1095,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.337,
+          1.678,
+          -2.103
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.04,
+            7.238,
+            5.414
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79925346374512,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -3.059,
+          0.0,
+          0.689
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 108,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 0.326464711973868,
+    "recognition": 0.86943285424591,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1515,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.896,
+          1.678,
+          -1.998
+        ],
+        "floor": true,
+        "velocity": [
+          4.199,
+          0.0,
+          -0.102
+        ],
+        "real_velocity": [
+          4.199,
+          0.0,
+          -0.102
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.67,
+            7.158,
+            6.247
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -3.983,
+          0.0,
+          2.783
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.326464711973868,
+        "Guards/BridgeWatch:guard_state": 1,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.86943285424591
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 108,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1080,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.942,
+          1.678,
+          -2.092
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.436,
+            7.235,
+            5.449
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.70865631103516,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -3.471,
+          0.0,
+          0.696
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 108,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1095,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.337,
+          1.678,
+          -2.11
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.041,
+            7.238,
+            5.408
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79924964904785,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -3.059,
+          0.0,
+          0.689
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 108,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 0.356607263479099,
+    "recognition": 0.868925247722043,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1515,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.896,
+          1.678,
+          -1.988
+        ],
+        "floor": true,
+        "velocity": [
+          4.196,
+          0.0,
+          -0.182
+        ],
+        "real_velocity": [
+          4.196,
+          0.0,
+          -0.182
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.743,
+            7.158,
+            6.257
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -3.983,
+          0.0,
+          2.783
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.356607263479099,
+        "Guards/BridgeWatch:guard_state": 1,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.868925247722043
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 144,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1110,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.522,
+          1.678,
+          -2.097
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.125,
+            7.238,
+            5.419
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79171562194824,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.681,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 144,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1125,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.148,
+          1.678,
+          -2.11
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.854,
+            7.238,
+            5.407
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 144,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0.075,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.476,
+          1.678,
+          -1.987
+        ],
+        "floor": true,
+        "velocity": [
+          4.199,
+          0.0,
+          -0.102
+        ],
+        "real_velocity": [
+          4.199,
+          0.0,
+          -0.102
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.278,
+            7.158,
+            6.256
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.075,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 144,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1110,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.522,
+          1.678,
+          -2.104
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.125,
+            7.238,
+            5.413
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79169940948486,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.681,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 144,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1125,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.148,
+          1.678,
+          -2.115
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.854,
+            7.238,
+            5.402
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 144,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 1.0,
+    "recognition": 0.866158076695033,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.5,
+          1.678,
+          -1.97
+        ],
+        "floor": true,
+        "velocity": [
+          2.797,
+          0.0,
+          -0.122
+        ],
+        "real_velocity": [
+          2.797,
+          0.0,
+          -0.122
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.414,
+            7.158,
+            6.271
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 1.0,
+        "Guards/BridgeWatch:guard_state": 2,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.865430312484053
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 180,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.102,
+          1.678,
+          -2.111
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.197,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.734,
+            7.238,
+            5.403
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 180,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1170,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.432,
+          1.678,
+          -2.1
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.13,
+            7.238,
+            5.418
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79512023925781,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 180,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.102,
+          1.678,
+          -2.111
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.197,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.734,
+            7.238,
+            5.403
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 180,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.102,
+          1.678,
+          -2.117
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.734,
+            7.238,
+            5.398
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 180,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1170,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.432,
+          1.678,
+          -2.107
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.13,
+            7.238,
+            5.412
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79510402679443,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 180,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 1.0,
+    "recognition": 0.866158076695033,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.337,
+          1.678,
+          -1.963
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.287,
+            7.158,
+            6.277
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 1.0,
+        "Guards/BridgeWatch:guard_state": 2,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.866158076695033
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 216,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.732,
+          1.678,
+          -2.09
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.296,
+            7.237,
+            5.434
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.76387310028076,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 216,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1200,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.243,
+          1.678,
+          -2.106
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.947,
+            7.238,
+            5.41
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.553,
+          0.0,
+          0.689
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 216,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 4,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.732,
+          1.678,
+          -2.09
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.296,
+            7.237,
+            5.434
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.76387310028076,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 216,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.732,
+          1.678,
+          -2.098
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.296,
+            7.237,
+            5.427
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.76382637023926,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.559,
+          0.0,
+          0.683
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 216,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1200,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.243,
+          1.678,
+          -2.113
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.948,
+            7.238,
+            5.405
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.553,
+          0.0,
+          0.689
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 216,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 1.0,
+    "recognition": 0.866158076695033,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.337,
+          1.678,
+          -1.963
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.287,
+            7.158,
+            6.277
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 1.0,
+        "Guards/BridgeWatch:guard_state": 2,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.866158076695033
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 252,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1215,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.312,
+          1.678,
+          -2.104
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.933,
+            7.238,
+            5.41
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79973316192627,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.392,
+          0.0,
+          0.849
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 252,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1230,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.054,
+          1.678,
+          -2.113
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.76,
+            7.238,
+            5.404
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.13,
+          0.0,
+          1.162
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 252,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 4,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1215,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.312,
+          1.678,
+          -2.104
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.933,
+            7.238,
+            5.41
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79973316192627,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.392,
+          0.0,
+          0.849
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 252,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1215,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.312,
+          1.678,
+          -2.111
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.933,
+            7.238,
+            5.404
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79973220825195,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.392,
+          0.0,
+          0.849
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 252,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1230,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.054,
+          1.678,
+          -2.118
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.76,
+            7.238,
+            5.399
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -2.13,
+          0.0,
+          1.162
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 252,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 1.0,
+    "recognition": 0.866480224729156,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.337,
+          1.678,
+          -1.963
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.287,
+            7.158,
+            6.277
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 1.0,
+        "Guards/BridgeWatch:guard_state": 2,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.866158076695033
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 288,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1260,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.942,
+          1.678,
+          -2.083
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.436,
+            7.235,
+            5.457
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.70875453948975,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.604,
+          0.0,
+          1.798
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 288,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1275,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.337,
+          1.678,
+          -2.103
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.04,
+            7.238,
+            5.414
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79925346374512,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.342,
+          0.0,
+          2.117
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 288,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 4,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1260,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.942,
+          1.678,
+          -2.083
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.436,
+            7.235,
+            5.457
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.70875453948975,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.604,
+          0.0,
+          1.798
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 288,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1260,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.942,
+          1.678,
+          -2.092
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.436,
+            7.235,
+            5.449
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.70866584777832,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.604,
+          0.0,
+          1.798
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 288,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1275,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.337,
+          1.678,
+          -2.11
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.041,
+            7.238,
+            5.408
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79924964904785,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.342,
+          0.0,
+          2.117
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 288,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 1.0,
+    "recognition": 0.866158076695033,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.337,
+          1.678,
+          -1.963
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.287,
+            7.158,
+            6.277
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 1.0,
+        "Guards/BridgeWatch:guard_state": 2,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.866158076695033
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 324,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1290,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.522,
+          1.678,
+          -2.097
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.125,
+            7.238,
+            5.419
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79171562194824,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.08,
+          0.0,
+          2.434
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 324,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1305,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.148,
+          1.678,
+          -2.11
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.064
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.854,
+            7.238,
+            5.407
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.952,
+          0.0,
+          2.614
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 324,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 4,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1290,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.522,
+          1.678,
+          -2.097
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.125,
+            7.238,
+            5.419
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79171562194824,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.08,
+          0.0,
+          2.434
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 324,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1290,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.522,
+          1.678,
+          -2.104
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.125,
+            7.238,
+            5.413
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79169940948486,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -1.08,
+          0.0,
+          2.434
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 324,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1305,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.148,
+          1.678,
+          -2.115
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          0.055
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.854,
+            7.238,
+            5.402
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.952,
+          0.0,
+          2.614
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 324,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 1.0,
+    "recognition": 0.866158076695033,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.337,
+          1.678,
+          -1.963
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.287,
+            7.158,
+            6.277
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 1.0,
+        "Guards/BridgeWatch:guard_state": 2,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.866158076695033
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 360,
+    "pos": 13.6,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1320,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.102,
+          1.678,
+          -2.111
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.197,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.734,
+            7.238,
+            5.403
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.952,
+          0.0,
+          2.615
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 360,
+    "pos": 13.6,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 0.867944842176745,
+    "recognition": 0.869876214750101,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1530,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.834,
+          1.678,
+          -1.997
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.042
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.042
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.687,
+            7.158,
+            6.245
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.3500804901123,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.395,
+          0.0,
+          2.804
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.867944842176745,
+        "Guards/BridgeWatch:guard_state": 1,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.869876214750101
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 360,
+    "pos": 13.6,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 4,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1320,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.102,
+          1.678,
+          -2.111
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.141
+        ],
+        "real_velocity": [
+          4.197,
+          0.0,
+          0.141
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.734,
+            7.238,
+            5.403
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.952,
+          0.0,
+          2.615
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 360,
+    "pos": 14.45,
+    "mode": "fast",
+    "code": 0,
+    "exposure": 0,
+    "awareness": 0,
+    "recognition": 0,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1320,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.102,
+          1.678,
+          -2.117
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.123
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.734,
+            7.238,
+            5.398
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.79999446868896,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.952,
+          0.0,
+          2.615
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.0,
+        "Guards/BridgeWatch:guard_state": 3,
+        "Guards/BridgeWatch:visible_exposure": 0.0,
+        "Guards/BridgeWatch:recognition_strength": 0.0
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 360,
+    "pos": 14.45,
+    "mode": "slow",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 0.821859754989873,
+    "recognition": 0.869349452290345,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1530,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.834,
+          1.678,
+          -1.987
+        ],
+        "floor": true,
+        "velocity": [
+          1.888,
+          0.0,
+          -0.076
+        ],
+        "real_velocity": [
+          1.889,
+          0.0,
+          -0.076
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            16.431,
+            7.158,
+            6.256
+          ],
+          "rotation_degrees": [
+            -31.011,
+            6.191,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.3500804901123,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.395,
+          0.0,
+          2.804
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 0.821859754989873,
+        "Guards/BridgeWatch:guard_state": 1,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.869349452290345
+      }
+    },
+    "last": 0
+  },
+  {
+    "wait": 360,
+    "pos": 14.45,
+    "mode": "linger",
+    "code": 0,
+    "exposure": 1.0,
+    "awareness": 1.0,
+    "recognition": 0.866158076695033,
+    "guard_state": 3,
+    "safe_awareness": 0,
+    "safe_exposure": 0,
+    "peak": {
+      "tick": 1545,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.337,
+          1.678,
+          -1.963
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.624,
+            7.158,
+            6.277
+          ],
+          "rotation_degrees": [
+            -31.11,
+            3.576,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.35000276565552,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -4.807,
+          0.0,
+          2.824
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ],
+        "Guards/BridgeWatch:global_rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Guards/BridgeWatch:awareness": 1.0,
+        "Guards/BridgeWatch:guard_state": 2,
+        "Guards/BridgeWatch:visible_exposure": 1.0,
+        "Guards/BridgeWatch:recognition_strength": 0.866158076695033
+      }
+    },
+    "last": 0
+  }
+]

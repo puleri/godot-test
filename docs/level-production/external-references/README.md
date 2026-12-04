@@ -1,0 +1,11 @@
+# External study · Mosquito
+
+Dan James’s *Mosquito* was published by Top Shelf Productions in 2005. The contemporary review identifies a wordless story printed in red and white. The three source images below were retrieved and examined at their published web sizes. They give evidence for the examples described here. The full book and a first-party publisher preview were unavailable in this review. [Greg McElhatton, Read About Comics, 4 May 2005](https://readaboutcomics.com/2005/05/04/mosquito/)
+
+| Published reference | Observation from the image | Translation into Rook |
+| --- | --- | --- |
+| [Cover, Dan James](https://readaboutcomics.com/images/050405_mosquito01.jpg) | A rounded white opening isolates a red insect. Bent legs, extended wings and the bordering title make it readable at thumbnail size. | Give one piece of work equipment a distinctive contour and enough empty area to read it at the player’s distance. |
+| [Hand and insect, Dan James](https://readaboutcomics.com/images/050405_mosquito02.jpg) | The wrist enters from the lower edge. Large gaps between red fingers hold the insect’s finer legs. A few white cuts articulate a nearly solid arm. | A machine can communicate contact through the change in gap between its jaws. Preserve that gap against the press-room backdrop and let the seal leave one clear mark. |
+| [Room and foreground object, Dan James](https://readaboutcomics.com/images/050405_mosquito03.jpg) | Thick foreground shapes crop the room. Beyond the opening, one figure stands behind a table with a lamp and a few tools. Several apparently disconnected white shapes describe the furniture. | Use a dark edge to frame working space. Select the shapes the player needs to infer depth and use, then check the frame while walking past it. |
+
+James’s art is the visual source. The review reproduces the credited excerpts and supplies publication context. The artist’s site reserves reproduction rights. The links preserve access for study without putting the illustrations into the project’s distributable art. Rook’s visual decisions use its own silhouettes, palette, architecture and compositions. [Artist’s site and rights statement](https://www.ghostshrimpglobal.com/)

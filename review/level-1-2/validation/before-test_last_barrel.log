@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Rook starts at the authored arrival marker above the quay
+PASS Movement works through the live input map
+PASS The live dock watch moves along the navigation route
+PASS The sentinel refuses a distraction
+PASS The cart ramp descends to the gate apron
+PASS The market route enters the working quay
+PASS Rook can rejoin the approach from the barrel
+PASS Rook physically reaches the harbor overlook
+PASS The loaded valuables change the objective
+PASS Rook can approach the bell
+PASS The shipmaster smokes at his door until Rook rings the bell
+PASS The shipmaster puts out the pipe before leaving his post
+PASS The sentinel stays at the crank throughout the dispute
+PASS The shipmaster walks to the argument and addresses the watch
+PASS The argument cutaway frames both guards and renders the sentinel
+PASS The sentinel stays at the crank and the office lock is visibly shut
+PASS The outer corridor is traversable
+PASS The office lock can be reached
+PASS Interact opens the listening lock
+PASS Rook finds and seats pin 1
+PASS Backing out preserves the seated pin
+PASS Rook finds and seats pin 2
+PASS Rook finds and seats pin 3
+PASS Rook finds and seats pin 4
+PASS Four pins open the physical office door
+PASS The exterior camera clears the roof even from behind the office
+PASS Rook can cross the picked doorway
+PASS The doorway starts the hiding cutscene and locks movement
+PASS The cutscene returns control while Rook is hidden behind the coats
+PASS Rook can leave the coats and reach the stair approach during the opening
+PASS The ground floor and stairs are visible against black with the quay, roof and upper floor culled
+PASS The doorway opens onto flat floor before the stairs
+PASS Rook can climb the stairs to the writing room
+PASS The upstairs view reveals the writing room and keeps the quay and ground floor hidden
+PASS The ramp reaches the upper floor
+PASS Rook reaches the manuscript
+PASS The source is readable at the desk
+PASS Rook can reach the shadow behind the shelf
+PASS The returning shipmaster crosses the doorway and begins his sonnet
+PASS Rook can open the draft in cover
+PASS A valid draft still requires a physical swap
+PASS Rook gets back to the desk
+PASS Interact replaces the original
+PASS Rook can escape down the stairs
+Movement interrupted at (-6.095003, 0.478512, 3.399617) toward (-6.1, 0.0, 3.55) / Rook was spotted.  Retrying from the checkpoint…
+PASS The lower view returns on descent and the office objective stays active inside
+THE LAST BARREL: 2 failed
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+ERROR: Rook can approach the door from the foot of the stairs
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/test_last_barrel.gd:439)
+       [1] _play_quay (res://tests/test_last_barrel.gd:219)
+       [2] _walk (res://tests/test_last_barrel.gd:390)
+SCRIPT ERROR: Invalid access to property or key 'player' on a base object of type 'previously freed'.
+          at: _walk (res://tests/test_last_barrel.gd:381)
+          GDScript backtrace (most recent call first):
+              [0] _walk (res://tests/test_last_barrel.gd:381)
+              [1] _play_quay (res://tests/test_last_barrel.gd:226)
+ERROR: Rook escapes the office through the picked door
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/test_last_barrel.gd:439)
+       [1] _play_quay (res://tests/test_last_barrel.gd:226)
+SCRIPT ERROR: Invalid access to property or key 'player' on a base object of type 'previously freed'.
+          at: _play_quay (res://tests/test_last_barrel.gd:227)
+          GDScript backtrace (most recent call first):
+              [0] _play_quay (res://tests/test_last_barrel.gd:227)

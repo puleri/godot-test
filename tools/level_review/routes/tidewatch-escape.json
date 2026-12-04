@@ -1,0 +1,31 @@
+{
+  "scene": "res://Levels/Tidewatch.tscn",
+  "watch": ["caught", "escaped", "lever_pulled", "Player:leaning", "sensor.exposure", "Drydock/LeanDoor:opened", "Drydock/BreakableLamp:collision_layer", "Guards/WarehouseWatch:guard_state", "Guards/PumpWatch:guard_state", "Guards/PumpWatch:position", "Drydock/Floodgate:opened"],
+  "steps": [
+    {"name":"Settle at the service dock", "wait":25, "expect":{"caught":false,"escaped":false}, "capture":"01-service-dock"},
+    {"name":"Whole floodgate route", "overview":{"eye":[17,13,40],"look":[17,0,0],"size":26,"name":"00-overview"}},
+    {"name":"Approach the warehouse shutter", "keys":["D"],"frames":68,"capture":"02-warehouse-shutter"},
+    {"name":"Crack the warehouse shutter and release", "keys":["D"],"frames":18,"expect":{"Drydock/LeanDoor:opened":false},"capture":"03-warehouse-peek"},
+    {"name":"Let the shutter settle", "wait":18},
+    {"name":"Hold through the warehouse shutter", "move":[1.55,0.48,0],"radius":0.08,"timeout":100,"expect":{"Drydock/LeanDoor:opened":true},"capture":"04-warehouse-lamp-lit"},
+    {"name":"Break the warehouse lamp", "keys":["F"],"wait":22,"expect":{"Drydock/BreakableLamp:collision_layer":0},"capture":"05-warehouse-lamp-out"},
+    {"name":"Approach the low step", "move":[2.4,0.48,0],"radius":0.06},
+    {"name":"Jump onto the low step", "keys":["D","Space"],"frames":17,"wait":14},
+    {"name":"Line up the catwalk jump", "move":[3.91,1.16,0],"height_tolerance":0.1,"radius":0.07},
+    {"name":"Jump onto the inspection catwalk", "keys":["D","Space"],"frames":25,"wait":14},
+    {"name":"Break the far lamp from the catwalk", "keys":["F"],"wait":25,"expect":{"caught":false},"capture":"06-inspection-catwalk"},
+    {"name":"Cross the catwalk toward the pump house", "move":[16.85,0.48,0],"height_tolerance":0.1,"radius":0.08,"expect":{"caught":false},"capture":"07-pump-shutter"},
+    {"name":"Hold through the pump house shutter", "move":[17.85,0.48,0],"radius":0.09,"timeout":100,"capture":"08-pump-lamp-lit"},
+    {"name":"Shoot the recessed lamp", "keys":["F"],"wait":22,"expect":{"Guards/PumpWatch:guard_state":3},"capture":"09-broken-glass"},
+    {"name":"Wait for the Hound to clear the foreground lane", "wait":105},
+    {"name":"Quietly cross the pump house", "move":[22.42,0.48,0],"quiet":true,"radius":0.10,"timeout":350,"expect":{"caught":false},"capture":"10-pass-the-hound"},
+    {"name":"Line up with the winch deck jump", "move":[23.69,0.48,0],"radius":0.07},
+    {"name":"Jump onto the winch deck", "keys":["D","Space"],"frames":27,"wait":14},
+    {"name":"Approach the floodgate wheel", "move":[26.64,1.52,0],"height_tolerance":0.1,"radius":0.08,"expect":{"caught":false},"capture":"11-winch"},
+    {"name":"Shoot the final lamp", "keys":["F"],"wait":21},
+    {"name":"Raise the floodgate", "keys":["E"],"wait":20,"expect":{"lever_pulled":true,"Drydock/Floodgate:opened":true},"capture":"12-floodgate-raised"},
+    {"name":"Continue beneath the floodgate", "move":[31.7,0.48,0],"height_tolerance":0.1,"radius":0.09,"capture":"13-floodgate-crossing"},
+    {"name":"Reach the east quay", "move":[36.2,0.48,0],"quiet":true,"timeout":250,"stop_when":{"escaped":true},"expect":{"escaped":true,"caught":false},"capture":"14-east-quay"},
+    {"name":"Restart the level after escape", "keys":["R"],"wait":25,"expect":{"escaped":false,"caught":false,"lever_pulled":false,"Drydock/LeanDoor:opened":false,"Drydock/BreakableLamp:collision_layer":8},"capture":"15-escape-restart"}
+  ]
+}

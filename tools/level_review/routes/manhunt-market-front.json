@@ -1,0 +1,312 @@
+{
+  "scene": "res://Levels/MidnightManhunt.tscn",
+  "watch": [
+    "last_captor",
+    "phase",
+    "capture_count",
+    "retry_pending",
+    "completed",
+    "respawn_on_roof",
+    "Player/ExposureSensor:exposure",
+    "Guards/MarketWatch01:awareness",
+    "Guards/MarketWatch09:awareness",
+    "Guards/AlleyPartner:guard_state",
+    "Guards/RoofWest:awareness",
+    "Guards/RoofCrossing:awareness",
+    "Guards/RoofEast:awareness",
+    "Guards/RoofGutter:awareness"
+  ],
+  "steps": [
+    {
+      "name": "Hear the lookout raise the alarm",
+      "wait": 30,
+      "capture": "01-burning-merchant"
+    },
+    {
+      "name": "Climb from the slip",
+      "move": [
+        -22,
+        1.9,
+        8
+      ]
+    },
+    {
+      "name": "Read the market before committing",
+      "move": [
+        -20.3,
+        2.48,
+        8
+      ],
+      "expect": {
+        "phase": 1
+      },
+      "capture": "02-market-search"
+    },
+    {
+      "name": "Follow the parapet past the lead watch",
+      "move": [
+        -20.25,
+        2.48,
+        9.85
+      ],
+      "quiet": true
+    },
+    {
+      "name": "Run along the seaward walk",
+      "move": [
+        -8.45,
+        2.48,
+        10.22
+      ],
+      "sprint": true
+    },
+    {
+      "name": "Cut behind the barrel bank",
+      "move": [
+        -1.1,
+        2.48,
+        9.96
+      ],
+      "sprint": true
+    },
+    {
+      "name": "Exit at the cart alley",
+      "move": [
+        10.55,
+        2.48,
+        9.9
+      ],
+      "sprint": true
+    },
+    {
+      "name": "At the alley mouth, the thugs recognize Rook",
+      "move": [
+        13.0,
+        2.48,
+        8.68
+      ],
+      "sprint": true,
+      "expect": {
+        "phase": 2
+      },
+      "capture": "04-alley-pursuit"
+    },
+    {
+      "name": "Use the cart to break sight",
+      "move": [
+        16.75,
+        2.48,
+        9.12
+      ],
+      "sprint": true
+    },
+    {
+      "name": "Climb the lower fire escape",
+      "move": [
+        24.15,
+        5.48,
+        8.79
+      ],
+      "sprint": true,
+      "height_tolerance": 0.55,
+      "capture": "05-fire-escape"
+    },
+    {
+      "name": "Cross the switchback landing",
+      "move": [
+        23.93,
+        5.48,
+        3.72
+      ],
+      "sprint": true,
+      "height_tolerance": 0.55
+    },
+    {
+      "name": "Reach the first roof",
+      "move": [
+        29.78,
+        8.48,
+        3.72
+      ],
+      "sprint": true,
+      "expect": {
+        "phase": 3,
+        "respawn_on_roof": true
+      },
+      "capture": "06-roof-watch"
+    },
+    {
+      "name": "Use the bulkhead to reach the dark edge",
+      "move": [
+        30.14,
+        8.48,
+        -1.76
+      ],
+      "quiet": true
+    },
+    {
+      "name": "Wait for the patrol to turn",
+      "wait": 60
+    },
+    {
+      "name": "Cross to the gutter drop",
+      "move": [
+        33.7,
+        8.48,
+        -2.4
+      ],
+      "sprint": true
+    },
+    {
+      "name": "Descend to the lower gutter",
+      "move": [
+        33.74,
+        7.48,
+        -8.37
+      ],
+      "sprint": true,
+      "capture": "07-gutter",
+      "quiet": false
+    },
+    {
+      "name": "Round the first flank screen",
+      "move": [
+        37.8,
+        7.48,
+        -8.68
+      ],
+      "quiet": true
+    },
+    {
+      "name": "Reach the shadow beyond the first screen",
+      "move": [
+        41.8,
+        7.48,
+        -8.74
+      ],
+      "sprint": true
+    },
+    {
+      "name": "Hug the dark side of the second screen",
+      "move": [
+        43.62,
+        7.48,
+        -8.66
+      ],
+      "quiet": true
+    },
+    {
+      "name": "Pass the second screen",
+      "move": [
+        47.72,
+        7.48,
+        -8.65
+      ],
+      "sprint": true
+    },
+    {
+      "name": "Turn toward the gutter stair",
+      "move": [
+        49.3,
+        7.48,
+        -6.69
+      ],
+      "sprint": true
+    },
+    {
+      "name": "Take the last steps up to the house",
+      "move": [
+        54.07,
+        9.48,
+        -6.8
+      ],
+      "sprint": true,
+      "height_tolerance": 0.55
+    },
+    {
+      "name": "Round the east of the house",
+      "move": [
+        52.42,
+        9.48,
+        -3.25
+      ],
+      "quiet": true
+    },
+    {
+      "name": "Approach the front door from the corner",
+      "move": [
+        52.42,
+        9.48,
+        1.35
+      ],
+      "quiet": true
+    },
+    {
+      "name": "Find the family door",
+      "move": [
+        54.26,
+        9.48,
+        1.34
+      ],
+      "quiet": true,
+      "expect": {
+        "phase": 4
+      },
+      "capture": "08-the-offer"
+    },
+    {
+      "name": "Hear the tide warning",
+      "wait": 455,
+      "capture": "09-tide-warning"
+    },
+    {
+      "name": "Wait for the door prompt after Rook hears the warning",
+      "wait": 90
+    },
+    {
+      "name": "Open the door with the normal action",
+      "keys": [
+        "E"
+      ],
+      "wait": 4,
+      "expect": {
+        "phase": 5
+      },
+      "capture": "10-supper"
+    },
+    {
+      "name": "Advance to the table",
+      "keys": [
+        "Space"
+      ],
+      "wait": 4
+    },
+    {
+      "name": "Reveal the seal",
+      "keys": [
+        "Space"
+      ],
+      "wait": 4,
+      "capture": "11-the-seal"
+    },
+    {
+      "name": "Reveal Rook\u2019s last line",
+      "keys": [
+        "Space"
+      ],
+      "wait": 4,
+      "capture": "12-midnight"
+    },
+    {
+      "name": "Complete the chapter",
+      "keys": [
+        "Space"
+      ],
+      "wait": 4,
+      "expect": {
+        "phase": 6,
+        "completed": true
+      }
+    }
+  ]
+}

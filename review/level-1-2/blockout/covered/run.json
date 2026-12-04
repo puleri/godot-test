@@ -1,0 +1,5876 @@
+{
+  "route": "res://tools/level_review/routes/dead-letter-covered.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Begin on the landfall after the merchant escape",
+      "start_tick": 0,
+      "end_tick": 24,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -16.0,
+          0.478,
+          3.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.05,
+            5.961,
+            11.24
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "Look down into the rope court from the threshold",
+      "start_tick": 24,
+      "destination": "Points/CourtThreshold",
+      "end_tick": 105,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.718,
+          0.478,
+          2.667
+        ],
+        "floor": true,
+        "velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "real_velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.978,
+            5.958,
+            10.921
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "Turn behind the threshold wall",
+      "start_tick": 105,
+      "destination": "Points/ShelteredTurn",
+      "end_tick": 282,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.649,
+          0.478,
+          -2.768
+        ],
+        "floor": true,
+        "velocity": [
+          -0.002,
+          0.0,
+          -0.223
+        ],
+        "real_velocity": [
+          -0.002,
+          0.0,
+          -0.223
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.698,
+            5.958,
+            5.563
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.534,
+          1.2,
+          -6.015
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "Walk behind the drying frames",
+      "start_tick": 282,
+      "destination": "Points/DryingFrames",
+      "end_tick": 335,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -9.061,
+          0.478,
+          -2.916
+        ],
+        "floor": true,
+        "velocity": [
+          0.222,
+          0.0,
+          -0.02
+        ],
+        "real_velocity": [
+          0.222,
+          0.0,
+          -0.02
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -6.2,
+            5.958,
+            5.334
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.806,
+          1.2,
+          -6.026
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "name": "Quietly cross gaps between the racks",
+      "start_tick": 335,
+      "destination": "Points/InlandEnd",
+      "end_tick": 660,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.064,
+          0.478,
+          -2.967
+        ],
+        "floor": true,
+        "velocity": [
+          0.223,
+          0.0,
+          0.009
+        ],
+        "real_velocity": [
+          0.223,
+          0.0,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            3.924,
+            5.958,
+            5.271
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.171,
+          0.0,
+          1.311
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.577,
+          1.2,
+          -4.864
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "name": "Return to the ramp at the end of the court",
+      "start_tick": 660,
+      "destination": "Points/RampFoot",
+      "end_tick": 769,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.241,
+          0.478,
+          0.355
+        ],
+        "floor": true,
+        "velocity": [
+          0.011,
+          0.0,
+          0.223
+        ],
+        "real_velocity": [
+          0.011,
+          0.0,
+          0.223
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.186,
+            5.958,
+            8.505
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -4.65,
+          0.0,
+          1.04
+        ],
+        "Guards/BridgeWatch:global_position": [
+          15.661,
+          1.2,
+          -4.9
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "name": "Climb to the working floor",
+      "start_tick": 769,
+      "destination": "Points/RampTop",
+      "end_tick": 846,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          5.959,
+          1.678,
+          0.528
+        ],
+        "floor": true,
+        "velocity": [
+          2.532,
+          0.0,
+          0.083
+        ],
+        "real_velocity": [
+          2.532,
+          0.0,
+          0.083
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            8.736,
+            7.041,
+            8.762
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.18201303482056,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -2.672,
+          0.0,
+          0.296
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.813,
+          1.2,
+          -4.931
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "name": "Approach the press",
+      "start_tick": 846,
+      "destination": "Points/Press",
+      "end_tick": 901,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          6.584,
+          1.678,
+          -2.876
+        ],
+        "floor": true,
+        "velocity": [
+          0.316,
+          0.0,
+          -2.514
+        ],
+        "real_velocity": [
+          0.316,
+          0.0,
+          -2.514
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.506,
+            7.157,
+            5.569
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.45963048934937,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -1.295,
+          0.0,
+          -0.261
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.291,
+          1.2,
+          -4.938
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "name": "Press the seal with the contextual interaction",
+      "start_tick": 901,
+      "end_tick": 918,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          6.586,
+          1.678,
+          -2.89
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.529,
+            7.158,
+            5.405
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.45253801345825,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.887,
+          0.0,
+          -0.426
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.417,
+          1.2,
+          -4.865
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "name": "Reach the bridge shelter",
+      "start_tick": 918,
+      "destination": "Points/BridgeApproach",
+      "end_tick": 944,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          7.83,
+          1.678,
+          -2.161
+        ],
+        "floor": true,
+        "velocity": [
+          2.185,
+          0.0,
+          1.282
+        ],
+        "real_velocity": [
+          2.185,
+          0.0,
+          1.282
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            10.631,
+            7.158,
+            5.999
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.45031595230103,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.26,
+          0.0,
+          -0.707
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.989,
+          1.2,
+          -4.705
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "name": "Cross the cable bridge",
+      "start_tick": 944,
+      "destination": "Points/Bridge",
+      "end_tick": 1004,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          11.863,
+          1.678,
+          -1.956
+        ],
+        "floor": true,
+        "velocity": [
+          2.531,
+          0.0,
+          0.104
+        ],
+        "real_velocity": [
+          2.531,
+          0.0,
+          0.104
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.604,
+            7.158,
+            6.275
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.32426500320435,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.084,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "step": 12,
+      "name": "Stay on the bridge until land is underfoot",
+      "start_tick": 1004,
+      "destination": [
+        15.4,
+        1.7,
+        -2.05
+      ],
+      "end_tick": 1055,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          15.297,
+          1.678,
+          -2.047
+        ],
+        "floor": true,
+        "velocity": [
+          2.532,
+          0.0,
+          -0.07
+        ],
+        "real_velocity": [
+          2.532,
+          0.0,
+          -0.07
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            18.037,
+            7.158,
+            6.198
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34960079193115,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "name": "Approach the windlass",
+      "start_tick": 1055,
+      "destination": "Points/Windlass",
+      "end_tick": 1094,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.877,
+            7.158,
+            7.916
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34998512268066,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "step": 14,
+      "name": "Send the dispatch with the controller action",
+      "start_tick": 1094,
+      "end_tick": 1192,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.531
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.3993673324585,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "name": "Wait for Kit's answer across the water",
+      "start_tick": 1192,
+      "end_tick": 1373,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 3,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": true,
+        "retry_pending": false,
+        "_caption.text": "One light from Kit. The lift still works.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "phase",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "pressed",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "capture_count",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "pressed",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Machinery/SealImpression:visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 2.0,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "property": "Machinery/Basket/Dispatch:visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 3.0,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "property": "pressed",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "capture_count",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "Machinery/AnswerWindow:visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -16.0,
+          0.478,
+          3.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.05,
+            5.965,
+            11.24
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -15.884,
+          0.478,
+          2.993
+        ],
+        "floor": true,
+        "velocity": [
+          2.329,
+          0.0,
+          -0.147
+        ],
+        "real_velocity": [
+          2.329,
+          0.0,
+          -0.147
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -12.96,
+            5.96,
+            11.234
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -14.882,
+          0.478,
+          2.93
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -12.091,
+            5.958,
+            11.18
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -13.834,
+          0.478,
+          2.864
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.085,
+            5.958,
+            11.116
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -12.786,
+          0.478,
+          2.798
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -10.049,
+            5.958,
+            11.051
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -11.738,
+          0.478,
+          2.732
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -9.004,
+            5.958,
+            10.985
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.718,
+          0.478,
+          2.667
+        ],
+        "floor": true,
+        "velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "real_velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.978,
+            5.958,
+            10.921
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.602,
+          0.478,
+          2.307
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.729,
+            5.958,
+            10.611
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -4.94
+        ]
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.607,
+          0.478,
+          1.835
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.678,
+            5.958,
+            10.163
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.7,
+          0.0,
+          1.0
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -5.032
+        ]
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.611,
+          0.478,
+          1.362
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.667,
+            5.958,
+            9.697
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -7.367,
+          0.0,
+          1.139
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -5.369
+        ]
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.615,
+          0.478,
+          0.89
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.666,
+            5.958,
+            9.227
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -8.493,
+          0.0,
+          1.373
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -5.729
+        ]
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.62,
+          0.478,
+          0.417
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.669,
+            5.958,
+            8.755
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -9.578,
+          0.001,
+          1.621
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -6.004
+        ]
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.624,
+          0.478,
+          -0.055
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.673,
+            5.958,
+            8.283
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -10.602,
+          0.001,
+          1.479
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -6.011
+        ]
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.628,
+          0.478,
+          -0.528
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.677,
+            5.958,
+            7.81
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.308,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -6.011
+        ]
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.632,
+          0.478,
+          -1.0
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.682,
+            5.958,
+            7.338
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.64,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -6.011
+        ]
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.637,
+          0.478,
+          -1.473
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.686,
+            5.958,
+            6.865
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -6.011
+        ]
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.641,
+          0.478,
+          -1.945
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.69,
+            5.958,
+            6.393
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.25,
+          1.2,
+          -6.011
+        ]
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.645,
+          0.478,
+          -2.418
+        ],
+        "floor": true,
+        "velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "real_velocity": [
+          -0.017,
+          0.0,
+          -1.89
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.694,
+            5.958,
+            5.92
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.3,
+          1.2,
+          -6.013
+        ]
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.602,
+          0.478,
+          -2.778
+        ],
+        "floor": true,
+        "velocity": [
+          1.397,
+          0.0,
+          -0.184
+        ],
+        "real_velocity": [
+          1.397,
+          0.0,
+          -0.184
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.662,
+            5.958,
+            5.535
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.606,
+          1.2,
+          -6.016
+        ]
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.132,
+          0.478,
+          -2.82
+        ],
+        "floor": true,
+        "velocity": [
+          1.882,
+          0.0,
+          -0.169
+        ],
+        "real_velocity": [
+          1.882,
+          0.0,
+          -0.168
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.254,
+            5.958,
+            5.447
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.966,
+          1.2,
+          -6.019
+        ]
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -9.661,
+          0.478,
+          -2.862
+        ],
+        "floor": true,
+        "velocity": [
+          1.882,
+          0.0,
+          -0.169
+        ],
+        "real_velocity": [
+          1.882,
+          0.0,
+          -0.168
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -6.801,
+            5.958,
+            5.392
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.326,
+          1.2,
+          -6.022
+        ]
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -9.19,
+          0.478,
+          -2.904
+        ],
+        "floor": true,
+        "velocity": [
+          1.882,
+          0.0,
+          -0.169
+        ],
+        "real_velocity": [
+          1.882,
+          0.0,
+          -0.169
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -6.336,
+            5.958,
+            5.346
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.686,
+          1.2,
+          -6.025
+        ]
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -8.814,
+          0.478,
+          -2.917
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -5.953,
+            5.958,
+            5.328
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          15.022,
+          1.2,
+          -6.028
+        ]
+      }
+    },
+    {
+      "tick": 360,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -8.342,
+          0.478,
+          -2.919
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -5.487,
+            5.958,
+            5.323
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          15.382,
+          1.2,
+          -6.031
+        ]
+      }
+    },
+    {
+      "tick": 375,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -7.869,
+          0.478,
+          -2.921
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -5.017,
+            5.958,
+            5.32
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          15.742,
+          1.2,
+          -6.034
+        ]
+      }
+    },
+    {
+      "tick": 390,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -7.397,
+          0.478,
+          -2.923
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -4.545,
+            5.958,
+            5.317
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          16.102,
+          1.2,
+          -6.037
+        ]
+      }
+    },
+    {
+      "tick": 405,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -6.924,
+          0.478,
+          -2.925
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -4.072,
+            5.958,
+            5.315
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          16.462,
+          1.2,
+          -6.04
+        ]
+      }
+    },
+    {
+      "tick": 420,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -6.452,
+          0.478,
+          -2.927
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -3.6,
+            5.958,
+            5.313
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          16.822,
+          1.2,
+          -6.043
+        ]
+      }
+    },
+    {
+      "tick": 435,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.979,
+          0.478,
+          -2.929
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -3.127,
+            5.958,
+            5.311
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.667,
+          0.001,
+          1.478
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.182,
+          1.2,
+          -6.047
+        ]
+      }
+    },
+    {
+      "tick": 450,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.507,
+          0.478,
+          -2.931
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.655,
+            5.958,
+            5.309
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.657,
+          0.001,
+          1.484
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.504,
+          1.2,
+          -6.049
+        ]
+      }
+    },
+    {
+      "tick": 465,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.034,
+          0.478,
+          -2.933
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.182,
+            5.958,
+            5.307
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.482,
+          0.001,
+          1.503
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.543,
+          1.2,
+          -6.049
+        ]
+      }
+    },
+    {
+      "tick": 480,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -4.562,
+          0.478,
+          -2.935
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -1.71,
+            5.958,
+            5.305
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -11.107,
+          0.001,
+          1.519
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.543,
+          1.2,
+          -6.049
+        ]
+      }
+    },
+    {
+      "tick": 495,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -4.089,
+          0.478,
+          -2.937
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -1.237,
+            5.958,
+            5.303
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -10.695,
+          0.001,
+          1.538
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.543,
+          1.2,
+          -6.049
+        ]
+      }
+    },
+    {
+      "tick": 510,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -3.617,
+          0.478,
+          -2.939
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -0.765,
+            5.958,
+            5.301
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -10.283,
+          0.001,
+          1.56
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.543,
+          1.2,
+          -6.049
+        ]
+      }
+    },
+    {
+      "tick": 525,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -3.144,
+          0.478,
+          -2.941
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -0.292,
+            5.958,
+            5.299
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -9.872,
+          0.001,
+          1.584
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.543,
+          1.2,
+          -6.049
+        ]
+      }
+    },
+    {
+      "tick": 540,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -2.672,
+          0.478,
+          -2.943
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            0.18,
+            5.958,
+            5.297
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -9.46,
+          0.0,
+          1.58
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.546,
+          1.2,
+          -6.035
+        ]
+      }
+    },
+    {
+      "tick": 555,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -2.199,
+          0.478,
+          -2.945
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            0.653,
+            5.958,
+            5.295
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -9.048,
+          0.0,
+          1.551
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.556,
+          1.2,
+          -5.789
+        ]
+      }
+    },
+    {
+      "tick": 570,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -1.727,
+          0.478,
+          -2.947
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            1.125,
+            5.958,
+            5.293
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -8.637,
+          0.0,
+          1.517
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.565,
+          1.2,
+          -5.429
+        ]
+      }
+    },
+    {
+      "tick": 585,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -1.254,
+          0.478,
+          -2.949
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            1.598,
+            5.958,
+            5.291
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -8.226,
+          0.0,
+          1.484
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.574,
+          1.2,
+          -5.069
+        ]
+      }
+    },
+    {
+      "tick": 600,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -0.782,
+          0.478,
+          -2.951
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.07,
+            5.958,
+            5.289
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -7.815,
+          0.0,
+          1.45
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.577,
+          1.2,
+          -4.864
+        ]
+      }
+    },
+    {
+      "tick": 615,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -0.309,
+          0.478,
+          -2.953
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          -0.008
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.543,
+            5.958,
+            5.287
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -7.404,
+          0.0,
+          1.415
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.577,
+          1.2,
+          -4.864
+        ]
+      }
+    },
+    {
+      "tick": 630,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          0.148,
+          0.478,
+          -2.989
+        ],
+        "floor": true,
+        "velocity": [
+          1.889,
+          0.0,
+          0.05
+        ],
+        "real_velocity": [
+          1.889,
+          -0.045,
+          0.05
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            3.001,
+            5.958,
+            5.256
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.993,
+          0.0,
+          1.38
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.577,
+          1.2,
+          -4.864
+        ]
+      }
+    },
+    {
+      "tick": 645,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          0.62,
+          0.478,
+          -2.985
+        ],
+        "floor": true,
+        "velocity": [
+          1.888,
+          0.0,
+          0.076
+        ],
+        "real_velocity": [
+          1.888,
+          0.0,
+          0.076
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            3.473,
+            5.958,
+            5.256
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.582,
+          0.0,
+          1.346
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.577,
+          1.2,
+          -4.864
+        ]
+      }
+    },
+    {
+      "tick": 660,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.064,
+          0.478,
+          -2.967
+        ],
+        "floor": true,
+        "velocity": [
+          0.223,
+          0.0,
+          0.009
+        ],
+        "real_velocity": [
+          0.223,
+          0.0,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            3.924,
+            5.958,
+            5.271
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -6.171,
+          0.0,
+          1.311
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.577,
+          1.2,
+          -4.864
+        ]
+      }
+    },
+    {
+      "tick": 675,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.09,
+          0.478,
+          -2.574
+        ],
+        "floor": true,
+        "velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "real_velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.008,
+            5.958,
+            5.602
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -5.787,
+          0.0,
+          1.278
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.577,
+          1.2,
+          -4.864
+        ]
+      }
+    },
+    {
+      "tick": 690,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.115,
+          0.478,
+          -2.102
+        ],
+        "floor": true,
+        "velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "real_velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.052,
+            5.958,
+            6.05
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -5.376,
+          0.0,
+          1.244
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.515,
+          1.2,
+          -4.868
+        ]
+      }
+    },
+    {
+      "tick": 705,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.139,
+          0.478,
+          -1.63
+        ],
+        "floor": true,
+        "velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "real_velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.082,
+            5.958,
+            6.515
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -5.0,
+          0.0,
+          1.222
+        ],
+        "Guards/BridgeWatch:global_position": [
+          17.197,
+          1.2,
+          -4.874
+        ]
+      }
+    },
+    {
+      "tick": 720,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.163,
+          0.478,
+          -1.158
+        ],
+        "floor": true,
+        "velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "real_velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.107,
+            5.958,
+            6.985
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -4.918,
+          0.0,
+          1.222
+        ],
+        "Guards/BridgeWatch:global_position": [
+          16.837,
+          1.2,
+          -4.88
+        ]
+      }
+    },
+    {
+      "tick": 735,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.187,
+          0.478,
+          -0.686
+        ],
+        "floor": true,
+        "velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "real_velocity": [
+          0.097,
+          0.0,
+          1.887
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.132,
+            5.958,
+            7.456
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -4.918,
+          0.0,
+          1.222
+        ],
+        "Guards/BridgeWatch:global_position": [
+          16.477,
+          1.2,
+          -4.886
+        ]
+      }
+    },
+    {
+      "tick": 750,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.212,
+          0.478,
+          -0.215
+        ],
+        "floor": true,
+        "velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "real_velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.157,
+            5.958,
+            7.928
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -4.908,
+          0.0,
+          1.212
+        ],
+        "Guards/BridgeWatch:global_position": [
+          16.117,
+          1.2,
+          -4.892
+        ]
+      }
+    },
+    {
+      "tick": 765,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.236,
+          0.478,
+          0.257
+        ],
+        "floor": true,
+        "velocity": [
+          0.097,
+          0.0,
+          1.888
+        ],
+        "real_velocity": [
+          0.097,
+          0.0,
+          1.887
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.181,
+            5.958,
+            8.4
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -4.733,
+          0.0,
+          1.079
+        ],
+        "Guards/BridgeWatch:global_position": [
+          15.757,
+          1.2,
+          -4.898
+        ]
+      }
+    },
+    {
+      "tick": 780,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          1.71,
+          0.554,
+          0.386
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.14
+        ],
+        "real_velocity": [
+          3.851,
+          1.155,
+          0.129
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.583,
+            5.972,
+            8.585
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -4.371,
+          0.0,
+          0.934
+        ],
+        "Guards/BridgeWatch:global_position": [
+          15.397,
+          1.2,
+          -4.904
+        ]
+      }
+    },
+    {
+      "tick": 795,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          2.673,
+          0.842,
+          0.418
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.139
+        ],
+        "real_velocity": [
+          3.851,
+          1.155,
+          0.129
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.493,
+            6.147,
+            8.643
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -3.984,
+          0.0,
+          0.79
+        ],
+        "Guards/BridgeWatch:global_position": [
+          15.037,
+          1.2,
+          -4.91
+        ]
+      }
+    },
+    {
+      "tick": 810,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          3.636,
+          1.131,
+          0.451
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.139
+        ],
+        "real_velocity": [
+          3.851,
+          1.155,
+          0.129
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            6.441,
+            6.403,
+            8.683
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -3.598,
+          0.0,
+          0.645
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.677,
+          1.2,
+          -4.916
+        ]
+      }
+    },
+    {
+      "tick": 825,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          4.598,
+          1.42,
+          0.483
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.139
+        ],
+        "real_velocity": [
+          3.851,
+          1.155,
+          0.128
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            7.399,
+            6.682,
+            8.717
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -3.212,
+          0.0,
+          0.5
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.317,
+          1.2,
+          -4.922
+        ]
+      }
+    },
+    {
+      "tick": 840,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          5.567,
+          1.678,
+          0.515
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          0.138
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          0.138
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            8.361,
+            6.966,
+            8.749
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34118223190308,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -2.825,
+          0.0,
+          0.356
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.957,
+          1.2,
+          -4.928
+        ]
+      }
+    },
+    {
+      "tick": 855,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          6.182,
+          1.678,
+          0.283
+        ],
+        "floor": true,
+        "velocity": [
+          0.971,
+          0.0,
+          -3.307
+        ],
+        "real_velocity": [
+          0.971,
+          0.0,
+          -3.307
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.003,
+            7.098,
+            8.571
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.87777757644653,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -2.468,
+          0.0,
+          0.213
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.621,
+          1.2,
+          -4.934
+        ]
+      }
+    },
+    {
+      "tick": 870,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          6.317,
+          1.678,
+          -0.751
+        ],
+        "floor": true,
+        "velocity": [
+          0.524,
+          0.0,
+          -4.167
+        ],
+        "real_velocity": [
+          0.524,
+          0.0,
+          -4.167
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.211,
+            7.141,
+            7.656
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.57751560211182,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -2.085,
+          0.0,
+          0.058
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.314,
+          1.2,
+          -4.938
+        ]
+      }
+    },
+    {
+      "tick": 885,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          6.448,
+          1.678,
+          -1.792
+        ],
+        "floor": true,
+        "velocity": [
+          0.524,
+          0.0,
+          -4.167
+        ],
+        "real_velocity": [
+          0.524,
+          0.0,
+          -4.167
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.363,
+            7.153,
+            6.649
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.48653364181519,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -1.703,
+          0.0,
+          -0.096
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.291,
+          1.2,
+          -4.938
+        ]
+      }
+    },
+    {
+      "tick": 900,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          6.579,
+          1.678,
+          -2.834
+        ],
+        "floor": true,
+        "velocity": [
+          0.524,
+          0.0,
+          -4.167
+        ],
+        "real_velocity": [
+          0.524,
+          0.0,
+          -4.167
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.5,
+            7.156,
+            5.618
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.46046733856201,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit will know I made it when the seal comes across.",
+        "Guards/CourtWatch:global_position": [
+          -1.321,
+          0.0,
+          -0.251
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.291,
+          1.2,
+          -4.938
+        ]
+      }
+    },
+    {
+      "tick": 915,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          6.586,
+          1.678,
+          -2.89
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.526,
+            7.157,
+            5.42
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.45325946807861,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.964,
+          0.0,
+          -0.396
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.367,
+          1.2,
+          -4.884
+        ]
+      }
+    },
+    {
+      "tick": 930,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          7.009,
+          1.678,
+          -2.643
+        ],
+        "floor": true,
+        "velocity": [
+          3.623,
+          0.0,
+          2.125
+        ],
+        "real_velocity": [
+          3.623,
+          0.0,
+          2.125
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.875,
+            7.158,
+            5.572
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.45101499557495,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.607,
+          0.0,
+          -0.54
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.665,
+          1.2,
+          -4.794
+        ]
+      }
+    },
+    {
+      "tick": 945,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          7.83,
+          1.678,
+          -2.161
+        ],
+        "floor": true,
+        "velocity": [
+          2.185,
+          0.0,
+          1.282
+        ],
+        "real_velocity": [
+          2.185,
+          0.0,
+          1.282
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            10.631,
+            7.158,
+            5.999
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.45031595230103,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          -0.26,
+          0.0,
+          -0.707
+        ],
+        "Guards/BridgeWatch:global_position": [
+          13.989,
+          1.2,
+          -4.705
+        ]
+      }
+    },
+    {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          8.814,
+          1.678,
+          -2.081
+        ],
+        "floor": true,
+        "velocity": [
+          4.196,
+          0.0,
+          0.172
+        ],
+        "real_velocity": [
+          4.196,
+          0.0,
+          0.172
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            11.571,
+            7.158,
+            6.127
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.53018236160278,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          0.111,
+          0.0,
+          -0.886
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.336,
+          1.2,
+          -4.608
+        ]
+      }
+    },
+    {
+      "tick": 975,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          9.863,
+          1.678,
+          -2.038
+        ],
+        "floor": true,
+        "velocity": [
+          4.196,
+          0.0,
+          0.172
+        ],
+        "real_velocity": [
+          4.196,
+          0.0,
+          0.172
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            12.603,
+            7.158,
+            6.187
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.06155204772949,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          0.481,
+          0.0,
+          -1.068
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.681,
+          1.2,
+          -4.507
+        ]
+      }
+    },
+    {
+      "tick": 990,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          10.912,
+          1.678,
+          -1.995
+        ],
+        "floor": true,
+        "velocity": [
+          4.196,
+          0.0,
+          0.172
+        ],
+        "real_velocity": [
+          4.196,
+          0.0,
+          0.172
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            13.647,
+            7.158,
+            6.234
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.26735830307007,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          0.85,
+          0.0,
+          -1.253
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          11.863,
+          1.678,
+          -1.956
+        ],
+        "floor": true,
+        "velocity": [
+          2.531,
+          0.0,
+          0.104
+        ],
+        "real_velocity": [
+          2.531,
+          0.0,
+          0.104
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            14.604,
+            7.158,
+            6.275
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.32426500320435,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.084,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1020,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          12.876,
+          1.678,
+          -1.98
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          -0.117
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          -0.117
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            15.614,
+            7.158,
+            6.261
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34262704849243,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          13.925,
+          1.678,
+          -2.009
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          -0.117
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          -0.117
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            16.66,
+            7.158,
+            6.236
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34788751602173,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1050,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          14.975,
+          1.678,
+          -2.038
+        ],
+        "floor": true,
+        "velocity": [
+          4.198,
+          0.0,
+          -0.117
+        ],
+        "real_velocity": [
+          4.198,
+          0.0,
+          -0.117
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            17.708,
+            7.158,
+            6.207
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34939479827881,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1065,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          15.749,
+          1.678,
+          -1.681
+        ],
+        "floor": true,
+        "velocity": [
+          2.766,
+          0.0,
+          3.161
+        ],
+        "real_velocity": [
+          2.766,
+          0.0,
+          3.161
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            18.528,
+            7.158,
+            6.491
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34982681274414,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1080,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          16.441,
+          1.678,
+          -0.891
+        ],
+        "floor": true,
+        "velocity": [
+          2.766,
+          0.0,
+          3.161
+        ],
+        "real_velocity": [
+          2.766,
+          0.0,
+          3.161
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.24,
+            7.158,
+            7.213
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34995126724243,
+          "projection": 1
+        },
+        "phase": 1,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1095,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            19.877,
+            7.158,
+            7.916
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34998512268066,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1110,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            20.767,
+            7.047,
+            11.21
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 8.81266117095947,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1125,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.023,
+            7.015,
+            12.154
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.23172473907471,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.096,
+            7.006,
+            12.424
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.35178661346436,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1155,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.117,
+            7.004,
+            12.501
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.38618659973145,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1170,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.123,
+            7.003,
+            12.524
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39604187011719,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.124,
+            7.003,
+            12.53
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39886474609375,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1200,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.3996467590332,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1215,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39989948272705,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1230,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.3999719619751,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1245,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999198913574,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1260,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1275,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1290,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1305,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1320,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1335,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1350,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    },
+    {
+      "tick": 1365,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          17.068,
+          1.678,
+          -0.174
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.668,
+          0.0,
+          1.907
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            21.125,
+            7.003,
+            12.532
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.39999485015869,
+          "projection": 1
+        },
+        "phase": 2,
+        "pressed": true,
+        "capture_count": 0,
+        "completed": false,
+        "retry_pending": false,
+        "_caption.text": "Kit gets the impression. I keep the seal.",
+        "Guards/CourtWatch:global_position": [
+          1.093,
+          0.0,
+          -1.33
+        ],
+        "Guards/BridgeWatch:global_position": [
+          14.789,
+          1.2,
+          -4.5
+        ]
+      }
+    }
+  ]
+}

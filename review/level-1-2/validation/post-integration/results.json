@@ -1,0 +1,84 @@
+{
+  "test_last_barrel": {
+    "code": 1,
+    "problem": [
+      "Movement interrupted at (-6.095003, 0.478512, 3.399617) toward (-6.1, 0.0, 3.55) / Rook was spotted.  Retrying from the checkpoint\u2026",
+      "ERROR: Rook can approach the door from the foot of the stairs",
+      "SCRIPT ERROR: Invalid access to property or key 'player' on a base object of type 'previously freed'.",
+      "ERROR: Rook escapes the office through the picked door",
+      "SCRIPT ERROR: Invalid access to property or key 'player' on a base object of type 'previously freed'."
+    ]
+  },
+  "test_last_barrel_alley_camera": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_backdoor": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_bedroom_office": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_concealment_fade": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_guard_turn": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_quarters_dispatch": {
+    "code": 0,
+    "problem": [
+      "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+    ]
+  },
+  "test_last_barrel_quarters_start": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_quarters_watch": {
+    "code": 1,
+    "problem": [
+      "SCRIPT ERROR: Assertion failed: The landing watch warns the player before confirming a sighting",
+      "ERROR: The quarters watch check timed out",
+      "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+    ]
+  },
+  "test_last_barrel_rooms": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_stair_peek": {
+    "code": 0,
+    "problem": []
+  },
+  "test_last_barrel_west_quay": {
+    "code": 0,
+    "problem": []
+  },
+  "test_controller_input": {
+    "code": 0,
+    "problem": [
+      "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+    ]
+  },
+  "test_movement_tuning": {
+    "code": 0,
+    "problem": []
+  },
+  "test_awareness_integration": {
+    "code": 1,
+    "problem": [
+      "ERROR: FAIL: Walking Rook emits real footstep events at the configured radius",
+      "ERROR: FAIL: Shift movement emits quieter footsteps through the production input path",
+      "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+    ]
+  },
+  "test_dead_letter_handoff": {
+    "code": 0,
+    "problem": []
+  }
+}

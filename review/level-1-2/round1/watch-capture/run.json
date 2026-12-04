@@ -1,0 +1,1545 @@
+{
+  "route": "res://tools/level_review/routes/dead-letter-watch-capture.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Landfall",
+      "start_tick": 0,
+      "end_tick": 24,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -16.0,
+          0.478,
+          3.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.05,
+            5.961,
+            11.24
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "step": 2,
+      "name": "Walk to the safe threshold",
+      "start_tick": 24,
+      "destination": "Points/CourtThreshold",
+      "end_tick": 105,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.718,
+          0.478,
+          2.667
+        ],
+        "floor": true,
+        "velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "real_velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.978,
+            5.958,
+            10.921
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "step": 3,
+      "name": "Exit the shelter",
+      "start_tick": 105,
+      "destination": [
+        -10.28,
+        0.5,
+        1.62
+      ],
+      "end_tick": 139,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.328,
+          0.478,
+          1.767
+        ],
+        "floor": true,
+        "velocity": [
+          0.07,
+          0.0,
+          -0.212
+        ],
+        "real_velocity": [
+          0.07,
+          0.0,
+          -0.212
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.42,
+            5.958,
+            10.087
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.638,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "step": 4,
+      "name": "Enter the open court",
+      "start_tick": 139,
+      "destination": [
+        -8.8,
+        0.5,
+        1.55
+      ],
+      "end_tick": 185,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -8.964,
+          0.478,
+          1.573
+        ],
+        "floor": true,
+        "velocity": [
+          0.221,
+          0.0,
+          -0.031
+        ],
+        "real_velocity": [
+          0.221,
+          0.0,
+          -0.031
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -6.103,
+            5.958,
+            9.827
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -4.465,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "step": 5,
+      "name": "Walk directly into the court watch",
+      "start_tick": 185,
+      "destination": [
+        -5.72,
+        0.5,
+        2.75
+      ],
+      "end_tick": 237,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.807,
+          0.478,
+          2.718
+        ],
+        "floor": true,
+        "velocity": [
+          2.38,
+          0.0,
+          0.869
+        ],
+        "real_velocity": [
+          2.38,
+          0.0,
+          0.869
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -3.052,
+            5.958,
+            10.888
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -3.894,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 1
+      }
+    },
+    {
+      "step": 6,
+      "name": "Wait in the path of the patrol",
+      "start_tick": 237,
+      "end_tick": 281,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.849,
+            5.958,
+            10.961
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 1,
+        "retry_pending": true,
+        "_caption.text": "The watch caught Rook.",
+        "Guards/CourtWatch:global_position": [
+          -5.35,
+          0.0,
+          2.246
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    },
+    {
+      "step": 7,
+      "name": "Recover at the beach with the unpressed seal",
+      "start_tick": 281,
+      "end_tick": 347,
+      "observed": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -16.0,
+          0.5,
+          3.0
+        ],
+        "floor": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.05,
+            5.98,
+            11.24
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 1,
+        "retry_pending": false,
+        "_caption.text": "Back at the landing.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.04,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "capture_count",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "_caption.text",
+      "expected": "The watch caught Rook.",
+      "actual": "The watch caught Rook.",
+      "pass": true
+    },
+    {
+      "property": "pressed",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -16.0,
+          0.478,
+          3.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.05,
+            5.965,
+            11.24
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -15.884,
+          0.478,
+          2.993
+        ],
+        "floor": true,
+        "velocity": [
+          2.329,
+          0.0,
+          -0.147
+        ],
+        "real_velocity": [
+          2.329,
+          0.0,
+          -0.147
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -12.96,
+            5.96,
+            11.234
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -14.882,
+          0.478,
+          2.93
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -12.091,
+            5.958,
+            11.18
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -13.834,
+          0.478,
+          2.864
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.085,
+            5.958,
+            11.116
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -12.786,
+          0.478,
+          2.798
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -10.049,
+            5.958,
+            11.051
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -11.738,
+          0.478,
+          2.732
+        ],
+        "floor": true,
+        "velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "real_velocity": [
+          4.192,
+          0.0,
+          -0.264
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -9.004,
+            5.958,
+            10.985
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.718,
+          0.478,
+          2.667
+        ],
+        "floor": true,
+        "velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "real_velocity": [
+          2.528,
+          0.0,
+          -0.159
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.978,
+            5.958,
+            10.921
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.507,
+          0.478,
+          2.309
+        ],
+        "floor": true,
+        "velocity": [
+          0.592,
+          0.0,
+          -1.795
+        ],
+        "real_velocity": [
+          0.592,
+          0.0,
+          -1.795
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.65,
+            5.958,
+            10.611
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.74,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.359,
+          0.478,
+          1.86
+        ],
+        "floor": true,
+        "velocity": [
+          0.592,
+          0.0,
+          -1.795
+        ],
+        "real_velocity": [
+          0.592,
+          0.0,
+          -1.795
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.458,
+            5.958,
+            10.184
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.687,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -10.029,
+          0.478,
+          1.72
+        ],
+        "floor": true,
+        "velocity": [
+          1.872,
+          0.0,
+          -0.26
+        ],
+        "real_velocity": [
+          1.872,
+          0.0,
+          -0.26
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -7.148,
+            5.958,
+            10.0
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.424,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -9.561,
+          0.478,
+          1.655
+        ],
+        "floor": true,
+        "velocity": [
+          1.872,
+          0.0,
+          -0.26
+        ],
+        "real_velocity": [
+          1.872,
+          0.0,
+          -0.26
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -6.7,
+            5.958,
+            9.917
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -5.015,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -9.093,
+          0.478,
+          1.591
+        ],
+        "floor": true,
+        "velocity": [
+          1.872,
+          0.0,
+          -0.26
+        ],
+        "real_velocity": [
+          1.872,
+          0.0,
+          -0.26
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -6.237,
+            5.958,
+            9.846
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -4.603,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -8.543,
+          0.478,
+          1.719
+        ],
+        "floor": true,
+        "velocity": [
+          3.945,
+          0.0,
+          1.441
+        ],
+        "real_velocity": [
+          3.945,
+          0.0,
+          1.441
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -5.713,
+            5.958,
+            9.937
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -4.19,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 0
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -7.556,
+          0.478,
+          2.079
+        ],
+        "floor": true,
+        "velocity": [
+          3.945,
+          0.0,
+          1.441
+        ],
+        "real_velocity": [
+          3.945,
+          0.0,
+          1.441
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -4.787,
+            5.958,
+            10.26
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -3.908,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 3
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -6.57,
+          0.478,
+          2.44
+        ],
+        "floor": true,
+        "velocity": [
+          3.945,
+          0.0,
+          1.441
+        ],
+        "real_velocity": [
+          3.945,
+          0.0,
+          1.441
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -3.817,
+            5.958,
+            10.609
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -3.894,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 3
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.998,
+            5.958,
+            10.907
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -3.894,
+          0.0,
+          0.68
+        ],
+        "Guards/CourtWatch:guard_state": 1
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.888,
+            5.958,
+            10.947
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -4.014,
+          0.0,
+          0.808
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.856,
+            5.958,
+            10.959
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 0,
+        "retry_pending": false,
+        "_caption.text": "I still have the seal. Kit only needs the impression.",
+        "Guards/CourtWatch:global_position": [
+          -4.776,
+          0.0,
+          1.629
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.847,
+            5.958,
+            10.962
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 1,
+        "retry_pending": true,
+        "_caption.text": "The watch caught Rook.",
+        "Guards/CourtWatch:global_position": [
+          -5.35,
+          0.0,
+          2.246
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.845,
+            5.958,
+            10.963
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 1,
+        "retry_pending": true,
+        "_caption.text": "The watch caught Rook.",
+        "Guards/CourtWatch:global_position": [
+          -5.35,
+          0.0,
+          2.246
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.844,
+            5.958,
+            10.963
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 1,
+        "retry_pending": true,
+        "_caption.text": "The watch caught Rook.",
+        "Guards/CourtWatch:global_position": [
+          -5.35,
+          0.0,
+          2.246
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.844,
+            5.958,
+            10.963
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 1,
+        "retry_pending": true,
+        "_caption.text": "The watch caught Rook.",
+        "Guards/CourtWatch:global_position": [
+          -5.35,
+          0.0,
+          2.246
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/DeadLetterLift.tscn",
+        "player": [
+          -5.794,
+          0.478,
+          2.723
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -2.844,
+            5.958,
+            10.963
+          ],
+          "rotation_degrees": [
+            -30.361,
+            14.349,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 7.34999990463257,
+          "projection": 1
+        },
+        "phase": 0,
+        "pressed": false,
+        "capture_count": 1,
+        "retry_pending": true,
+        "_caption.text": "The watch caught Rook.",
+        "Guards/CourtWatch:global_position": [
+          -5.35,
+          0.0,
+          2.246
+        ],
+        "Guards/CourtWatch:guard_state": 2
+      }
+    }
+  ]
+}

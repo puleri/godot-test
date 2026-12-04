@@ -1,0 +1,14 @@
+{
+  "scene": "res://Levels/TheLastBarrelQuarters.tscn",
+  "watch": ["phase","checkpoint","modal","door_unlocked","_quarters_intro","player.interaction_locked","signature.view","_caption._body.text"],
+  "steps": [
+    {"name":"Watch the authored quarters entrance from cover","wait":90,"expect":{"phase":4,"checkpoint":1,"door_unlocked":true,"player.interaction_locked":true},"capture":"01-quarters-entrance"},
+    {"name":"Regain control behind the coats","until":{"_quarters_intro":0,"player.interaction_locked":false},"capture":"02-behind-coats"},
+    {"name":"Leave coat cover quietly","move":[-6.1,0.48,3.84],"quiet":true},
+    {"name":"Cross toward the foot of the stairs","move":[-6.1,0.48,1.60],"quiet":true,"capture":"03-ground-floor"},
+    {"name":"Climb the cutaway staircase","move":[-6.03,3.28,-3.18],"quiet":true,"height_tolerance":0.25,"capture":"04-upper-landing"},
+    {"name":"Make the turn onto the writing-room runner","move":[-8.2,3.28,-3.18],"quiet":true},
+    {"name":"Reach the manuscript desk","move":[-10.1,3.28,-1.45],"quiet":true,"expect":{"phase":5},"capture":"05-writing-room"},
+    {"name":"Read the shipmaster's source signature","keys":["E"],"expect":{"signature.view":1},"capture":"06-manifest"}
+  ]
+}

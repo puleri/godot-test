@@ -1,0 +1,1009 @@
+{
+  "route": "/tmp/rook-manhunt-landfall.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Begin on the quay beneath the burning merchant",
+      "start_tick": 0,
+      "end_tick": 20,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.213,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "Rook answers after the lookout's warning",
+      "start_tick": 20,
+      "end_tick": 131,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "Walk uphill toward the market",
+      "start_tick": 131,
+      "destination": [
+        -24.0,
+        1.0,
+        8.0
+      ],
+      "end_tick": 272,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -24.136,
+          1.464,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.28,
+          0.76,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -21.073,
+            13.505,
+            18.06
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 10.8778047561646,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -27.436,
+          0.0,
+          8.693
+        ]
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "phase",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "retry_pending",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "retry_pending",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "phase",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.215,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.21,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.253,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.4,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.4,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.608,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -32.32,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -31.732,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -31.27,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -30.727,
+            12.212,
+            30.491
+          ],
+          "rotation_degrees": [
+            -30.825,
+            11.296,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.4611654281616,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -30.22,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -29.628,
+            12.251,
+            29.035
+          ],
+          "rotation_degrees": [
+            -32.44,
+            11.233,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.1312313079834,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -29.17,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -28.319,
+            12.331,
+            26.698
+          ],
+          "rotation_degrees": [
+            -35.179,
+            11.121,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 14.4466047286987,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.3,
+          0.0,
+          8.6
+        ]
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -28.12,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -26.832,
+            12.439,
+            23.94
+          ],
+          "rotation_degrees": [
+            -38.798,
+            10.96,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 13.5240421295166,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -30.261,
+          0.0,
+          8.613
+        ]
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -27.072,
+          0.485,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.059,
+          0.448,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -25.249,
+            12.555,
+            21.269
+          ],
+          "rotation_degrees": [
+            -42.776,
+            10.763,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 12.5329647064209,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -29.949,
+          0.0,
+          8.637
+        ]
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -26.127,
+          0.8,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -23.721,
+            12.802,
+            19.319
+          ],
+          "rotation_degrees": [
+            -45.879,
+            10.591,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 11.687406539917,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -29.324,
+          0.0,
+          8.657
+        ]
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -25.182,
+          1.115,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -22.352,
+            13.135,
+            18.264
+          ],
+          "rotation_degrees": [
+            -47.483,
+            10.495,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 11.12038230896,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -28.414,
+          0.0,
+          8.676
+        ]
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -24.237,
+          1.43,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -21.188,
+            13.463,
+            18.07
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 10.8919153213501,
+          "projection": 1
+        },
+        "phase": 0,
+        "retry_pending": false,
+        "Guards/Lookout:global_position": [
+          -27.531,
+          0.0,
+          8.692
+        ]
+      }
+    }
+  ]
+}

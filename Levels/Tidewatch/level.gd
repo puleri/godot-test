@@ -2,9 +2,11 @@ extends Node3D
 
 const Dock = preload("res://Levels/Tidewatch/dock.gd")
 const HUD = preload("res://Levels/Tidewatch/hud.gd")
+const HOUND_CONTOUR = preload("res://Levels/Tidewatch/hound_ink_contour.gdshader")
 const SHOT_RANGE := 8.5
 const SHOT_SPEED := 31.0
 const GLASS_RADIUS := 6.5
+const WINCH_REACH := 0.9
 
 @onready var player: CharacterBody3D = $Player
 @onready var sensor: StealthExposureSensor = $Player/ExposureSensor
@@ -27,7 +29,6 @@ var _glass_sound: AudioStreamPlayer3D
 func _ready() -> void:
 	get_window().content_scale_size = Vector2i(1440, 810)
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	_make_lighting()
 	dock = Dock.new()
 	dock.name = "Drydock"
 	add_child(dock)
@@ -41,6 +42,11 @@ func _ready() -> void:
 	player.noise_emitted.connect(_on_noise)
 	hud = HUD.new()
 	add_child(hud)
+	var contour := ShaderMaterial.new()
+	contour.shader = HOUND_CONTOUR
+	for guard in $Guards.get_children():
+		for mesh: MeshInstance3D in guard.get_node("VisualPivot").find_children("*", "MeshInstance3D", true, false):
+			mesh.material_overlay = contour
 	await get_tree().physics_frame
 	for guard in $Guards.get_children():
 		guard.navigation_ready = true
@@ -96,19 +102,22 @@ func _process(_delta: float) -> void:
 	if dock.doors[1].opened:
 		objective = "Raise the floodgate"
 		tip = "Shoot the recessed lamp. Let the Hound go to it, then jump to the winch."
+		if _at_winch():
+			tip = "Press E to raise the floodgate."
 	if lever_pulled:
 		objective = "Escape to the east quay"
 		tip = "The floodgate is up. Head right to the quay."
 	var danger := ""
-	for guard in $Guards.get_children():
-		if guard.guard_state == StealthGuard.GuardState.CHASE:
-			danger = "PURSUIT"
-			break
-		if guard.guard_state == StealthGuard.GuardState.SEARCH:
-			danger = "HOUND SEARCHING"
-		elif guard.guard_state == StealthGuard.GuardState.SUSPICIOUS and danger.is_empty():
-			danger = "SUSPICION"
-	hud.update_display(objective, _message if _message_time > 0 else tip, sensor.exposure, danger)
+	if x < dock.escape_gate.position.x - 1.0:
+		var watch := $Guards/PumpWatch if x >= dock.doors[1].position.x - 1.0 else $Guards/WarehouseWatch
+		match watch.guard_state:
+			StealthGuard.GuardState.CHASE:
+				danger = "PURSUIT"
+			StealthGuard.GuardState.SEARCH:
+				danger = "HOUND SEARCHING"
+			StealthGuard.GuardState.SUSPICIOUS:
+				danger = "SUSPICION"
+	hud.update_display(objective, _message if _message_time > 0 and not lever_pulled else tip, sensor.exposure, danger)
 	var selected := _hover_lamp(get_viewport().get_mouse_position()) if not caught and not escaped else null
 	hud.set_target(camera.unproject_position(selected.global_position) if selected != null else Vector2.INF)
 	if escaped:
@@ -133,14 +142,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _try_winch() -> void:
-	var feet := player.position - Vector3.UP * 0.47
-	if lever_pulled or feet.distance_to(dock.winch.position) > 0.9 or not player.is_on_floor():
+	if lever_pulled or not _at_winch():
 		return
 	lever_pulled = true
 	dock.escape_gate.open()
 	dock.signal_gate_open()
 	_door_sound.position = dock.escape_gate.position
 	_door_sound.play()
+
+
+func _at_winch() -> bool:
+	var feet := player.position - Vector3.UP * 0.47
+	return feet.distance_to(dock.winch.position) <= WINCH_REACH and player.is_on_floor()
 
 
 func _aim_point(screen: Vector2) -> Vector3:
@@ -241,7 +254,7 @@ func _glass_feedback(at: Vector3) -> void:
 	ring.inner_radius = 0.94
 	ring.outer_radius = 1.0
 	pulse.mesh = ring
-	pulse.material_override = dock._material(Dock.TEAL, true).duplicate()
+	pulse.material_override = dock._material(Dock.PAPER, true).duplicate()
 	pulse.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	pulse.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pulse.position = Vector3(at.x, 0.04, at.z)
@@ -276,23 +289,6 @@ func _navigation_strip(left: float, right: float, back := -0.65) -> void:
 	mesh.add_polygon(PackedInt32Array([0, 1, 2, 3]))
 	region.navigation_mesh = mesh
 	add_child(region)
-
-
-func _make_lighting() -> void:
-	var environment := WorldEnvironment.new()
-	environment.environment = Environment.new()
-	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.background_color = Color("22354b")
-	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.environment.ambient_light_color = Color("95b9e2")
-	environment.environment.ambient_light_energy = 0.42
-	add_child(environment)
-	# Moon fill gives silhouettes an edge while registered lamps govern stealth.
-	var moon := DirectionalLight3D.new()
-	moon.rotation_degrees = Vector3(-40, -24, -10)
-	moon.light_color = Color("8fafdf")
-	moon.light_energy = 0.38
-	add_child(moon)
 
 
 func _spatial_sound(clip: AudioStream, volume: float) -> AudioStreamPlayer3D:
