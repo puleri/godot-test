@@ -91,7 +91,7 @@ func advance() -> void:
 	if panel < CAPTIONS.size() - 1:
 		instruction.text = "Cross   Next panel" if controller else "Space   Next panel"
 	else:
-		instruction.text = ("Cross" if controller else "Space") + "   Continue to The Dead Letter Lift"
+		instruction.text = ("Cross" if controller else "Space") + "   Continue to Midnight Manhunt"
 
 
 func _label(line: String, font_size: int) -> Label:

@@ -28,6 +28,6 @@
     {"name":"Advance the four ending panels", "keys":["Space"]},
     {"name":"Advance the four ending panels", "keys":["Space"]},
     {"name":"Reveal the watcher’s speech bubble", "keys":["Space"], "expect":{"phase":12,"comic.panel":3,"comic.bubble.text":"YOU"}, "capture":"12-night-seal-and-watcher"},
-    {"name":"Advance again to the playable Dead Letter Lift","keys":["Space"],"until":{"scene_file_path":"res://Levels/DeadLetterLift.tscn"},"wait":8,"expect":{"scene_file_path":"res://Levels/DeadLetterLift.tscn","phase":0,"pressed":false,"completed":false},"capture":"13-dead-letter-handoff"}
+    {"name":"Advance again to the playable Midnight Manhunt","keys":["Space"],"until":{"scene_file_path":"res://Levels/MidnightManhunt.tscn"},"wait":8,"expect":{"scene_file_path":"res://Levels/MidnightManhunt.tscn","phase":0,"capture_count":0,"completed":false},"capture":"13-manhunt-handoff"}
   ]
 }

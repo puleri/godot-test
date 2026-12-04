@@ -2,7 +2,7 @@ extends SceneTree
 ## Start from the authored ship checkpoint, fixture the final strongbox state,
 ## then exercise the real interact and comic input handlers on both devices.
 
-const DESTINATION := "res://Levels/DeadLetterLift.tscn"
+const DESTINATION := "res://Levels/MidnightManhunt.tscn"
 var failures := 0
 
 

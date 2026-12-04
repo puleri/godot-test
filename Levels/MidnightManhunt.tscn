@@ -1,0 +1,4832 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Levels/MidnightManhunt/manhunt.gd" id="main"]
+
+[ext_resource type="Script" path="res://Levels/MidnightManhunt/rook.gd" id="rook"]
+
+[ext_resource type="Script" path="res://Levels/MidnightManhunt/watch.gd" id="watch"]
+
+[ext_resource type="Shader" path="res://Levels/MidnightManhunt/night_print.gdshader" id="print"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player_v2.tscn" id="player"]
+
+[ext_resource type="PackedScene" path="res://Modules/Gameplay/LastBarrel/quay_hound.tscn" id="hound"]
+
+[ext_resource type="PackedScene" path="res://Modules/Gameplay/LastBarrel/quay_mouse.tscn" id="mouse"]
+
+[ext_resource type="Script" path="res://scripts/stealth_exposure_sensor.gd" id="exposure"]
+
+[ext_resource type="FontFile" path="res://UI/Fonts/ROOK-BLOCK.otf" id="font"]
+
+[ext_resource type="PackedScene" path="res://UI/alert_eye.tscn" id="eye"]
+
+[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/harbor.wav" id="harbor"]
+
+[ext_resource type="PackedScene" path="res://Levels/MidnightManhunt/HarborBackdrop.tscn" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="Stone"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.20392156862745098, 0.19215686274509805, 0.24705882352941178, 1)
+shader_parameter/paper = Color(0.7019607843137254, 0.6509803921568628, 0.5372549019607843, 1)
+
+[sub_resource type="ShaderMaterial" id="Walls"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.1411764705882353, 0.13725490196078433, 0.19607843137254902, 1)
+shader_parameter/paper = Color(0.6862745098039216, 0.6078431372549019, 0.47058823529411764, 1)
+
+[sub_resource type="ShaderMaterial" id="Slate"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.16862745098039217, 0.16862745098039217, 0.23137254901960785, 1)
+shader_parameter/paper = Color(0.6078431372549019, 0.5764705882352941, 0.5176470588235295, 1)
+
+[sub_resource type="ShaderMaterial" id="Wood"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.16862745098039217, 0.13333333333333333, 0.18823529411764706, 1)
+shader_parameter/paper = Color(0.5803921568627451, 0.4627450980392157, 0.3254901960784314, 1)
+
+[sub_resource type="ShaderMaterial" id="Iron"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.09803921568627451, 0.09803921568627451, 0.14901960784313725, 1)
+shader_parameter/paper = Color(0.35294117647058826, 0.3333333333333333, 0.34901960784313724, 1)
+
+[sub_resource type="ShaderMaterial" id="Cloth"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.21176470588235294, 0.16470588235294117, 0.21176470588235294, 1)
+shader_parameter/paper = Color(0.6941176470588235, 0.592156862745098, 0.4549019607843137, 1)
+
+[sub_resource type="ShaderMaterial" id="Clay"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.23137254901960785, 0.1568627450980392, 0.20392156862745098, 1)
+shader_parameter/paper = Color(0.7058823529411765, 0.4823529411764706, 0.3333333333333333, 1)
+
+[sub_resource type="ShaderMaterial" id="Blue"]
+shader = ExtResource("print")
+shader_parameter/ink = Color(0.1450980392156863, 0.1450980392156863, 0.21568627450980393, 1)
+shader_parameter/paper = Color(0.3176470588235294, 0.3058823529411765, 0.35294117647058826, 1)
+
+[sub_resource type="StandardMaterial3D" id="Eaves"]
+shading_mode = 0
+albedo_color = Color(0.29411764705882354, 0.27058823529411763, 0.3137254901960784, 1)
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+shading_mode = 0
+albedo_color = Color(0.9215686274509803, 0.7725490196078432, 0.5411764705882353, 1)
+
+[sub_resource type="Environment" id="Sky"]
+background_mode = 1
+background_color = Color(0.11372549019607843, 0.11764705882352941, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6470588235294118, 0.6352941176470588, 0.7058823529411765, 1)
+ambient_light_energy = 0.24
+
+[sub_resource type="NavigationMesh" id="DistrictNav"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 1.5
+agent_radius = 0.25
+agent_max_climb = 0.25
+agent_max_slope = 42.0
+
+[sub_resource type="BoxMesh" id="Box10_1p56_9"]
+size = Vector3(10, 1.56, 9)
+
+[sub_resource type="BoxShape3D" id="Shape10_1p56_9"]
+size = Vector3(10, 1.56, 9)
+
+[sub_resource type="CylinderMesh" id="QuayBollard0Cylinder"]
+top_radius = 0.16
+bottom_radius = 0.21
+height = 0.74
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BollardCap0Cylinder"]
+top_radius = 0.21
+bottom_radius = 0.21
+height = 0.09
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="QuayBollard1Cylinder"]
+top_radius = 0.16
+bottom_radius = 0.21
+height = 0.74
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BollardCap1Cylinder"]
+top_radius = 0.21
+bottom_radius = 0.21
+height = 0.09
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="QuayBollard2Cylinder"]
+top_radius = 0.16
+bottom_radius = 0.21
+height = 0.74
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BollardCap2Cylinder"]
+top_radius = 0.21
+bottom_radius = 0.21
+height = 0.09
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="QuayBollard3Cylinder"]
+top_radius = 0.16
+bottom_radius = 0.21
+height = 0.74
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BollardCap3Cylinder"]
+top_radius = 0.21
+bottom_radius = 0.21
+height = 0.09
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Box3p6_0p014_0p36"]
+size = Vector3(3.6, 0.014, 0.36)
+
+[sub_resource type="BoxMesh" id="Box3p7_0p014_0p36"]
+size = Vector3(3.7, 0.014, 0.36)
+
+[sub_resource type="BoxMesh" id="Box3p65_0p014_0p36"]
+size = Vector3(3.65, 0.014, 0.36)
+
+[sub_resource type="BoxMesh" id="Box2p0_0p014_0p36"]
+size = Vector3(2, 0.014, 0.36)
+
+[sub_resource type="BoxMesh" id="Box6p60456_0p4_4p4"]
+size = Vector3(6.60456, 0.4, 4.4)
+
+[sub_resource type="BoxShape3D" id="Shape6p60456_0p4_4p4"]
+size = Vector3(6.60456, 0.4, 4.4)
+
+[sub_resource type="BoxMesh" id="Box0p36_0p13_4p46"]
+size = Vector3(0.36, 0.13, 4.46)
+
+[sub_resource type="BoxMesh" id="Box0p13_2p78_0p13"]
+size = Vector3(0.13, 2.78, 0.13)
+
+[sub_resource type="BoxMesh" id="Box0p37_0p16_0p36"]
+size = Vector3(0.37, 0.16, 0.36)
+
+[sub_resource type="BoxMesh" id="Box0p25_0p28_0p24"]
+size = Vector3(0.25, 0.28, 0.24)
+
+[sub_resource type="BoxMesh" id="Box7p8_2p1_0p31"]
+size = Vector3(7.8, 2.1, 0.31)
+
+[sub_resource type="BoxMesh" id="Box30_1p88_20p5"]
+size = Vector3(30, 1.88, 20.5)
+
+[sub_resource type="BoxShape3D" id="Shape30_1p88_20p5"]
+size = Vector3(30, 1.88, 20.5)
+
+[sub_resource type="BoxMesh" id="Box30p0_0p69_0p45"]
+size = Vector3(30, 0.69, 0.45)
+
+[sub_resource type="BoxShape3D" id="Shape30p0_0p69_0p45"]
+size = Vector3(30, 0.69, 0.45)
+
+[sub_resource type="BoxMesh" id="Box0p52_0p92_0p66"]
+size = Vector3(0.52, 0.92, 0.66)
+
+[sub_resource type="BoxMesh" id="Box3p12_1p36_0p47"]
+size = Vector3(3.12, 1.36, 0.47)
+
+[sub_resource type="BoxShape3D" id="Shape3p12_1p36_0p47"]
+size = Vector3(3.12, 1.36, 0.47)
+
+[sub_resource type="BoxMesh" id="Box0p73_0p09_0p55"]
+size = Vector3(0.73, 0.09, 0.55)
+
+[sub_resource type="BoxMesh" id="Box2p15_1p44_0p39"]
+size = Vector3(2.15, 1.44, 0.39)
+
+[sub_resource type="BoxShape3D" id="Shape2p15_1p44_0p39"]
+size = Vector3(2.15, 1.44, 0.39)
+
+[sub_resource type="BoxMesh" id="Box29p3_1p94_0p44"]
+size = Vector3(29.3, 1.94, 0.44)
+
+[sub_resource type="BoxShape3D" id="Shape29p3_1p94_0p44"]
+size = Vector3(29.3, 1.94, 0.44)
+
+[sub_resource type="BoxMesh" id="Box0p43_1p94_14p15"]
+size = Vector3(0.43, 1.94, 14.15)
+
+[sub_resource type="BoxShape3D" id="Shape0p43_1p94_14p15"]
+size = Vector3(0.43, 1.94, 14.15)
+
+[sub_resource type="BoxMesh" id="Box0p32_1p72_5p28"]
+size = Vector3(0.32, 1.72, 5.28)
+
+[sub_resource type="BoxShape3D" id="Shape0p32_1p72_5p28"]
+size = Vector3(0.32, 1.72, 5.28)
+
+[sub_resource type="BoxMesh" id="Box0p43_0p12_5p38"]
+size = Vector3(0.43, 0.12, 5.38)
+
+[sub_resource type="BoxMesh" id="Box0p25_1p62_6p1"]
+size = Vector3(0.25, 1.62, 6.1)
+
+[sub_resource type="BoxShape3D" id="Shape0p25_1p62_6p1"]
+size = Vector3(0.25, 1.62, 6.1)
+
+[sub_resource type="BoxMesh" id="Box23p4_1p62_0p32"]
+size = Vector3(23.4, 1.62, 0.32)
+
+[sub_resource type="BoxShape3D" id="Shape23p4_1p62_0p32"]
+size = Vector3(23.4, 1.62, 0.32)
+
+[sub_resource type="BoxMesh" id="Box4p9_1p7_0p31"]
+size = Vector3(4.9, 1.7, 0.31)
+
+[sub_resource type="BoxShape3D" id="Shape4p9_1p7_0p31"]
+size = Vector3(4.9, 1.7, 0.31)
+
+[sub_resource type="BoxMesh" id="Box5p0_0p1_0p49"]
+size = Vector3(5, 0.1, 0.49)
+
+[sub_resource type="BoxMesh" id="Box3p85_1p46_0p27"]
+size = Vector3(3.85, 1.46, 0.27)
+
+[sub_resource type="BoxShape3D" id="Shape3p85_1p46_0p27"]
+size = Vector3(3.85, 1.46, 0.27)
+
+[sub_resource type="BoxMesh" id="Box0p32_1p62_2p45"]
+size = Vector3(0.32, 1.62, 2.45)
+
+[sub_resource type="BoxShape3D" id="Shape0p32_1p62_2p45"]
+size = Vector3(0.32, 1.62, 2.45)
+
+[sub_resource type="BoxMesh" id="Box3p43_1p86_7p52"]
+size = Vector3(3.43, 1.86, 7.52)
+
+[sub_resource type="BoxShape3D" id="Shape3p43_1p86_7p52"]
+size = Vector3(3.43, 1.86, 7.52)
+
+[sub_resource type="BoxMesh" id="Box0p32_1p82_4p92"]
+size = Vector3(0.32, 1.82, 4.92)
+
+[sub_resource type="BoxShape3D" id="Shape0p32_1p82_4p92"]
+size = Vector3(0.32, 1.82, 4.92)
+
+[sub_resource type="BoxMesh" id="Box0p34_1p49_6p1"]
+size = Vector3(0.34, 1.49, 6.1)
+
+[sub_resource type="BoxShape3D" id="Shape0p34_1p49_6p1"]
+size = Vector3(0.34, 1.49, 6.1)
+
+[sub_resource type="BoxMesh" id="Box0p5_2p3_6p32"]
+size = Vector3(0.5, 2.3, 6.32)
+
+[sub_resource type="BoxShape3D" id="Shape0p5_2p3_6p32"]
+size = Vector3(0.5, 2.3, 6.32)
+
+[sub_resource type="BoxMesh" id="Box0p68_0p15_6p44"]
+size = Vector3(0.68, 0.15, 6.44)
+
+[sub_resource type="BoxMesh" id="Box16_1p8_11p4"]
+size = Vector3(16, 1.8, 11.4)
+
+[sub_resource type="BoxShape3D" id="Shape16_1p8_11p4"]
+size = Vector3(16, 1.8, 11.4)
+
+[sub_resource type="BoxMesh" id="Box9p94_3p06_0p43"]
+size = Vector3(9.94, 3.06, 0.43)
+
+[sub_resource type="BoxShape3D" id="Shape9p94_3p06_0p43"]
+size = Vector3(9.94, 3.06, 0.43)
+
+[sub_resource type="BoxMesh" id="Box14_0p88_0p55"]
+size = Vector3(14, 0.88, 0.55)
+
+[sub_resource type="BoxShape3D" id="Shape14_0p88_0p55"]
+size = Vector3(14, 0.88, 0.55)
+
+[sub_resource type="BoxMesh" id="Box6p3_6p2_5p1"]
+size = Vector3(6.3, 6.2, 5.1)
+
+[sub_resource type="BoxShape3D" id="Shape6p3_6p2_5p1"]
+size = Vector3(6.3, 6.2, 5.1)
+
+[sub_resource type="BoxMesh" id="Box6p36_0p44_5p2"]
+size = Vector3(6.36, 0.44, 5.2)
+
+[sub_resource type="BoxMesh" id="Box6p78_0p17_2p754"]
+size = Vector3(6.78, 0.17, 2.754)
+
+[sub_resource type="BoxMesh" id="Box6p8_0p12_0p14"]
+size = Vector3(6.8, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box0p68_0p87_0p055"]
+size = Vector3(0.68, 0.87, 0.055)
+
+[sub_resource type="BoxMesh" id="Box0p43_0p61_0p032"]
+size = Vector3(0.43, 0.61, 0.032)
+
+[sub_resource type="BoxMesh" id="Box0p87_0p11_0p18"]
+size = Vector3(0.87, 0.11, 0.18)
+
+[sub_resource type="BoxMesh" id="Box5p8_8p1_5p95"]
+size = Vector3(5.8, 8.1, 5.95)
+
+[sub_resource type="BoxShape3D" id="Shape5p8_8p1_5p95"]
+size = Vector3(5.8, 8.1, 5.95)
+
+[sub_resource type="BoxMesh" id="Box5p86_0p44_6p05"]
+size = Vector3(5.86, 0.44, 6.05)
+
+[sub_resource type="BoxMesh" id="Box6p28_0p17_3p213"]
+size = Vector3(6.28, 0.17, 3.213)
+
+[sub_resource type="BoxMesh" id="Box6p3_0p12_0p14"]
+size = Vector3(6.3, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box7p05_6p6_6p7"]
+size = Vector3(7.05, 6.6, 6.7)
+
+[sub_resource type="BoxShape3D" id="Shape7p05_6p6_6p7"]
+size = Vector3(7.05, 6.6, 6.7)
+
+[sub_resource type="BoxMesh" id="Box7p11_0p44_6p8"]
+size = Vector3(7.11, 0.44, 6.8)
+
+[sub_resource type="BoxMesh" id="Box7p53_0p17_3p618"]
+size = Vector3(7.53, 0.17, 3.618)
+
+[sub_resource type="BoxMesh" id="Box7p55_0p12_0p14"]
+size = Vector3(7.55, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box7p45_8p7_5p5"]
+size = Vector3(7.45, 8.7, 5.5)
+
+[sub_resource type="BoxShape3D" id="Shape7p45_8p7_5p5"]
+size = Vector3(7.45, 8.7, 5.5)
+
+[sub_resource type="BoxMesh" id="Box7p51_0p44_5p6"]
+size = Vector3(7.51, 0.44, 5.6)
+
+[sub_resource type="BoxMesh" id="Box7p93_0p17_2p97"]
+size = Vector3(7.93, 0.17, 2.97)
+
+[sub_resource type="BoxMesh" id="Box7p95_0p12_0p14"]
+size = Vector3(7.95, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box7p6_9p4_8p1"]
+size = Vector3(7.6, 9.4, 8.1)
+
+[sub_resource type="BoxShape3D" id="Shape7p6_9p4_8p1"]
+size = Vector3(7.6, 9.4, 8.1)
+
+[sub_resource type="BoxMesh" id="Box7p66_0p44_8p2"]
+size = Vector3(7.66, 0.44, 8.2)
+
+[sub_resource type="BoxMesh" id="Box8p08_0p17_4p374"]
+size = Vector3(8.08, 0.17, 4.374)
+
+[sub_resource type="BoxMesh" id="Box8p1_0p12_0p14"]
+size = Vector3(8.1, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box8p7_10p7_7p4"]
+size = Vector3(8.7, 10.7, 7.4)
+
+[sub_resource type="BoxShape3D" id="Shape8p7_10p7_7p4"]
+size = Vector3(8.7, 10.7, 7.4)
+
+[sub_resource type="BoxMesh" id="Box8p76_0p44_7p5"]
+size = Vector3(8.76, 0.44, 7.5)
+
+[sub_resource type="BoxMesh" id="Box9p18_0p17_3p996"]
+size = Vector3(9.18, 0.17, 3.996)
+
+[sub_resource type="BoxMesh" id="Box9p2_0p12_0p14"]
+size = Vector3(9.2, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box2p45_1p16_1p02"]
+size = Vector3(2.45, 1.16, 1.02)
+
+[sub_resource type="BoxShape3D" id="Shape2p45_1p16_1p02"]
+size = Vector3(2.45, 1.16, 1.02)
+
+[sub_resource type="BoxMesh" id="Box2p6_0p15_1p24"]
+size = Vector3(2.6, 0.15, 1.24)
+
+[sub_resource type="BoxMesh" id="Box0p68_0p53_0p81"]
+size = Vector3(0.68, 0.53, 0.81)
+
+[sub_resource type="BoxShape3D" id="Shape0p68_0p53_0p81"]
+size = Vector3(0.68, 0.53, 0.81)
+
+[sub_resource type="BoxMesh" id="Box0p12_2p5_0p14"]
+size = Vector3(0.12, 2.5, 0.14)
+
+[sub_resource type="BoxMesh" id="Box2p62_0p08_0p88"]
+size = Vector3(2.62, 0.08, 0.88)
+
+[sub_resource type="BoxMesh" id="Box2p62_0p14_0p05"]
+size = Vector3(2.62, 0.14, 0.05)
+
+[sub_resource type="BoxMesh" id="Box0p26_0p16_0p51"]
+size = Vector3(0.26, 0.16, 0.51)
+
+[sub_resource type="CylinderMesh" id="MarketBarrel0Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel0BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="BarrelCollision"]
+radius = 0.39
+height = 0.83
+
+[sub_resource type="CylinderMesh" id="MarketBarrel1Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel1BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel2Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel2BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel3Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel3BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel4Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel4BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel5Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel5BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel6Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel6BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel7Cylinder"]
+top_radius = 0.37
+bottom_radius = 0.38
+height = 0.84
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="MarketBarrel7BandCylinder"]
+top_radius = 0.391
+bottom_radius = 0.391
+height = 0.075
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="FishBarrelLidCylinder"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.065
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="Box2p2_1p25_1p62"]
+size = Vector3(2.2, 1.25, 1.62)
+
+[sub_resource type="BoxShape3D" id="Shape2p2_1p25_1p62"]
+size = Vector3(2.2, 1.25, 1.62)
+
+[sub_resource type="CylinderMesh" id="CartWheel0Cylinder"]
+top_radius = 0.41
+bottom_radius = 0.41
+height = 0.15
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CartWheel1Cylinder"]
+top_radius = 0.41
+bottom_radius = 0.41
+height = 0.15
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CartWheel2Cylinder"]
+top_radius = 0.41
+bottom_radius = 0.41
+height = 0.15
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CartWheel3Cylinder"]
+top_radius = 0.41
+bottom_radius = 0.41
+height = 0.15
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="Box7p16767_0p4_2p38"]
+size = Vector3(7.16767, 0.4, 2.38)
+
+[sub_resource type="BoxShape3D" id="Shape7p16767_0p4_2p38"]
+size = Vector3(7.16767, 0.4, 2.38)
+
+[sub_resource type="BoxMesh" id="Box0p3725_0p13_2p44"]
+size = Vector3(0.3725, 0.13, 2.44)
+
+[sub_resource type="BoxMesh" id="Box1p56_0p4_6p84"]
+size = Vector3(1.56, 0.4, 6.84)
+
+[sub_resource type="BoxShape3D" id="Shape1p56_0p4_6p84"]
+size = Vector3(1.56, 0.4, 6.84)
+
+[sub_resource type="BoxMesh" id="Box5p58065_0p4_2p48"]
+size = Vector3(5.58065, 0.4, 2.48)
+
+[sub_resource type="BoxShape3D" id="Shape5p58065_0p4_2p48"]
+size = Vector3(5.58065, 0.4, 2.48)
+
+[sub_resource type="BoxMesh" id="Box0p34917_0p13_2p54"]
+size = Vector3(0.349167, 0.13, 2.54)
+
+[sub_resource type="BoxMesh" id="Box0p22_1p96_0p23"]
+size = Vector3(0.22, 1.96, 0.23)
+
+[sub_resource type="BoxMesh" id="Box0p22_2p88_0p23"]
+size = Vector3(0.22, 2.88, 0.23)
+
+[sub_resource type="BoxMesh" id="Box0p22_4p84_0p23"]
+size = Vector3(0.22, 4.84, 0.23)
+
+[sub_resource type="BoxMesh" id="Box0p12_0p2_4p13"]
+size = Vector3(0.12, 0.2, 4.13)
+
+[sub_resource type="BoxMesh" id="Box0p13_0p83_0p13"]
+size = Vector3(0.13, 0.83, 0.13)
+
+[sub_resource type="BoxMesh" id="Box2p1_0p2_0p12"]
+size = Vector3(2.1, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Box9p6_8p7_14"]
+size = Vector3(9.6, 8.7, 14)
+
+[sub_resource type="BoxShape3D" id="Shape9p6_8p7_14"]
+size = Vector3(9.6, 8.7, 14)
+
+[sub_resource type="BoxMesh" id="Box10p4_0p44_14p63"]
+size = Vector3(10.4, 0.44, 14.63)
+
+[sub_resource type="BoxShape3D" id="Shape10p4_0p44_14p63"]
+size = Vector3(10.4, 0.44, 14.63)
+
+[sub_resource type="BoxMesh" id="Box3p57539_0p4_2p08"]
+size = Vector3(3.57539, 0.4, 2.08)
+
+[sub_resource type="BoxShape3D" id="Shape3p57539_0p4_2p08"]
+size = Vector3(3.57539, 0.4, 2.08)
+
+[sub_resource type="BoxMesh" id="Box0p3775_0p13_2p14"]
+size = Vector3(0.3775, 0.13, 2.14)
+
+[sub_resource type="BoxMesh" id="Box0p24_1p42_1p0"]
+size = Vector3(0.24, 1.42, 1)
+
+[sub_resource type="BoxShape3D" id="Shape0p24_1p42_1p0"]
+size = Vector3(0.24, 1.42, 1)
+
+[sub_resource type="BoxMesh" id="Box12p55_10p06_13p6"]
+size = Vector3(12.55, 10.06, 13.6)
+
+[sub_resource type="BoxShape3D" id="Shape12p55_10p06_13p6"]
+size = Vector3(12.55, 10.06, 13.6)
+
+[sub_resource type="BoxMesh" id="Box12p9_0p4_14p0"]
+size = Vector3(12.9, 0.4, 14)
+
+[sub_resource type="BoxShape3D" id="Shape12p9_0p4_14p0"]
+size = Vector3(12.9, 0.4, 14)
+
+[sub_resource type="BoxMesh" id="Box3p69949_0p4_5p1"]
+size = Vector3(3.69949, 0.4, 5.1)
+
+[sub_resource type="BoxShape3D" id="Shape3p69949_0p4_5p1"]
+size = Vector3(3.69949, 0.4, 5.1)
+
+[sub_resource type="BoxMesh" id="Box24p8_0p4_4p75"]
+size = Vector3(24.8, 0.4, 4.75)
+
+[sub_resource type="BoxShape3D" id="Shape24p8_0p4_4p75"]
+size = Vector3(24.8, 0.4, 4.75)
+
+[sub_resource type="BoxMesh" id="Box3p7_0p4_3p34757"]
+size = Vector3(3.7, 0.4, 3.34757)
+
+[sub_resource type="BoxShape3D" id="Shape3p7_0p4_3p34757"]
+size = Vector3(3.7, 0.4, 3.34757)
+
+[sub_resource type="BoxMesh" id="Box4p90952_0p4_2p45"]
+size = Vector3(4.90952, 0.4, 2.45)
+
+[sub_resource type="BoxShape3D" id="Shape4p90952_0p4_2p45"]
+size = Vector3(4.90952, 0.4, 2.45)
+
+[sub_resource type="BoxMesh" id="Box0p35773_0p13_2p51"]
+size = Vector3(0.357727, 0.13, 2.51)
+
+[sub_resource type="BoxMesh" id="Box3p02_0p4_4p82"]
+size = Vector3(3.02, 0.4, 4.82)
+
+[sub_resource type="BoxShape3D" id="Shape3p02_0p4_4p82"]
+size = Vector3(3.02, 0.4, 4.82)
+
+[sub_resource type="BoxMesh" id="Box0p43_1p7_4p31"]
+size = Vector3(0.43, 1.7, 4.31)
+
+[sub_resource type="BoxShape3D" id="Shape0p43_1p7_4p31"]
+size = Vector3(0.43, 1.7, 4.31)
+
+[sub_resource type="BoxMesh" id="Box0p65_0p15_4p46"]
+size = Vector3(0.65, 0.15, 4.46)
+
+[sub_resource type="BoxMesh" id="Box1p23_1p82_0p91"]
+size = Vector3(1.23, 1.82, 0.91)
+
+[sub_resource type="BoxShape3D" id="Shape1p23_1p82_0p91"]
+size = Vector3(1.23, 1.82, 0.91)
+
+[sub_resource type="BoxMesh" id="Box1p15_2p14_1p27"]
+size = Vector3(1.15, 2.14, 1.27)
+
+[sub_resource type="BoxShape3D" id="Shape1p15_2p14_1p27"]
+size = Vector3(1.15, 2.14, 1.27)
+
+[sub_resource type="BoxMesh" id="Box1p44_1p94_1p36"]
+size = Vector3(1.44, 1.94, 1.36)
+
+[sub_resource type="BoxShape3D" id="Shape1p44_1p94_1p36"]
+size = Vector3(1.44, 1.94, 1.36)
+
+[sub_resource type="BoxMesh" id="Box1p15_1p76_1p38"]
+size = Vector3(1.15, 1.76, 1.38)
+
+[sub_resource type="BoxShape3D" id="Shape1p15_1p76_1p38"]
+size = Vector3(1.15, 1.76, 1.38)
+
+[sub_resource type="BoxMesh" id="Box1p54_0p17_1p56"]
+size = Vector3(1.54, 0.17, 1.56)
+
+[sub_resource type="BoxMesh" id="Box0p44_1p56_2p0"]
+size = Vector3(0.44, 1.56, 2)
+
+[sub_resource type="BoxShape3D" id="Shape0p44_1p56_2p0"]
+size = Vector3(0.44, 1.56, 2)
+
+[sub_resource type="BoxMesh" id="Box0p45_1p44_1p92"]
+size = Vector3(0.45, 1.44, 1.92)
+
+[sub_resource type="BoxShape3D" id="Shape0p45_1p44_1p92"]
+size = Vector3(0.45, 1.44, 1.92)
+
+[sub_resource type="BoxMesh" id="Box24p2_0p74_0p23"]
+size = Vector3(24.2, 0.74, 0.23)
+
+[sub_resource type="BoxShape3D" id="Shape24p2_0p74_0p23"]
+size = Vector3(24.2, 0.74, 0.23)
+
+[sub_resource type="BoxMesh" id="Box10p35_0p74_0p19"]
+size = Vector3(10.35, 0.74, 0.19)
+
+[sub_resource type="BoxShape3D" id="Shape10p35_0p74_0p19"]
+size = Vector3(10.35, 0.74, 0.19)
+
+[sub_resource type="BoxMesh" id="Box10p4_0p088_0p11"]
+size = Vector3(10.4, 0.088, 0.11)
+
+[sub_resource type="BoxMesh" id="Box9p8_0p027_0p16"]
+size = Vector3(9.8, 0.027, 0.16)
+
+[sub_resource type="BoxMesh" id="Box9p8_0p028_0p16"]
+size = Vector3(9.8, 0.028, 0.16)
+
+[sub_resource type="BoxMesh" id="Box12p8_0p086_0p12"]
+size = Vector3(12.8, 0.086, 0.12)
+
+[sub_resource type="BoxMesh" id="Box23p9_0p085_0p18"]
+size = Vector3(23.9, 0.085, 0.18)
+
+[sub_resource type="BoxMesh" id="Box0p97_0p075_2p4"]
+size = Vector3(0.97, 0.075, 2.4)
+
+[sub_resource type="BoxMesh" id="Box0p05_0p79_0p16"]
+size = Vector3(0.05, 0.79, 0.16)
+
+[sub_resource type="BoxMesh" id="Box12p75_0p76_0p24"]
+size = Vector3(12.75, 0.76, 0.24)
+
+[sub_resource type="BoxShape3D" id="Shape12p75_0p76_0p24"]
+size = Vector3(12.75, 0.76, 0.24)
+
+[sub_resource type="BoxMesh" id="Box0p45_0p19_0p51"]
+size = Vector3(0.45, 0.19, 0.51)
+
+[sub_resource type="BoxMesh" id="Box0p86_1p12_0p08"]
+size = Vector3(0.86, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="Box1p13_0p15_0p24"]
+size = Vector3(1.13, 0.15, 0.24)
+
+[sub_resource type="BoxMesh" id="Box0p85_1p55_0p085"]
+size = Vector3(0.85, 1.55, 0.085)
+
+[sub_resource type="BoxMesh" id="Box1p04_0p14_0p22"]
+size = Vector3(1.04, 0.14, 0.22)
+
+[sub_resource type="BoxMesh" id="Box9p9_10p38_11p9"]
+size = Vector3(9.9, 10.38, 11.9)
+
+[sub_resource type="BoxShape3D" id="Shape9p9_10p38_11p9"]
+size = Vector3(9.9, 10.38, 11.9)
+
+[sub_resource type="BoxMesh" id="Box9p88_2p2_0p39"]
+size = Vector3(9.88, 2.2, 0.39)
+
+[sub_resource type="BoxShape3D" id="Shape9p88_2p2_0p39"]
+size = Vector3(9.88, 2.2, 0.39)
+
+[sub_resource type="BoxMesh" id="Box9p72_1p08_0p37"]
+size = Vector3(9.72, 1.08, 0.37)
+
+[sub_resource type="BoxShape3D" id="Shape9p72_1p08_0p37"]
+size = Vector3(9.72, 1.08, 0.37)
+
+[sub_resource type="BoxMesh" id="Box0p56_3p06_11p4"]
+size = Vector3(0.56, 3.06, 11.4)
+
+[sub_resource type="BoxShape3D" id="Shape0p56_3p06_11p4"]
+size = Vector3(0.56, 3.06, 11.4)
+
+[sub_resource type="BoxMesh" id="Box5p8_4p65_6"]
+size = Vector3(5.8, 4.65, 6)
+
+[sub_resource type="BoxShape3D" id="Shape5p8_4p65_6"]
+size = Vector3(5.8, 4.65, 6)
+
+[sub_resource type="BoxMesh" id="Box5p86_0p44_6p1"]
+size = Vector3(5.86, 0.44, 6.1)
+
+[sub_resource type="BoxMesh" id="Box6p28_0p17_3p24"]
+size = Vector3(6.28, 0.17, 3.24)
+
+[sub_resource type="BoxMesh" id="Box6p2_6p05_7p0"]
+size = Vector3(6.2, 6.05, 7)
+
+[sub_resource type="BoxShape3D" id="Shape6p2_6p05_7p0"]
+size = Vector3(6.2, 6.05, 7)
+
+[sub_resource type="BoxMesh" id="Box6p26_0p44_7p1"]
+size = Vector3(6.26, 0.44, 7.1)
+
+[sub_resource type="BoxMesh" id="Box6p68_0p17_3p78"]
+size = Vector3(6.68, 0.17, 3.78)
+
+[sub_resource type="BoxMesh" id="Box6p7_0p12_0p14"]
+size = Vector3(6.7, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box2p35_1p84_0p61"]
+size = Vector3(2.35, 1.84, 0.61)
+
+[sub_resource type="BoxShape3D" id="Shape2p35_1p84_0p61"]
+size = Vector3(2.35, 1.84, 0.61)
+
+[sub_resource type="BoxMesh" id="Box2p5_0p16_0p76"]
+size = Vector3(2.5, 0.16, 0.76)
+
+[sub_resource type="BoxMesh" id="Box2p25_1p6_0p31"]
+size = Vector3(2.25, 1.6, 0.31)
+
+[sub_resource type="BoxShape3D" id="Shape2p25_1p6_0p31"]
+size = Vector3(2.25, 1.6, 0.31)
+
+[sub_resource type="BoxMesh" id="Box2p28_1p3_0p25"]
+size = Vector3(2.28, 1.3, 0.25)
+
+[sub_resource type="BoxShape3D" id="Shape2p28_1p3_0p25"]
+size = Vector3(2.28, 1.3, 0.25)
+
+[sub_resource type="BoxMesh" id="Box4p42_2p85_2p1"]
+size = Vector3(4.42, 2.85, 2.1)
+
+[sub_resource type="BoxShape3D" id="Shape4p42_2p85_2p1"]
+size = Vector3(4.42, 2.85, 2.1)
+
+[sub_resource type="BoxMesh" id="Box4p48_0p44_2p2"]
+size = Vector3(4.48, 0.44, 2.2)
+
+[sub_resource type="BoxMesh" id="Box4p9_0p17_1p134"]
+size = Vector3(4.9, 0.17, 1.134)
+
+[sub_resource type="BoxMesh" id="Box4p92_0p12_0p14"]
+size = Vector3(4.92, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Box1p15_2p17_0p05"]
+size = Vector3(1.15, 2.17, 0.05)
+
+[sub_resource type="BoxMesh" id="Box0p83_1p98_0p06"]
+size = Vector3(0.83, 1.98, 0.06)
+
+[sub_resource type="BoxMesh" id="Box0p1_0p1_0p065"]
+size = Vector3(0.1, 0.1, 0.065)
+
+[sub_resource type="BoxMesh" id="Box1p35_0p17_0p17"]
+size = Vector3(1.35, 0.17, 0.17)
+
+[sub_resource type="CylinderMesh" id="SewerHatchCylinder"]
+top_radius = 0.66
+bottom_radius = 0.66
+height = 0.033
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="Box0p057_0p013_0p64"]
+size = Vector3(0.057, 0.013, 0.64)
+
+[node name="MidnightManhunt" type="Node3D"]
+script = ExtResource("main")
+
+[node name="LevelCamera" type="Camera3D" parent="."]
+projection = 1
+size = 15.5
+far = 170
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Sky")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.45, 0.3, 0)
+light_energy = 0.42
+shadow_enabled = true
+directional_shadow_max_distance = 75.0
+
+[node name="HarborBackdrop" parent="." instance=ExtResource("backdrop")]
+
+[node name="NightWater" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("harbor")
+volume_db = -14.0
+autoplay = true
+
+[node name="Walkable" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("DistrictNav")
+
+[node name="Quay" type="Node3D" parent="Walkable"]
+
+[node name="SlipStone" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-32, -0.78, 8)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/SlipStone"]
+shape = SubResource("Shape10_1p56_9")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/SlipStone"]
+mesh = SubResource("Box10_1p56_9")
+material_override = SubResource("Stone")
+
+[node name="QuayBollard0" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-36.3, 0.37, 5.6)
+mesh = SubResource("QuayBollard0Cylinder")
+material_override = SubResource("Iron")
+
+[node name="BollardCap0" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-36.3, 0.76, 5.6)
+mesh = SubResource("BollardCap0Cylinder")
+material_override = SubResource("Iron")
+
+[node name="QuayBollard1" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-35.5, 0.37, 11.6)
+mesh = SubResource("QuayBollard1Cylinder")
+material_override = SubResource("Iron")
+
+[node name="BollardCap1" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-35.5, 0.76, 11.6)
+mesh = SubResource("BollardCap1Cylinder")
+material_override = SubResource("Iron")
+
+[node name="QuayBollard2" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-31.4, 0.37, 11.8)
+mesh = SubResource("QuayBollard2Cylinder")
+material_override = SubResource("Iron")
+
+[node name="BollardCap2" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-31.4, 0.76, 11.8)
+mesh = SubResource("BollardCap2Cylinder")
+material_override = SubResource("Iron")
+
+[node name="QuayBollard3" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-28.1, 0.37, 11.3)
+mesh = SubResource("QuayBollard3Cylinder")
+material_override = SubResource("Iron")
+
+[node name="BollardCap3" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-28.1, 0.76, 11.3)
+mesh = SubResource("BollardCap3Cylinder")
+material_override = SubResource("Iron")
+
+[node name="RelaidQuayPaving0" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-34.5, 0.006, 4.2)
+rotation = Vector3(0, -0.07, 0)
+mesh = SubResource("Box3p6_0p014_0p36")
+material_override = SubResource("Walls")
+
+[node name="RelaidQuayPaving1" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-32.13, 0.006, 6.28)
+rotation = Vector3(0, -0.035, 0)
+mesh = SubResource("Box3p7_0p014_0p36")
+material_override = SubResource("Walls")
+
+[node name="RelaidQuayPaving2" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-29.92, 0.006, 9.9)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box3p65_0p014_0p36")
+material_override = SubResource("Walls")
+
+[node name="RelaidQuayPaving3" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-35.2, 0.006, 9.86)
+rotation = Vector3(0, 0.035, 0)
+mesh = SubResource("Box2p0_0p014_0p36")
+material_override = SubResource("Walls")
+
+[node name="QuayStairs" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-24, 0.805, 8)
+rotation = Vector3(0, 0, 0.321751)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/QuayStairs"]
+shape = SubResource("Shape6p60456_0p4_4p4")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/QuayStairs"]
+mesh = SubResource("Box6p60456_0p4_4p4")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread00" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-26.8125, 0.0425, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread01" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-26.4375, 0.1675, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread02" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-26.0625, 0.2925, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread03" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-25.6875, 0.4175, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread04" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-25.3125, 0.5425, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread05" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-24.9375, 0.6675, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread06" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-24.5625, 0.7925, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread07" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-24.1875, 0.9175, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread08" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-23.8125, 1.0425, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread09" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-23.4375, 1.1675, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread10" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-23.0625, 1.2925, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread11" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-22.6875, 1.4175, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread12" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-22.3125, 1.5425, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread13" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-21.9375, 1.6675, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread14" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-21.5625, 1.7925, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="QuayStairsTread15" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-21.1875, 1.9175, 8)
+mesh = SubResource("Box0p36_0p13_4p46")
+material_override = SubResource("Stone")
+
+[node name="SlipLampPole" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-31.15, 1.39, 5.4)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="SlipLampLid" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-31.15, 2.82, 5.4)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="SlipLampGlass" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-31.15, 2.62, 5.4)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="SlipLamp" type="OmniLight3D" parent="Walkable/Quay" groups=["stealth_lights"]]
+position = Vector3(-31.15, 2.49, 5.4)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 2.55
+omni_range = 5.65
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="QuayTopLampPole" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-23.2, 2.91, 9.8)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="QuayTopLampLid" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-23.2, 4.34, 9.8)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="QuayTopLampGlass" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-23.2, 4.14, 9.8)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="QuayTopLamp" type="OmniLight3D" parent="Walkable/Quay" groups=["stealth_lights"]]
+position = Vector3(-23.2, 4.01, 9.8)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 2.58
+omni_range = 4.75
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="FerryRetainingWall" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-25, -0.64, 11.38)
+mesh = SubResource("Box7p8_2p1_0p31")
+material_override = SubResource("Walls")
+
+[node name="MarketGrade" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-6, 1.06, 1)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/MarketGrade"]
+shape = SubResource("Shape30_1p88_20p5")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/MarketGrade"]
+mesh = SubResource("Box30_1p88_20p5")
+material_override = SubResource("Stone")
+
+[node name="SeaParapet" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-6, 2.34, 11)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/SeaParapet"]
+shape = SubResource("Shape30p0_0p69_0p45")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/SeaParapet"]
+mesh = SubResource("Box30p0_0p69_0p45")
+material_override = SubResource("Walls")
+
+[node name="ParapetPier0" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-19, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier1" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-16, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier2" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-13, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier3" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-10, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier4" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-7, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier5" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-4, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier6" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-1, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier7" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(2, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier8" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(5, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="ParapetPier9" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(8, 2.45, 11)
+mesh = SubResource("Box0p52_0p92_0p66")
+material_override = SubResource("Stone")
+
+[node name="FishCrateScreen" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-7.42, 2.68, 9.51)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/FishCrateScreen"]
+shape = SubResource("Shape3p12_1p36_0p47")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/FishCrateScreen"]
+mesh = SubResource("Box3p12_1p36_0p47")
+material_override = SubResource("Wood")
+
+[node name="FishCrateLid0" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-8.71, 3.401, 9.51)
+rotation = Vector3(0, 0, -0.017)
+mesh = SubResource("Box0p73_0p09_0p55")
+material_override = SubResource("Cloth")
+
+[node name="FishCrateLid1" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-7.95, 3.401, 9.51)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p73_0p09_0p55")
+material_override = SubResource("Cloth")
+
+[node name="FishCrateLid2" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-7.19, 3.401, 9.51)
+rotation = Vector3(0, 0, 0.017)
+mesh = SubResource("Box0p73_0p09_0p55")
+material_override = SubResource("Cloth")
+
+[node name="FishCrateLid3" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-6.43, 3.401, 9.51)
+rotation = Vector3(0, 0, 0.034)
+mesh = SubResource("Box0p73_0p09_0p55")
+material_override = SubResource("Cloth")
+
+[node name="BarrelSellerScreen" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(2.45, 2.72, 9.48)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/BarrelSellerScreen"]
+shape = SubResource("Shape2p15_1p44_0p39")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/BarrelSellerScreen"]
+mesh = SubResource("Box2p15_1p44_0p39")
+material_override = SubResource("Walls")
+
+[node name="NorthFoundation" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-7, 2.86, -9.19)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/NorthFoundation"]
+shape = SubResource("Shape29p3_1p94_0p44")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/NorthFoundation"]
+mesh = SubResource("Box29p3_1p94_0p44")
+material_override = SubResource("Walls")
+
+[node name="WestMarketWall" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-21.1, 2.87, -1.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/WestMarketWall"]
+shape = SubResource("Shape0p43_1p94_14p15")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/WestMarketWall"]
+mesh = SubResource("Box0p43_1p94_14p15")
+material_override = SubResource("Walls")
+
+[node name="MarketEntryBlind" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-18.95, 2.86, 6.28)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/MarketEntryBlind"]
+shape = SubResource("Shape0p32_1p72_5p28")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/MarketEntryBlind"]
+mesh = SubResource("Box0p32_1p72_5p28")
+material_override = SubResource("Walls")
+
+[node name="MarketEntryCoping" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-18.95, 3.77, 6.28)
+mesh = SubResource("Box0p43_0p12_5p38")
+material_override = SubResource("Stone")
+
+[node name="WestServiceScreen" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-18.05, 2.81, -4.1)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/WestServiceScreen"]
+shape = SubResource("Shape0p25_1p62_6p1")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/WestServiceScreen"]
+mesh = SubResource("Box0p25_1p62_6p1")
+material_override = SubResource("Walls")
+
+[node name="SouthServiceScreen" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-5.2, 2.81, -4)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/SouthServiceScreen"]
+shape = SubResource("Shape23p4_1p62_0p32")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/SouthServiceScreen"]
+mesh = SubResource("Box23p4_1p62_0p32")
+material_override = SubResource("Walls")
+
+[node name="RearCanvasBlind" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(-13.8, 2.85, -6.48)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/RearCanvasBlind"]
+shape = SubResource("Shape4p9_1p7_0p31")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/RearCanvasBlind"]
+mesh = SubResource("Box4p9_1p7_0p31")
+material_override = SubResource("Walls")
+
+[node name="RearCanvasCoping" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(-13.8, 3.73, -6.48)
+mesh = SubResource("Box5p0_0p1_0p49")
+material_override = SubResource("Cloth")
+
+[node name="EastRearCover" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(4.35, 2.73, -5.96)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/EastRearCover"]
+shape = SubResource("Shape3p85_1p46_0p27")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/EastRearCover"]
+mesh = SubResource("Box3p85_1p46_0p27")
+material_override = SubResource("Walls")
+
+[node name="EastServiceScreen" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(8.3, 2.81, -2.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/EastServiceScreen"]
+shape = SubResource("Shape0p32_1p62_2p45")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/EastServiceScreen"]
+mesh = SubResource("Box0p32_1p62_2p45")
+material_override = SubResource("Walls")
+
+[node name="ServiceReturnPaving" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(10.03, 1.07, -0.91)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/ServiceReturnPaving"]
+shape = SubResource("Shape3p43_1p86_7p52")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/ServiceReturnPaving"]
+mesh = SubResource("Box3p43_1p86_7p52")
+material_override = SubResource("Stone")
+
+[node name="ServiceGuardScreen" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(9.42, 2.91, -1.3)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/ServiceGuardScreen"]
+shape = SubResource("Shape0p32_1p82_4p92")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/ServiceGuardScreen"]
+mesh = SubResource("Box0p32_1p82_4p92")
+material_override = SubResource("Walls")
+
+[node name="ServiceReturnWall" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(11.4, 2.74, -1.66)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/ServiceReturnWall"]
+shape = SubResource("Shape0p34_1p49_6p1")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/ServiceReturnWall"]
+mesh = SubResource("Box0p34_1p49_6p1")
+material_override = SubResource("Walls")
+
+[node name="AlleyCornerMasonry" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(9.66, 3.15, 4.31)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/AlleyCornerMasonry"]
+shape = SubResource("Shape0p5_2p3_6p32")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/AlleyCornerMasonry"]
+mesh = SubResource("Box0p5_2p3_6p32")
+material_override = SubResource("Walls")
+
+[node name="AlleyCornerCoping" type="MeshInstance3D" parent="Walkable/Quay"]
+position = Vector3(9.66, 4.34, 4.31)
+mesh = SubResource("Box0p68_0p15_6p44")
+material_override = SubResource("Stone")
+
+[node name="AlleyPaving" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(17, 1.1, 6.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/AlleyPaving"]
+shape = SubResource("Shape16_1p8_11p4")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/AlleyPaving"]
+mesh = SubResource("Box16_1p8_11p4")
+material_override = SubResource("Stone")
+
+[node name="AlleyNorthWall" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(17.07, 3.53, 0.55)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/AlleyNorthWall"]
+shape = SubResource("Shape9p94_3p06_0p43")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/AlleyNorthWall"]
+mesh = SubResource("Box9p94_3p06_0p43")
+material_override = SubResource("Walls")
+
+[node name="AlleyWaterWall" type="StaticBody3D" parent="Walkable/Quay"]
+position = Vector3(17.1, 2.44, 11.28)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Quay/AlleyWaterWall"]
+shape = SubResource("Shape14_0p88_0p55")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Quay/AlleyWaterWall"]
+mesh = SubResource("Box14_0p88_0p55")
+material_override = SubResource("Walls")
+
+[node name="Market" type="Node3D" parent="."]
+
+[node name="BoroughHouse0" type="Node3D" parent="Market"]
+position = Vector3(-17, 2, -12)
+
+[node name="Masonry" type="StaticBody3D" parent="Market/BoroughHouse0"]
+position = Vector3(0, 3.1, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/BoroughHouse0/Masonry"]
+shape = SubResource("Shape6p3_6p2_5p1")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/BoroughHouse0/Masonry"]
+mesh = SubResource("Box6p3_6p2_5p1")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box6p36_0p44_5p2")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(0, 6.6872, -1.275)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box6p78_0p17_2p754")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(0, 6.6872, 1.275)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box6p78_0p17_2p754")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Market/BoroughHouse0"]
+position = Vector3(-3.09, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-2.397, 6.13, 0, 6.953200000000001, 2.397, 6.13)
+depth = 6.18
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(0, 7.0534, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box6p8_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(-1.125, 4.216, 2.576)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(-1.18, 4.236, 2.608)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(-1.125, 3.776, 2.635)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(1.125, 4.216, 2.576)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(1.07, 4.236, 2.608)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Market/BoroughHouse0"]
+position = Vector3(1.125, 3.776, 2.635)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="BoroughHouse1" type="Node3D" parent="Market"]
+position = Vector3(-10.8, 2, -12.45)
+
+[node name="Masonry" type="StaticBody3D" parent="Market/BoroughHouse1"]
+position = Vector3(0, 4.05, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/BoroughHouse1/Masonry"]
+shape = SubResource("Shape5p8_8p1_5p95")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/BoroughHouse1/Masonry"]
+mesh = SubResource("Box5p8_8p1_5p95")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box5p86_0p44_6p05")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(0, 8.6484, -1.4875)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box6p28_0p17_3p213")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(0, 8.6484, 1.4875)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box6p28_0p17_3p213")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Market/BoroughHouse1"]
+position = Vector3(-2.84, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-2.7965, 8.03, 0, 8.965399999999999, 2.7965, 8.03)
+depth = 5.68
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(0, 9.0673, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box6p3_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(-1.125, 5.508, 3.001)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(-1.18, 5.528, 3.033)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(-1.125, 5.068, 3.06)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(1.125, 5.508, 3.001)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(1.07, 5.528, 3.033)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Market/BoroughHouse1"]
+position = Vector3(1.125, 5.068, 3.06)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="BoroughHouse2" type="Node3D" parent="Market"]
+position = Vector3(-4.2, 2, -13.4)
+
+[node name="Masonry" type="StaticBody3D" parent="Market/BoroughHouse2"]
+position = Vector3(0, 3.3, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/BoroughHouse2/Masonry"]
+shape = SubResource("Shape7p05_6p6_6p7")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/BoroughHouse2/Masonry"]
+mesh = SubResource("Box7p05_6p6_6p7")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box7p11_0p44_6p8")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(0, 7.2024, -1.675)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box7p53_0p17_3p618")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(0, 7.2024, 1.675)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box7p53_0p17_3p618")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Market/BoroughHouse2"]
+position = Vector3(-3.465, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-3.149, 6.529999999999999, 0, 7.5644, 3.149, 6.529999999999999)
+depth = 6.93
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(0, 7.6678, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box7p55_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(-1.125, 4.488, 3.376)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(-1.18, 4.508, 3.408)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(-1.125, 4.048, 3.435)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(1.125, 4.488, 3.376)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(1.07, 4.508, 3.408)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Market/BoroughHouse2"]
+position = Vector3(1.125, 4.048, 3.435)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="BoroughHouse3" type="Node3D" parent="Market"]
+position = Vector3(4, 2, -12.1)
+
+[node name="Masonry" type="StaticBody3D" parent="Market/BoroughHouse3"]
+position = Vector3(0, 4.35, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/BoroughHouse3/Masonry"]
+shape = SubResource("Shape7p45_8p7_5p5")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/BoroughHouse3/Masonry"]
+mesh = SubResource("Box7p45_8p7_5p5")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box7p51_0p44_5p6")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(0, 9.216, -1.375)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box7p93_0p17_2p97")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(0, 9.216, 1.375)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box7p93_0p17_2p97")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Market/BoroughHouse3"]
+position = Vector3(-3.665, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-2.585, 8.629999999999999, 0, 9.506, 2.585, 8.629999999999999)
+depth = 7.33
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(0, 9.607, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box7p95_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(-2.25, 5.916, 2.776)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(-2.305, 5.936, 2.808)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(-2.25, 5.476, 2.835)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(0, 5.916, 2.776)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(-0.055, 5.936, 2.808)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(0, 5.476, 2.835)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window2" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(2.25, 5.916, 2.776)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset2" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(2.195, 5.936, 2.808)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill2" type="MeshInstance3D" parent="Market/BoroughHouse3"]
+position = Vector3(2.25, 5.476, 2.835)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="BoroughHouse4" type="Node3D" parent="Market"]
+position = Vector3(12.1, 2, -9.5)
+
+[node name="Masonry" type="StaticBody3D" parent="Market/BoroughHouse4"]
+position = Vector3(0, 4.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/BoroughHouse4/Masonry"]
+shape = SubResource("Shape7p6_9p4_8p1")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/BoroughHouse4/Masonry"]
+mesh = SubResource("Box7p6_9p4_8p1")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box7p66_0p44_8p2")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(0, 10.1032, -2.025)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box8p08_0p17_4p374")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(0, 10.1032, 2.025)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box8p08_0p17_4p374")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Market/BoroughHouse4"]
+position = Vector3(-3.74, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-3.8069999999999995, 9.33, 0, 10.5492, 3.8069999999999995, 9.33)
+depth = 7.4799999999999995
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(0, 10.6554, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box8p1_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(-2.25, 6.392, 4.076)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(-2.305, 6.412, 4.108)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(-2.25, 5.952, 4.135)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(0, 6.392, 4.076)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(-0.055, 6.412, 4.108)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(0, 5.952, 4.135)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window2" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(2.25, 6.392, 4.076)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset2" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(2.195, 6.412, 4.108)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill2" type="MeshInstance3D" parent="Market/BoroughHouse4"]
+position = Vector3(2.25, 5.952, 4.135)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="BoroughHouse5" type="Node3D" parent="Market"]
+position = Vector3(20.5, 2, -7)
+
+[node name="Masonry" type="StaticBody3D" parent="Market/BoroughHouse5"]
+position = Vector3(0, 5.35, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/BoroughHouse5/Masonry"]
+shape = SubResource("Shape8p7_10p7_7p4")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/BoroughHouse5/Masonry"]
+mesh = SubResource("Box8p7_10p7_7p4")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box8p76_0p44_7p5")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(0, 11.3528, -1.85)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box9p18_0p17_3p996")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(0, 11.3528, 1.85)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box9p18_0p17_3p996")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Market/BoroughHouse5"]
+position = Vector3(-4.29, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-3.4779999999999998, 10.629999999999999, 0, 11.7568, 3.4779999999999998, 10.629999999999999)
+depth = 8.58
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(0, 11.8616, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box9p2_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(-2.25, 7.276, 3.726)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(-2.305, 7.296, 3.758)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(-2.25, 6.836, 3.785)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(0, 7.276, 3.726)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(-0.055, 7.296, 3.758)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(0, 6.836, 3.785)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window2" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(2.25, 7.276, 3.726)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset2" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(2.195, 7.296, 3.758)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill2" type="MeshInstance3D" parent="Market/BoroughHouse5"]
+position = Vector3(2.25, 6.836, 3.785)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Stall0" type="Node3D" parent="Market"]
+position = Vector3(-15.2, 2, 4)
+rotation = Vector3(0, 0.06, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall0"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall0/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall0/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall0"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall0/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall0/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall0"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Stall1" type="Node3D" parent="Market"]
+position = Vector3(-8.95, 2, 3.1)
+rotation = Vector3(0, -0.08, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall1"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall1/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall1/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall1"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall1/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall1/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall1"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Stall2" type="Node3D" parent="Market"]
+position = Vector3(-1.95, 2, 2.3)
+rotation = Vector3(0, 0.06, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall2"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall2/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall2/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall2"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall2/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall2/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall2"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Stall3" type="Node3D" parent="Market"]
+position = Vector3(4.2, 2, 2.6)
+rotation = Vector3(0, 0.13, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall3"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall3/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall3/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall3"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall3/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall3/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall3"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Stall4" type="Node3D" parent="Market"]
+position = Vector3(-13.25, 2, -0.75)
+rotation = Vector3(0, -0.02, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall4"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall4/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall4/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall4"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall4/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall4/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall4"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Stall5" type="Node3D" parent="Market"]
+position = Vector3(-6.9, 2, -1.3)
+rotation = Vector3(0, 0.15, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall5"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall5/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall5/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall5"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall5/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall5/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall5"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Stall6" type="Node3D" parent="Market"]
+position = Vector3(0.35, 2, -1.2)
+rotation = Vector3(0, -0.07, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall6"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall6/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall6/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall6"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall6/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall6/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall6"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Stall7" type="Node3D" parent="Market"]
+position = Vector3(6.4, 2, -0.5)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Table" type="StaticBody3D" parent="Market/Stall7"]
+position = Vector3(0, 0.58, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall7/Table"]
+shape = SubResource("Shape2p45_1p16_1p02")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall7/Table"]
+mesh = SubResource("Box2p45_1p16_1p02")
+material_override = SubResource("Wood")
+
+[node name="Counter" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("Box2p6_0p15_1p24")
+material_override = SubResource("Stone")
+
+[node name="StackedBaskets" type="StaticBody3D" parent="Market/Stall7"]
+position = Vector3(-0.68, 1.43, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/Stall7/StackedBaskets"]
+shape = SubResource("Shape0p68_0p53_0p81")
+
+[node name="Surface" type="MeshInstance3D" parent="Market/Stall7/StackedBaskets"]
+mesh = SubResource("Box0p68_0p53_0p81")
+material_override = SubResource("Iron")
+
+[node name="Post0" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(-1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Post1" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(1.16, 1.25, -0.47)
+mesh = SubResource("Box0p12_2p5_0p14")
+material_override = SubResource("Iron")
+
+[node name="Canvas" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(0, 2.45, -0.22)
+rotation = Vector3(0.27, 0, 0.04)
+mesh = SubResource("Box2p62_0p08_0p88")
+material_override = SubResource("Cloth")
+
+[node name="CanvasHem" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(0, 2.32, 0.21)
+mesh = SubResource("Box2p62_0p14_0p05")
+material_override = SubResource("Cloth")
+
+[node name="Tray0" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(0.08, 1.28, 0.01)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray1" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(0.43, 1.28, 0.01)
+rotation = Vector3(0, 0.1, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="Tray2" type="MeshInstance3D" parent="Market/Stall7"]
+position = Vector3(0.78, 1.28, 0.01)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Box0p26_0p16_0p51")
+material_override = SubResource("Clay")
+
+[node name="MarketBarrel0" type="MeshInstance3D" parent="Market"]
+position = Vector3(-18, 2.42, 6)
+mesh = SubResource("MarketBarrel0Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel0Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(-18, 2.62, 6)
+mesh = SubResource("MarketBarrel0BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel0Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(-18, 2.42, 6)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel0Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="MarketBarrel1" type="MeshInstance3D" parent="Market"]
+position = Vector3(-14.1, 2.42, 6.8)
+mesh = SubResource("MarketBarrel1Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel1Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(-14.1, 2.62, 6.8)
+mesh = SubResource("MarketBarrel1BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel1Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(-14.1, 2.42, 6.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel1Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="MarketBarrel2" type="MeshInstance3D" parent="Market"]
+position = Vector3(-7, 2.42, 5.65)
+mesh = SubResource("MarketBarrel2Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel2Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(-7, 2.62, 5.65)
+mesh = SubResource("MarketBarrel2BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel2Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(-7, 2.42, 5.65)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel2Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="MarketBarrel3" type="MeshInstance3D" parent="Market"]
+position = Vector3(-1.9, 2.42, 5.5)
+mesh = SubResource("MarketBarrel3Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel3Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(-1.9, 2.62, 5.5)
+mesh = SubResource("MarketBarrel3BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel3Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(-1.9, 2.42, 5.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel3Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="MarketBarrel4" type="MeshInstance3D" parent="Market"]
+position = Vector3(5.9, 2.42, 5.4)
+mesh = SubResource("MarketBarrel4Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel4Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(5.9, 2.62, 5.4)
+mesh = SubResource("MarketBarrel4BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel4Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(5.9, 2.42, 5.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel4Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="MarketBarrel5" type="MeshInstance3D" parent="Market"]
+position = Vector3(-12.9, 2.42, -8.55)
+mesh = SubResource("MarketBarrel5Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel5Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(-12.9, 2.62, -8.55)
+mesh = SubResource("MarketBarrel5BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel5Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(-12.9, 2.42, -8.55)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel5Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="MarketBarrel6" type="MeshInstance3D" parent="Market"]
+position = Vector3(-3.9, 2.42, -7.55)
+mesh = SubResource("MarketBarrel6Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel6Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(-3.9, 2.62, -7.55)
+mesh = SubResource("MarketBarrel6BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel6Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(-3.9, 2.42, -7.55)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel6Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="MarketBarrel7" type="MeshInstance3D" parent="Market"]
+position = Vector3(4.9, 2.42, -5.45)
+mesh = SubResource("MarketBarrel7Cylinder")
+material_override = SubResource("Wood")
+
+[node name="MarketBarrel7Band" type="MeshInstance3D" parent="Market"]
+position = Vector3(4.9, 2.62, -5.45)
+mesh = SubResource("MarketBarrel7BandCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketBarrel7Collider" type="StaticBody3D" parent="Market"]
+position = Vector3(4.9, 2.42, -5.45)
+
+[node name="Shape" type="CollisionShape3D" parent="Market/MarketBarrel7Collider"]
+shape = SubResource("BarrelCollision")
+
+[node name="BarrelLidHinge" type="Node3D" parent="Market"]
+position = Vector3(-18, 2.85, 5.657)
+
+[node name="FishBarrelLid" type="MeshInstance3D" parent="Market/BarrelLidHinge"]
+position = Vector3(0, 0.015, 0.343)
+mesh = SubResource("FishBarrelLidCylinder")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp0Pole" type="MeshInstance3D" parent="Market"]
+position = Vector3(-18.64, 3.39, 5.2)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp0Lid" type="MeshInstance3D" parent="Market"]
+position = Vector3(-18.64, 4.82, 5.2)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp0Glass" type="MeshInstance3D" parent="Market"]
+position = Vector3(-18.64, 4.62, 5.2)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="MarketLamp0" type="OmniLight3D" parent="Market" groups=["stealth_lights"]]
+position = Vector3(-18.64, 4.49, 5.2)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 3.05
+omni_range = 4.82
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="MarketLamp1Pole" type="MeshInstance3D" parent="Market"]
+position = Vector3(-11.3, 3.39, 2.1)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp1Lid" type="MeshInstance3D" parent="Market"]
+position = Vector3(-11.3, 4.82, 2.1)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp1Glass" type="MeshInstance3D" parent="Market"]
+position = Vector3(-11.3, 4.62, 2.1)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="MarketLamp1" type="OmniLight3D" parent="Market" groups=["stealth_lights"]]
+position = Vector3(-11.3, 4.49, 2.1)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 3.05
+omni_range = 4.82
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="MarketLamp2Pole" type="MeshInstance3D" parent="Market"]
+position = Vector3(-4.65, 3.39, 3.9)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp2Lid" type="MeshInstance3D" parent="Market"]
+position = Vector3(-4.65, 4.82, 3.9)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp2Glass" type="MeshInstance3D" parent="Market"]
+position = Vector3(-4.65, 4.62, 3.9)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="MarketLamp2" type="OmniLight3D" parent="Market" groups=["stealth_lights"]]
+position = Vector3(-4.65, 4.49, 3.9)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 3.05
+omni_range = 4.82
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="MarketLamp3Pole" type="MeshInstance3D" parent="Market"]
+position = Vector3(2, 3.39, 5.7)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp3Lid" type="MeshInstance3D" parent="Market"]
+position = Vector3(2, 4.82, 5.7)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp3Glass" type="MeshInstance3D" parent="Market"]
+position = Vector3(2, 4.62, 5.7)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="MarketLamp3" type="OmniLight3D" parent="Market" groups=["stealth_lights"]]
+position = Vector3(2, 4.49, 5.7)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 3.05
+omni_range = 4.82
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="MarketLamp4Pole" type="MeshInstance3D" parent="Market"]
+position = Vector3(8, 3.39, 4.25)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp4Lid" type="MeshInstance3D" parent="Market"]
+position = Vector3(8, 4.82, 4.25)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="MarketLamp4Glass" type="MeshInstance3D" parent="Market"]
+position = Vector3(8, 4.62, 4.25)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="MarketLamp4" type="OmniLight3D" parent="Market" groups=["stealth_lights"]]
+position = Vector3(8, 4.49, 4.25)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 3.05
+omni_range = 4.82
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="MarketSign" type="Label3D" parent="Market"]
+position = Vector3(-18.6, 3.3, 2.1)
+font = ExtResource("font")
+pixel_size = 0.0045
+font_size = 52
+outline_size = 0
+modulate = Color(0.9137254901960784, 0.8431372549019608, 0.6862745098039216, 1)
+text = "FISH MARKET"
+
+[node name="Alley" type="Node3D" parent="Walkable"]
+
+[node name="CartBody" type="StaticBody3D" parent="Walkable/Alley"]
+position = Vector3(15.5, 2.64, 6.9)
+rotation = Vector3(0, 0.14, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Alley/CartBody"]
+shape = SubResource("Shape2p2_1p25_1p62")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Alley/CartBody"]
+mesh = SubResource("Box2p2_1p25_1p62")
+material_override = SubResource("Wood")
+
+[node name="CartWheel0" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(14.76, 2.38, 7.76)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CartWheel0Cylinder")
+material_override = SubResource("Iron")
+
+[node name="CartWheel1" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(16.31, 2.38, 7.62)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CartWheel1Cylinder")
+material_override = SubResource("Iron")
+
+[node name="CartWheel2" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(14.69, 2.38, 6.07)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CartWheel2Cylinder")
+material_override = SubResource("Iron")
+
+[node name="CartWheel3" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(16.22, 2.38, 5.98)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CartWheel3Cylinder")
+material_override = SubResource("Iron")
+
+[node name="EscapeLower" type="StaticBody3D" parent="Walkable/Alley"]
+position = Vector3(20.5, 3.305, 8.8)
+rotation = Vector3(0, 0, 0.450661)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Alley/EscapeLower"]
+shape = SubResource("Shape7p16767_0p4_2p38")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Alley/EscapeLower"]
+mesh = SubResource("Box7p16767_0p4_2p38")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread00" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(17.5938, 2.07375, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread01" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(17.9812, 2.26125, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread02" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(18.3687, 2.44875, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread03" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(18.7562, 2.63625, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread04" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(19.1438, 2.82375, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread05" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(19.5312, 3.01125, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread06" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(19.9187, 3.19875, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread07" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(20.3062, 3.38625, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread08" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(20.6938, 3.57375, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread09" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(21.0813, 3.76125, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread10" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(21.4688, 3.94875, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread11" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(21.8563, 4.13625, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread12" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(22.2437, 4.32375, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread13" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(22.6313, 4.51125, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread14" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(23.0188, 4.69875, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLowerTread15" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(23.4062, 4.88625, 8.8)
+mesh = SubResource("Box0p3725_0p13_2p44")
+material_override = SubResource("Iron")
+
+[node name="EscapeLanding" type="StaticBody3D" parent="Walkable/Alley"]
+position = Vector3(24.32, 4.8, 6.45)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Alley/EscapeLanding"]
+shape = SubResource("Shape1p56_0p4_6p84")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Alley/EscapeLanding"]
+mesh = SubResource("Box1p56_0p4_6p84")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpper" type="StaticBody3D" parent="Walkable/Alley"]
+position = Vector3(26.635, 6.305, 3.72)
+rotation = Vector3(0, 0, 0.601607)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Alley/EscapeUpper"]
+shape = SubResource("Shape5p58065_0p4_2p48")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Alley/EscapeUpper"]
+mesh = SubResource("Box5p58065_0p4_2p48")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread00" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(24.6321, 5.105, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread01" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(24.9962, 5.355, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread02" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(25.3604, 5.605, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread03" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(25.7246, 5.855, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread04" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(26.0888, 6.105, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread05" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(26.4529, 6.355, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread06" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(26.8171, 6.605, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread07" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(27.1812, 6.855, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread08" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(27.5454, 7.105, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread09" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(27.9096, 7.355, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread10" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(28.2737, 7.605, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeUpperTread11" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(28.6379, 7.855, 3.72)
+mesh = SubResource("Box0p34917_0p13_2p54")
+material_override = SubResource("Iron")
+
+[node name="EscapeSupport0" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(20.9, 2.8, 9.68)
+mesh = SubResource("Box0p22_1p96_0p23")
+material_override = SubResource("Iron")
+
+[node name="EscapeSupport1" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(23.6, 3.26, 9.53)
+mesh = SubResource("Box0p22_2p88_0p23")
+material_override = SubResource("Iron")
+
+[node name="EscapeSupport2" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(23.6, 3.26, 5.23)
+mesh = SubResource("Box0p22_2p88_0p23")
+material_override = SubResource("Iron")
+
+[node name="EscapeSupport3" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(27.08, 4.24, 4.62)
+mesh = SubResource("Box0p22_4p84_0p23")
+material_override = SubResource("Iron")
+
+[node name="EscapeLandingRail" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(25.04, 5.78, 7)
+mesh = SubResource("Box0p12_0p2_4p13")
+material_override = SubResource("Iron")
+
+[node name="EscapeLandingRailPost0" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(25.04, 5.37, 5.025)
+mesh = SubResource("Box0p13_0p83_0p13")
+material_override = SubResource("Iron")
+
+[node name="EscapeLandingRailPost1" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(25.04, 5.37, 7)
+mesh = SubResource("Box0p13_0p83_0p13")
+material_override = SubResource("Iron")
+
+[node name="EscapeLandingRailPost2" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(25.04, 5.37, 8.975)
+mesh = SubResource("Box0p13_0p83_0p13")
+material_override = SubResource("Iron")
+
+[node name="EscapeOutsideRail" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(23.66, 5.78, 9.94)
+mesh = SubResource("Box2p1_0p2_0p12")
+material_override = SubResource("Iron")
+
+[node name="EscapeOutsideRailPost0" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(22.7, 5.37, 9.94)
+mesh = SubResource("Box0p13_0p83_0p13")
+material_override = SubResource("Iron")
+
+[node name="EscapeOutsideRailPost1" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(23.66, 5.37, 9.94)
+mesh = SubResource("Box0p13_0p83_0p13")
+material_override = SubResource("Iron")
+
+[node name="EscapeOutsideRailPost2" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(24.62, 5.37, 9.94)
+mesh = SubResource("Box0p13_0p83_0p13")
+material_override = SubResource("Iron")
+
+[node name="AlleyLampPole" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(12.2, 3.39, 2.75)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="AlleyLampLid" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(12.2, 4.82, 2.75)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="AlleyLampGlass" type="MeshInstance3D" parent="Walkable/Alley"]
+position = Vector3(12.2, 4.62, 2.75)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="AlleyLamp" type="OmniLight3D" parent="Walkable/Alley" groups=["stealth_lights"]]
+position = Vector3(12.2, 4.49, 2.75)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 2.7
+omni_range = 5.0
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="Roofs" type="Node3D" parent="Walkable"]
+
+[node name="FoundryMasonry" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(34, 3.23, 2.36)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/FoundryMasonry"]
+shape = SubResource("Shape9p6_8p7_14")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/FoundryMasonry"]
+mesh = SubResource("Box9p6_8p7_14")
+material_override = SubResource("Walls")
+
+[node name="FoundryRoof" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(34.02, 7.78, 2.31)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/FoundryRoof"]
+shape = SubResource("Shape10p4_0p44_14p63")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/FoundryRoof"]
+mesh = SubResource("Box10p4_0p44_14p63")
+material_override = SubResource("Slate")
+
+[node name="RidgeSeawardSteps" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(40.67, 8.305, 6.25)
+rotation = Vector3(0, 0, 0.308316)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/RidgeSeawardSteps"]
+shape = SubResource("Shape3p57539_0p4_2p08")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/RidgeSeawardSteps"]
+mesh = SubResource("Box3p57539_0p4_2p08")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread00" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(39.2963, 8.0425, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread01" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(39.6887, 8.1675, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread02" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(40.0813, 8.2925, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread03" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(40.4738, 8.4175, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread04" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(40.8663, 8.5425, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread05" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(41.2587, 8.6675, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread06" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(41.6513, 8.7925, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeSeawardStepsTread07" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(42.0438, 8.9175, 6.25)
+mesh = SubResource("Box0p3775_0p13_2p14")
+material_override = SubResource("Stone")
+
+[node name="RidgeBlind" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(38.55, 8.71, 6.28)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/RidgeBlind"]
+shape = SubResource("Shape0p24_1p42_1p0")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/RidgeBlind"]
+mesh = SubResource("Box0p24_1p42_1p0")
+material_override = SubResource("Walls")
+
+[node name="DryLoftMasonry" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(48.7, 3.45, 1.3)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/DryLoftMasonry"]
+shape = SubResource("Shape12p55_10p06_13p6")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/DryLoftMasonry"]
+mesh = SubResource("Box12p55_10p06_13p6")
+material_override = SubResource("Walls")
+
+[node name="DryLoftRoof" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(48.7, 8.8, 1.31)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/DryLoftRoof"]
+shape = SubResource("Shape12p9_0p4_14p0")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/DryLoftRoof"]
+mesh = SubResource("Box12p9_0p4_14p0")
+material_override = SubResource("Slate")
+
+[node name="RidgeRise" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(40.555, 8.305, 2.1)
+rotation = Vector3(0, 0, 0.296779)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/RidgeRise"]
+shape = SubResource("Shape3p69949_0p4_5p1")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/RidgeRise"]
+mesh = SubResource("Box3p69949_0p4_5p1")
+material_override = SubResource("Stone")
+
+[node name="LowGutter" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(41.8, 6.8, -7.05)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/LowGutter"]
+shape = SubResource("Shape24p8_0p4_4p75")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/LowGutter"]
+mesh = SubResource("Box24p8_0p4_4p75")
+material_override = SubResource("Slate")
+
+[node name="DownToGutter" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(34, 7.305, -4.55)
+rotation = Vector3(-0.332059, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/DownToGutter"]
+shape = SubResource("Shape3p7_0p4_3p34757")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/DownToGutter"]
+mesh = SubResource("Box3p7_0p4_3p34757")
+material_override = SubResource("Slate")
+
+[node name="UpperGutterStairs" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(51.85, 7.88, -6.8)
+rotation = Vector3(0, 0, 0.482969)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/UpperGutterStairs"]
+shape = SubResource("Shape4p90952_0p4_2p45")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/UpperGutterStairs"]
+mesh = SubResource("Box4p90952_0p4_2p45")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread00" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(49.9864, 7.07773, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread01" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(50.3591, 7.27318, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread02" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(50.7318, 7.46864, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread03" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(51.1045, 7.66409, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread04" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(51.4773, 7.85955, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread05" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(51.85, 8.055, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread06" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(52.2227, 8.25045, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread07" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(52.5955, 8.44591, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread08" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(52.9682, 8.64136, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread09" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(53.3409, 8.83682, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="UpperGutterStairsTread10" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(53.7136, 9.03227, -6.8)
+mesh = SubResource("Box0p35773_0p13_2p51")
+material_override = SubResource("Stone")
+
+[node name="DoorLanding" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(55.3, 8.8, -5.52)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/DoorLanding"]
+shape = SubResource("Shape3p02_0p4_4p82")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/DoorLanding"]
+mesh = SubResource("Box3p02_0p4_4p82")
+material_override = SubResource("Stone")
+
+[node name="EscapeBulkhead" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(31.05, 8.85, 3.22)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/EscapeBulkhead"]
+shape = SubResource("Shape0p43_1p7_4p31")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/EscapeBulkhead"]
+mesh = SubResource("Box0p43_1p7_4p31")
+material_override = SubResource("Walls")
+
+[node name="BulkheadCap" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(31.05, 9.73, 3.22)
+mesh = SubResource("Box0p65_0p15_4p46")
+material_override = SubResource("Stone")
+
+[node name="Chimney01" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(32.7, 8.91, 4.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/Chimney01"]
+shape = SubResource("Shape1p23_1p82_0p91")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/Chimney01"]
+mesh = SubResource("Box1p23_1p82_0p91")
+material_override = SubResource("Walls")
+
+[node name="Chimney02" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(36.95, 9.07, 2.89)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/Chimney02"]
+shape = SubResource("Shape1p15_2p14_1p27")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/Chimney02"]
+mesh = SubResource("Box1p15_2p14_1p27")
+material_override = SubResource("Walls")
+
+[node name="Chimney03" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(44.8, 9.97, 1.25)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/Chimney03"]
+shape = SubResource("Shape1p44_1p94_1p36")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/Chimney03"]
+mesh = SubResource("Box1p44_1p94_1p36")
+material_override = SubResource("Walls")
+
+[node name="Chimney04" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(48.95, 9.88, -0.58)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/Chimney04"]
+shape = SubResource("Shape1p15_1p76_1p38")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/Chimney04"]
+mesh = SubResource("Box1p15_1p76_1p38")
+material_override = SubResource("Walls")
+
+[node name="ChimneyCap0" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(32.7, 9.81, 4.9)
+mesh = SubResource("Box1p54_0p17_1p56")
+material_override = SubResource("Iron")
+
+[node name="ChimneyCap1" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(36.95, 10.16, 2.89)
+mesh = SubResource("Box1p54_0p17_1p56")
+material_override = SubResource("Iron")
+
+[node name="ChimneyCap2" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(44.8, 10.95, 1.25)
+mesh = SubResource("Box1p54_0p17_1p56")
+material_override = SubResource("Iron")
+
+[node name="ChimneyCap3" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(48.95, 10.76, -0.58)
+mesh = SubResource("Box1p54_0p17_1p56")
+material_override = SubResource("Iron")
+
+[node name="GutterScreen01" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(39.32, 7.78, -6.96)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/GutterScreen01"]
+shape = SubResource("Shape0p44_1p56_2p0")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/GutterScreen01"]
+mesh = SubResource("Box0p44_1p56_2p0")
+material_override = SubResource("Walls")
+
+[node name="GutterScreen02" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(45.22, 7.72, -7.03)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/GutterScreen02"]
+shape = SubResource("Shape0p45_1p44_1p92")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/GutterScreen02"]
+mesh = SubResource("Box0p45_1p44_1p92")
+material_override = SubResource("Walls")
+
+[node name="LowGutterParapet" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(41.5, 7.37, -9.38)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/LowGutterParapet"]
+shape = SubResource("Shape24p2_0p74_0p23")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/LowGutterParapet"]
+mesh = SubResource("Box24p2_0p74_0p23")
+material_override = SubResource("Walls")
+
+[node name="NearParapet" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(34.15, 8.37, 9.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/NearParapet"]
+shape = SubResource("Shape10p35_0p74_0p19")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/NearParapet"]
+mesh = SubResource("Box10p35_0p74_0p19")
+material_override = SubResource("Walls")
+
+[node name="FoundryEave" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(33.99, 8.039, 9.49)
+mesh = SubResource("Box10p4_0p088_0p11")
+material_override = SubResource("Eaves")
+
+[node name="FoundryRidgeInset" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(34.05, 8.012, 7.96)
+mesh = SubResource("Box9p8_0p027_0p16")
+material_override = SubResource("Eaves")
+
+[node name="FoundryNorthInset" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(34.05, 8.013, -2.72)
+mesh = SubResource("Box9p8_0p028_0p16")
+material_override = SubResource("Eaves")
+
+[node name="DryLoftEave" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(48.74, 9.032, 8.21)
+mesh = SubResource("Box12p8_0p086_0p12")
+material_override = SubResource("Eaves")
+
+[node name="GutterCoping" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(41.46, 7.76, -9.37)
+mesh = SubResource("Box23p9_0p085_0p18")
+material_override = SubResource("Eaves")
+
+[node name="EscapeThresholdLip" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(29.52, 8.033, 3.72)
+mesh = SubResource("Box0p97_0p075_2p4")
+material_override = SubResource("Eaves")
+
+[node name="EscapeBulkheadCorner" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(30.815, 9.25, 1.08)
+mesh = SubResource("Box0p05_0p79_0p16")
+material_override = SubResource("Eaves")
+
+[node name="HighParapet" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(48.65, 9.38, 8.29)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/HighParapet"]
+shape = SubResource("Shape12p75_0p76_0p24")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/HighParapet"]
+mesh = SubResource("Box12p75_0p76_0p24")
+material_override = SubResource("Walls")
+
+[node name="CornerCap0" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(31.1, 8.85, 9.51)
+mesh = SubResource("Box0p45_0p19_0p51")
+material_override = SubResource("Stone")
+
+[node name="CornerCap1" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(36, 8.85, 9.51)
+mesh = SubResource("Box0p45_0p19_0p51")
+material_override = SubResource("Stone")
+
+[node name="CornerCap2" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(44, 9.82, 8.26)
+mesh = SubResource("Box0p45_0p19_0p51")
+material_override = SubResource("Stone")
+
+[node name="CornerCap3" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(51.1, 9.82, 8.26)
+mesh = SubResource("Box0p45_0p19_0p51")
+material_override = SubResource("Stone")
+
+[node name="FoundryWindow0" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(30.85, 5.88, 9.38)
+mesh = SubResource("Box0p86_1p12_0p08")
+material_override = SubResource("Blue")
+
+[node name="FoundrySill0" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(30.85, 5.23, 9.43)
+mesh = SubResource("Box1p13_0p15_0p24")
+material_override = SubResource("Stone")
+
+[node name="FoundryWindow1" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(34.5, 5.88, 9.38)
+mesh = SubResource("Box0p86_1p12_0p08")
+material_override = SubResource("Glass")
+
+[node name="FoundrySill1" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(34.5, 5.23, 9.43)
+mesh = SubResource("Box1p13_0p15_0p24")
+material_override = SubResource("Stone")
+
+[node name="FoundryWindow2" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(37.8, 5.88, 9.38)
+mesh = SubResource("Box0p86_1p12_0p08")
+material_override = SubResource("Blue")
+
+[node name="FoundrySill2" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(37.8, 5.23, 9.43)
+mesh = SubResource("Box1p13_0p15_0p24")
+material_override = SubResource("Stone")
+
+[node name="LoftWindow0" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(43.35, 6.92, 8.13)
+mesh = SubResource("Box0p85_1p55_0p085")
+material_override = SubResource("Blue")
+
+[node name="LoftSill0" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(43.35, 6.12, 8.16)
+mesh = SubResource("Box1p04_0p14_0p22")
+material_override = SubResource("Stone")
+
+[node name="LoftWindow1" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(46.45, 6.92, 8.13)
+mesh = SubResource("Box0p85_1p55_0p085")
+material_override = SubResource("Blue")
+
+[node name="LoftSill1" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(46.45, 6.12, 8.16)
+mesh = SubResource("Box1p04_0p14_0p22")
+material_override = SubResource("Stone")
+
+[node name="LoftWindow2" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(49.55, 6.92, 8.13)
+mesh = SubResource("Box0p85_1p55_0p085")
+material_override = SubResource("Blue")
+
+[node name="LoftSill2" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(49.55, 6.12, 8.16)
+mesh = SubResource("Box1p04_0p14_0p22")
+material_override = SubResource("Stone")
+
+[node name="LoftWindow3" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(52.65, 6.92, 8.13)
+mesh = SubResource("Box0p85_1p55_0p085")
+material_override = SubResource("Blue")
+
+[node name="LoftSill3" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(52.65, 6.12, 8.16)
+mesh = SubResource("Box1p04_0p14_0p22")
+material_override = SubResource("Stone")
+
+[node name="CrossingLampPole" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(40.46, 9.91, 4.52)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="CrossingLampLid" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(40.46, 11.34, 4.52)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="CrossingLampGlass" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(40.46, 11.14, 4.52)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="CrossingLamp" type="OmniLight3D" parent="Walkable/Roofs" groups=["stealth_lights"]]
+position = Vector3(40.46, 11.01, 4.52)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 3.15
+omni_range = 6.8
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="DryLoftLampPole" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(47.6, 10.39, 1.9)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="DryLoftLampLid" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(47.6, 11.82, 1.9)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="DryLoftLampGlass" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(47.6, 11.62, 1.9)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="DryLoftLamp" type="OmniLight3D" parent="Walkable/Roofs" groups=["stealth_lights"]]
+position = Vector3(47.6, 11.49, 1.9)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 3.35
+omni_range = 6.4
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="GutterLampPole" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(43.28, 8.39, -6.34)
+mesh = SubResource("Box0p13_2p78_0p13")
+material_override = SubResource("Iron")
+
+[node name="GutterLampLid" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(43.28, 9.82, -6.34)
+mesh = SubResource("Box0p37_0p16_0p36")
+material_override = SubResource("Iron")
+
+[node name="GutterLampGlass" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(43.28, 9.62, -6.34)
+mesh = SubResource("Box0p25_0p28_0p24")
+material_override = SubResource("Glass")
+
+[node name="GutterLamp" type="OmniLight3D" parent="Walkable/Roofs" groups=["stealth_lights"]]
+position = Vector3(43.28, 9.49, -6.34)
+light_color = Color(0.9450980392156862, 0.8352941176470589, 0.6470588235294118, 1)
+light_energy = 2.66
+omni_range = 4.76
+omni_attenuation = 0.8
+shadow_enabled = true
+
+[node name="HighStreetTerrace" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(59.5, 3.81, 1.98)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/HighStreetTerrace"]
+shape = SubResource("Shape9p9_10p38_11p9")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/HighStreetTerrace"]
+mesh = SubResource("Box9p9_10p38_11p9")
+material_override = SubResource("Stone")
+
+[node name="UpperLaneNorthRetaining" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(59.4, 10.1, -3.95)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/UpperLaneNorthRetaining"]
+shape = SubResource("Shape9p88_2p2_0p39")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/UpperLaneNorthRetaining"]
+mesh = SubResource("Box9p88_2p2_0p39")
+material_override = SubResource("Walls")
+
+[node name="UpperLaneSeaParapet" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(59.3, 9.54, 7.83)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/UpperLaneSeaParapet"]
+shape = SubResource("Shape9p72_1p08_0p37")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/UpperLaneSeaParapet"]
+mesh = SubResource("Box9p72_1p08_0p37")
+material_override = SubResource("Walls")
+
+[node name="UpperLaneGate" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(63.96, 10.53, 1.98)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/UpperLaneGate"]
+shape = SubResource("Shape0p56_3p06_11p4")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/UpperLaneGate"]
+mesh = SubResource("Box0p56_3p06_11p4")
+material_override = SubResource("Walls")
+
+[node name="HillRowOne" type="Node3D" parent="Walkable/Roofs"]
+position = Vector3(60.1, 10.4, -7.27)
+
+[node name="Masonry" type="StaticBody3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(0, 2.325, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/HillRowOne/Masonry"]
+shape = SubResource("Shape5p8_4p65_6")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne/Masonry"]
+mesh = SubResource("Box5p8_4p65_6")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box5p86_0p44_6p1")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(0, 5.202, -1.5)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box6p28_0p17_3p24")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(0, 5.202, 1.5)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box6p28_0p17_3p24")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(-2.84, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-2.82, 4.58, 0, 5.522, 2.82, 4.58)
+depth = 5.68
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(0, 5.624, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box6p3_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(-1.125, 3.162, 3.026)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(-1.18, 3.182, 3.058)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(-1.125, 2.722, 3.085)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(1.125, 3.162, 3.026)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(1.07, 3.182, 3.058)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowOne"]
+position = Vector3(1.125, 2.722, 3.085)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="HillRowTwo" type="Node3D" parent="Walkable/Roofs"]
+position = Vector3(66, 11, -9.3)
+
+[node name="Masonry" type="StaticBody3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(0, 3.025, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/HillRowTwo/Masonry"]
+shape = SubResource("Shape6p2_6p05_7p0")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo/Masonry"]
+mesh = SubResource("Box6p2_6p05_7p0")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box6p26_0p44_7p1")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(0, 6.674, -1.75)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box6p68_0p17_3p78")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(0, 6.674, 1.75)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box6p68_0p17_3p78")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(-3.04, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-3.29, 5.9799999999999995, 0, 7.054, 3.29, 5.9799999999999995)
+depth = 6.08
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(0, 7.158, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box6p7_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(-1.125, 4.114, 3.526)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(-1.18, 4.134, 3.558)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(-1.125, 3.674, 3.585)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(1.125, 4.114, 3.526)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(1.07, 4.134, 3.558)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Walkable/Roofs/HillRowTwo"]
+position = Vector3(1.125, 3.674, 3.585)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="RoofLaundryHearth" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(44.15, 9.92, 5.16)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/RoofLaundryHearth"]
+shape = SubResource("Shape2p35_1p84_0p61")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/RoofLaundryHearth"]
+mesh = SubResource("Box2p35_1p84_0p61")
+material_override = SubResource("Walls")
+
+[node name="RoofLaundryCap" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(44.15, 10.91, 5.16)
+mesh = SubResource("Box2p5_0p16_0p76")
+material_override = SubResource("Stone")
+
+[node name="RoofLaundryWall" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(48.2, 9.8, 6.3)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/RoofLaundryWall"]
+shape = SubResource("Shape2p25_1p6_0p31")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/RoofLaundryWall"]
+mesh = SubResource("Box2p25_1p6_0p31")
+material_override = SubResource("Walls")
+
+[node name="HouseApproachScreen" type="StaticBody3D" parent="Walkable/Roofs"]
+position = Vector3(53.38, 9.65, 2.05)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/HouseApproachScreen"]
+shape = SubResource("Shape2p28_1p3_0p25")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/HouseApproachScreen"]
+mesh = SubResource("Box2p28_1p3_0p25")
+material_override = SubResource("Walls")
+
+[node name="SupperHouse" type="Node3D" parent="Walkable/Roofs"]
+position = Vector3(55.15, 9, -1)
+
+[node name="Masonry" type="StaticBody3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(0, 1.425, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Walkable/Roofs/SupperHouse/Masonry"]
+shape = SubResource("Shape4p42_2p85_2p1")
+
+[node name="Surface" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse/Masonry"]
+mesh = SubResource("Box4p42_2p85_2p1")
+material_override = SubResource("Walls")
+
+[node name="Footing" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box4p48_0p44_2p2")
+material_override = SubResource("Stone")
+
+[node name="Roof1" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(0, 3.1212, -0.525)
+rotation = Vector3(-0.25, 0, -0.018)
+mesh = SubResource("Box4p9_0p17_1p134")
+material_override = SubResource("Slate")
+
+[node name="Roof3" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(0, 3.1212, 0.525)
+rotation = Vector3(0.25, 0, -0.018)
+mesh = SubResource("Box4p9_0p17_1p134")
+material_override = SubResource("Slate")
+
+[node name="GableEnds" type="CSGPolygon3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-2.15, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+polygon = PackedVector2Array(-0.987, 2.7800000000000002, 0, 3.2072000000000003, 0.987, 2.7800000000000002)
+depth = 4.3
+material = SubResource("Walls")
+
+[node name="Ridge" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(0, 3.3014, 0)
+rotation = Vector3(0, 0, -0.018)
+mesh = SubResource("Box4p92_0p12_0p14")
+material_override = SubResource("Iron")
+
+[node name="Window0" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-1.125, 1.938, 1.076)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset0" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-1.18, 1.958, 1.108)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Glass")
+
+[node name="WindowSill0" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-1.125, 1.498, 1.135)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="Window1" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(1.125, 1.938, 1.076)
+mesh = SubResource("Box0p68_0p87_0p055")
+material_override = SubResource("Iron")
+
+[node name="WindowInset1" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(1.07, 1.958, 1.108)
+mesh = SubResource("Box0p43_0p61_0p032")
+material_override = SubResource("Blue")
+
+[node name="WindowSill1" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(1.125, 1.498, 1.135)
+mesh = SubResource("Box0p87_0p11_0p18")
+material_override = SubResource("Stone")
+
+[node name="DoorCutout" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-0.92, 1.08, 1.083)
+mesh = SubResource("Box1p15_2p17_0p05")
+material_override = SubResource("Iron")
+
+[node name="Door" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-0.92, 1.04, 1.12)
+mesh = SubResource("Box0p83_1p98_0p06")
+material_override = SubResource("Wood")
+
+[node name="DoorKnob" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-0.63, 1.02, 1.167)
+mesh = SubResource("Box0p1_0p1_0p065")
+material_override = SubResource("Glass")
+
+[node name="DoorLintel" type="MeshInstance3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-0.92, 2.25, 1.12)
+mesh = SubResource("Box1p35_0p17_0p17")
+material_override = SubResource("Stone")
+
+[node name="ThresholdGlow" type="OmniLight3D" parent="Walkable/Roofs/SupperHouse"]
+position = Vector3(-0.99, 2.16, 1.95)
+light_color = Color(1.0, 0.8784313725490196, 0.6431372549019608, 1)
+light_energy = 2.75
+omni_range = 3.6
+
+[node name="SewerHatch" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(53.15, 9.013, 4.33)
+mesh = SubResource("SewerHatchCylinder")
+material_override = SubResource("Iron")
+
+[node name="HatchSlot0" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(52.88, 9.031, 4.33)
+mesh = SubResource("Box0p057_0p013_0p64")
+material_override = SubResource("Slate")
+
+[node name="HatchSlot1" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(53.06, 9.031, 4.33)
+mesh = SubResource("Box0p057_0p013_0p64")
+material_override = SubResource("Slate")
+
+[node name="HatchSlot2" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(53.24, 9.031, 4.33)
+mesh = SubResource("Box0p057_0p013_0p64")
+material_override = SubResource("Slate")
+
+[node name="HatchSlot3" type="MeshInstance3D" parent="Walkable/Roofs"]
+position = Vector3(53.42, 9.031, 4.33)
+mesh = SubResource("Box0p057_0p013_0p64")
+material_override = SubResource("Slate")
+
+[node name="HatchMark" type="Label3D" parent="Walkable/Roofs"]
+position = Vector3(52.93, 9.6, 4.95)
+font = ExtResource("font")
+pixel_size = 0.0045
+font_size = 38
+outline_size = 0
+modulate = Color(0.9137254901960784, 0.8431372549019608, 0.6862745098039216, 1)
+text = "TIDE GATE"
+
+[node name="Points" type="Node3D" parent="."]
+
+[node name="Landfall" type="Marker3D" parent="Points"]
+position = Vector3(-33.3, 0.5, 8)
+
+[node name="MarketView" type="Marker3D" parent="Points"]
+position = Vector3(-20.3, 2, 8)
+
+[node name="DirectAisle" type="Marker3D" parent="Points"]
+position = Vector3(-10.5, 2, 7.74)
+
+[node name="ServiceEntrance" type="Marker3D" parent="Points"]
+position = Vector3(-19.65, 2, -5.75)
+
+[node name="RearLane" type="Marker3D" parent="Points"]
+position = Vector3(-11.2, 2, -7.3)
+
+[node name="ServiceCorner" type="Marker3D" parent="Points"]
+position = Vector3(9.2, 2, -6.38)
+
+[node name="AlleyMouth" type="Marker3D" parent="Points"]
+position = Vector3(10.5, 2, 6.2)
+
+[node name="EscapeFoot" type="Marker3D" parent="Points"]
+position = Vector3(17.3, 2, 8.8)
+
+[node name="Switchback" type="Marker3D" parent="Points"]
+position = Vector3(23.62, 5, 8.8)
+
+[node name="UpperFoot" type="Marker3D" parent="Points"]
+position = Vector3(23.62, 5, 3.72)
+
+[node name="RoofCheckpoint" type="Marker3D" parent="Points"]
+position = Vector3(29.75, 8, 3.65)
+
+[node name="Ridge" type="Marker3D" parent="Points"]
+position = Vector3(42.7, 9, 1.92)
+
+[node name="GutterDescent" type="Marker3D" parent="Points"]
+position = Vector3(34, 8, -2.4)
+
+[node name="LowGutter" type="Marker3D" parent="Points"]
+position = Vector3(34, 7, -7.8)
+
+[node name="GutterAscent" type="Marker3D" parent="Points"]
+position = Vector3(49.35, 7, -6.8)
+
+[node name="FarHatch" type="Marker3D" parent="Points"]
+position = Vector3(53.15, 9, 4.33)
+
+[node name="SupperDoor" type="Marker3D" parent="Points"]
+position = Vector3(54.23, 9, 1.15)
+
+[node name="Routes" type="Node3D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(-33.3, 0.5, 8)
+script = ExtResource("rook")
+collision_layer = 4
+floor_snap_length = 0.36
+overview_camera_path = NodePath("../LevelCamera")
+side_plane_z = 8.0
+
+[node name="ExposureSensor" type="Node3D" parent="Player"]
+script = ExtResource("exposure")
+exposed_threshold = 0.29
+
+[node name="Guards" type="Node3D" parent="."]
+
+[node name="Lookout" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/Lookout"]
+position = Vector3(-30.3, 0, 8.6)
+
+[node name="Point1" type="Marker3D" parent="Routes/Lookout"]
+position = Vector3(-27.15, 0, 8.7)
+
+[node name="Point2" type="Marker3D" parent="Routes/Lookout"]
+position = Vector3(-22.3, 1.56, 8.4)
+
+[node name="Point3" type="Marker3D" parent="Routes/Lookout"]
+position = Vector3(-18.9, 2, 8.7)
+
+[node name="Lookout" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(-30.3, 0.06, 8.6)
+rotation = Vector3(0, 1.53906, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/Lookout")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 3.85
+run_speed = 4.5
+start_delay_seconds = 1.65
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = false
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="MarketWatch01" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch01"]
+position = Vector3(-18.9, 2, 8.2)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch01"]
+position = Vector3(-12.7, 2, 9.35)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch01"]
+position = Vector3(-11.8, 2, 5.8)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch01"]
+position = Vector3(-16.7, 2, 5.74)
+
+[node name="MarketWatch01" parent="Guards" instance=ExtResource("hound") node_paths=PackedStringArray("barrel_lid")]
+position = Vector3(-18.9, 2.06, 8.2)
+rotation = Vector3(0, -1.7542, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch01")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 0.35
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+inspection_point = 3
+barrel_lid = NodePath("../../Market/BarrelLidHinge")
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch01" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="MarketWatch02" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch02"]
+position = Vector3(-12.7, 2, 5.72)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch02"]
+position = Vector3(-10.75, 2, 3.8)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch02"]
+position = Vector3(-10.4, 2, 1.26)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch02"]
+position = Vector3(-15, 2, 1.55)
+
+[node name="MarketWatch02" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(-12.7, 2.06, 5.72)
+rotation = Vector3(0, -0.79315, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch02")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 1.0699999999999998
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+inspection_point = 1
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch02" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="MarketWatch03" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch03"]
+position = Vector3(-9.12, 2, 8.9)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch03"]
+position = Vector3(-3.1, 2, 8.7)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch03"]
+position = Vector3(-3.8, 2, 6.18)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch03"]
+position = Vector3(-8.1, 2, 6.8)
+
+[node name="MarketWatch03" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(-9.12, 2.06, 8.9)
+rotation = Vector3(0, -1.53759, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch03")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 1.79
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch03" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="MarketWatch04" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch04"]
+position = Vector3(-7.05, 2, 1.12)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch04"]
+position = Vector3(-0.15, 2, 1)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch04"]
+position = Vector3(-0.7, 2, 3.8)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch04"]
+position = Vector3(-4.35, 2, 3.05)
+
+[node name="MarketWatch04" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(-7.05, 2.06, 1.12)
+rotation = Vector3(0, -1.55341, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch04")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 2.5100000000000002
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch04" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="MarketWatch05" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch05"]
+position = Vector3(-0.3, 2, 7)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch05"]
+position = Vector3(0.72, 2, 4.28)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch05"]
+position = Vector3(3.64, 2, 4.52)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch05"]
+position = Vector3(3.62, 2, 8.88)
+
+[node name="MarketWatch05" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(-0.3, 2.06, 7)
+rotation = Vector3(0, -0.358771, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch05")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 0.35
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+inspection_point = 1
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch05" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="MarketWatch06" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch06"]
+position = Vector3(6, 2, 7.78)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch06"]
+position = Vector3(9.28, 2, 8.9)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch06"]
+position = Vector3(9.26, 2, 5.1)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch06"]
+position = Vector3(6.7, 2, 3.89)
+
+[node name="MarketWatch06" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(6, 2.06, 7.78)
+rotation = Vector3(0, -1.89985, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch06")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 1.0699999999999998
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch06" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="MarketWatch07" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch07"]
+position = Vector3(8.84, 2, 2.1)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch07"]
+position = Vector3(8.84, 2, -1.9)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch07"]
+position = Vector3(6.18, 2, -2.25)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch07"]
+position = Vector3(5.88, 2, 1.62)
+
+[node name="MarketWatch07" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(8.84, 2.06, 2.1)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch07")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 1.79
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch07" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="MarketWatch08" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch08"]
+position = Vector3(-4.54, 2, -2.85)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch08"]
+position = Vector3(-11.45, 2, -2.83)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch08"]
+position = Vector3(-15.45, 2, -1.94)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch08"]
+position = Vector3(-8.95, 2, -2.95)
+
+[node name="MarketWatch08" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(-4.54, 2.06, -2.85)
+rotation = Vector3(0, 1.57369, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch08")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.5
+run_speed = 4.5
+start_delay_seconds = 2.5100000000000002
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = false
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="MarketWatch09" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch09"]
+position = Vector3(-13.1, 2, -7.81)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch09"]
+position = Vector3(-8.95, 2, -7.13)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch09"]
+position = Vector3(-8.6, 2, -8.07)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch09"]
+position = Vector3(-12.4, 2, -8.08)
+
+[node name="MarketWatch09" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(-13.1, 2.06, -7.81)
+rotation = Vector3(0, -1.73321, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch09")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.17
+run_speed = 4.5
+start_delay_seconds = 0.35
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = false
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="MarketWatch10" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/MarketWatch10"]
+position = Vector3(7.27, 2, -7.55)
+
+[node name="Point1" type="Marker3D" parent="Routes/MarketWatch10"]
+position = Vector3(3.48, 2, -7.42)
+
+[node name="Point2" type="Marker3D" parent="Routes/MarketWatch10"]
+position = Vector3(-1.42, 2, -6.44)
+
+[node name="Point3" type="Marker3D" parent="Routes/MarketWatch10"]
+position = Vector3(2.1, 2, -5.64)
+
+[node name="MarketWatch10" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(7.27, 2.06, -7.55)
+rotation = Vector3(0, 1.60508, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/MarketWatch10")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.17
+run_speed = 4.5
+start_delay_seconds = 1.0699999999999998
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/MarketWatch10" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="AlleySpeaker" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/AlleySpeaker"]
+position = Vector3(14.5, 2, 4.55)
+
+[node name="Point1" type="Marker3D" parent="Routes/AlleySpeaker"]
+position = Vector3(12.3, 2, 4.25)
+
+[node name="Point2" type="Marker3D" parent="Routes/AlleySpeaker"]
+position = Vector3(17.5, 2, 3.76)
+
+[node name="AlleySpeaker" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(14.5, 2.06, 4.55)
+rotation = Vector3(0, 1.43527, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/AlleySpeaker")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.32
+run_speed = 3.7
+start_delay_seconds = 1
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = false
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="AlleyPartner" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/AlleyPartner"]
+position = Vector3(17.6, 2, 5.4)
+
+[node name="Point1" type="Marker3D" parent="Routes/AlleyPartner"]
+position = Vector3(14.5, 2, 5.28)
+
+[node name="Point2" type="Marker3D" parent="Routes/AlleyPartner"]
+position = Vector3(19.3, 2, 4.4)
+
+[node name="AlleyPartner" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(17.6, 2.06, 5.4)
+rotation = Vector3(0, 1.53211, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/AlleyPartner")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.25
+run_speed = 3.9
+start_delay_seconds = 1
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = false
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="RoofWest" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/RoofWest"]
+position = Vector3(33.5, 8, -0.66)
+
+[node name="Point1" type="Marker3D" parent="Routes/RoofWest"]
+position = Vector3(38, 8, 0.6)
+
+[node name="Point2" type="Marker3D" parent="Routes/RoofWest"]
+position = Vector3(37.6, 8, 6.55)
+
+[node name="Point3" type="Marker3D" parent="Routes/RoofWest"]
+position = Vector3(33.8, 8, 6.1)
+
+[node name="RoofWest" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(33.5, 8.06, -0.66)
+rotation = Vector3(0, -1.84381, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/RoofWest")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.61
+run_speed = 4.5
+start_delay_seconds = 0.75
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/RoofWest" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="RoofCrossing" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/RoofCrossing"]
+position = Vector3(39.8, 8.22, 2.55)
+
+[node name="Point1" type="Marker3D" parent="Routes/RoofCrossing"]
+position = Vector3(44.02, 9, 3.33)
+
+[node name="Point2" type="Marker3D" parent="Routes/RoofCrossing"]
+position = Vector3(46, 9, 4.12)
+
+[node name="Point3" type="Marker3D" parent="Routes/RoofCrossing"]
+position = Vector3(42.85, 9, 0.34)
+
+[node name="RoofCrossing" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(39.8, 8.28, 2.55)
+rotation = Vector3(0, -1.75357, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/RoofCrossing")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.64
+run_speed = 4.5
+start_delay_seconds = 2.26
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/RoofCrossing" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="RoofEast" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/RoofEast"]
+position = Vector3(49.8, 9, 5)
+
+[node name="Point1" type="Marker3D" parent="Routes/RoofEast"]
+position = Vector3(52.2, 9, 4.6)
+
+[node name="Point2" type="Marker3D" parent="Routes/RoofEast"]
+position = Vector3(52.24, 9, 2.78)
+
+[node name="Point3" type="Marker3D" parent="Routes/RoofEast"]
+position = Vector3(50.9, 9, 2.08)
+
+[node name="RoofEast" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(49.8, 9.06, 5)
+rotation = Vector3(0, -1.40565, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/RoofEast")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.57
+run_speed = 4.5
+start_delay_seconds = 2.6
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/RoofEast" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="RoofGutter" type="Node3D" parent="Routes"]
+
+[node name="Point0" type="Marker3D" parent="Routes/RoofGutter"]
+position = Vector3(45.85, 7, -5.26)
+
+[node name="Point1" type="Marker3D" parent="Routes/RoofGutter"]
+position = Vector3(40.6, 7, -5.15)
+
+[node name="Point2" type="Marker3D" parent="Routes/RoofGutter"]
+position = Vector3(35.6, 7, -5.15)
+
+[node name="Point3" type="Marker3D" parent="Routes/RoofGutter"]
+position = Vector3(39.86, 7, -5.3)
+
+[node name="RoofGutter" parent="Guards" instance=ExtResource("mouse")]
+position = Vector3(45.85, 7.06, -5.26)
+rotation = Vector3(0, 1.59175, 0)
+script = ExtResource("watch")
+route_path = NodePath("../../Routes/RoofGutter")
+player_path = NodePath("../../Player")
+sight_light_path = NodePath("WatchLamp")
+show_vision = false
+walk_speed = 1.3
+run_speed = 4.5
+start_delay_seconds = 4
+pause_min_seconds = 1.25
+pause_max_seconds = 1.25
+floor_snap_length = 0.32
+navigation_height_offset = 0.2
+has_lamp = true
+lamp_range = 7.2
+lamp_fov_degrees = 56
+lamp_downward_angle_degrees = 19
+lamp_height_offset = 0.36
+sight_range = 9.9
+field_of_view_degrees = 105
+eye_height = 0.82
+close_recognition_distance = 1.65
+seconds_to_detect = 0.64
+seconds_to_forget = 2.7
+lose_sight_delay = 1.18
+capture_distance = 1.19
+hearing_range = 9.0
+sound_wall_transmission = 0.18
+
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/RoofGutter" groups=["stealth_lights"]]
+light_color = Color(0.9803921568627451, 0.8862745098039215, 0.6666666666666666, 1)
+light_energy = 3.15
+spot_attenuation = 0.63
+spot_angle_attenuation = 0.62
+shadow_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="AlertEye" parent="HUD" instance=ExtResource("eye")]

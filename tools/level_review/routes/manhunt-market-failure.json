@@ -1,0 +1,93 @@
+{
+  "scene": "res://Levels/MidnightManhunt.tscn",
+  "watch": [
+    "last_captor",
+    "phase",
+    "capture_count",
+    "retry_pending",
+    "completed",
+    "respawn_on_roof",
+    "Player/ExposureSensor:exposure",
+    "Guards/MarketWatch01:awareness",
+    "Guards/MarketWatch09:awareness",
+    "Guards/AlleyPartner:guard_state",
+    "Guards/RoofWest:awareness",
+    "Guards/RoofCrossing:awareness",
+    "Guards/RoofEast:awareness",
+    "Guards/RoofGutter:awareness"
+  ],
+  "steps": [
+    {
+      "name": "Hear the lookout raise the alarm",
+      "wait": 30,
+      "capture": "01-burning-merchant"
+    },
+    {
+      "name": "Climb from the slip",
+      "move": [
+        -22,
+        1.9,
+        8
+      ]
+    },
+    {
+      "name": "Read the market before committing",
+      "move": [
+        -20.3,
+        2.48,
+        8
+      ],
+      "expect": {
+        "phase": 1
+      },
+      "capture": "02-market-search"
+    },
+    {
+      "name": "See the district layout",
+      "overview": {
+        "eye": [
+          9,
+          110,
+          57
+        ],
+        "look": [
+          9,
+          2,
+          4
+        ],
+        "size": 66,
+        "name": "00-district"
+      }
+    },
+    {
+      "name": "Get impatient and step into the lit fish aisle",
+      "move": [
+        -17.5,
+        2.48,
+        9.4
+      ],
+      "wait": 175,
+      "stop_when": {
+        "retry_pending": true
+      },
+      "until": {
+        "capture_count": 1
+      },
+      "timeout": 360,
+      "capture": "04-market-capture"
+    },
+    {
+      "name": "Retry on the quay",
+      "until": {
+        "phase": 0,
+        "retry_pending": false,
+        "capture_count": 1
+      },
+      "wait": 28,
+      "expect": {
+        "respawn_on_roof": false
+      },
+      "capture": "05-landfall-retry"
+    }
+  ]
+}

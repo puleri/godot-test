@@ -12,9 +12,11 @@ A tiny Godot starter project with a first playable Rook controller.
 
 Open `Levels/TheLastBarrel.tscn` and press **F6**. Pick the shipmaster’s office lock, forge and swap the manifest, then smuggle Rook aboard in a barrel. See the [controls and editable Blender workspace](art/TheLastBarrel/README.md).
 
-### Level 1-2 · The Dead Letter Lift
+### Level 1-2 · Midnight Manhunt
 
-Advance past the final comic panel with Space or Cross to continue with the recovered Night Seal. To start the chapter directly, open `Levels/DeadLetterLift.tscn` and press **F6**. See the [chapter report](docs/level-1-2/report.md) for the route, review captures and validation results.
+Advance past the final comic panel with Space or Cross, or open `Levels/MidnightManhunt.tscn` and press **F6**. Rook arrives on the quay while the merchant is still burning. [Chapter notes and review](docs/level-1-2/manhunt.md)
+
+The earlier Dead Letter Lift experiment remains available as a standalone scene under Levels.
 
 ## PlayStation controller
 

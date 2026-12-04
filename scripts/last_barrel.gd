@@ -10,7 +10,7 @@ enum ShipStep { SLATE, MARKS, TRANSFER_SLIP, STRONGBOX, TAKE_SEAL }
 
 const QuartersDispatch := preload("res://Modules/Gameplay/LastBarrel/quarters_dispatch.gd")
 const QuartersWatch := preload("res://Modules/Gameplay/LastBarrel/quarters_watch.gd")
-const QUAY_FONT := preload("res://UI/Fonts/QuayBlockPrint-Regular.ttf")
+const HUD_FONT := preload("res://UI/Fonts/ROOK-BLOCK.otf")
 const Forgery := preload("res://Modules/Gameplay/SignatureForgery/signature_forgery.gd")
 const Pins := preload("res://Modules/Gameplay/Lockpicking/listening_pins.gd")
 const Comic := preload("res://Modules/Gameplay/LastBarrel/ending_comic.gd")
@@ -321,7 +321,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("dialogue_advance"):
 			get_viewport().set_input_as_handled()
 			if comic.panel == Comic.CAPTIONS.size() - 1:
-				get_tree().change_scene_to_file("res://Levels/DeadLetterLift.tscn")
+				get_tree().change_scene_to_file("res://Levels/MidnightManhunt.tscn")
 			else:
 				comic.controller = controller
 				comic.advance()
@@ -1695,7 +1695,7 @@ func _hud_label(parent: Control, at: Vector2, line: String, font_size: int) -> L
 	panel.position = at
 	parent.add_child(panel)
 	var label := Label.new()
-	var font := QUAY_FONT.duplicate() as FontFile
+	var font := HUD_FONT.duplicate() as FontFile
 	var fallback := SystemFont.new()
 	fallback.font_names = PackedStringArray(["Georgia", "DejaVu Serif", "Liberation Serif"])
 	font.fallbacks = [fallback]
