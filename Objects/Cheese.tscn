@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://7eymkrer80x4"]
+
+[ext_resource type="PackedScene" uid="uid://dvn3ql3vfusr4" path="res://Mesh/Cheese/Cheese.fbx" id="1_cxuvx"]
+[ext_resource type="Material" uid="uid://dsoix8faup6dy" path="res://Materials/Cheese.tres" id="2_x14fu"]
+
+[node name="Cheese" unique_id=704565452 instance=ExtResource("1_cxuvx")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Cheese" parent="." index="0" unique_id=38513140]
+surface_material_override/0 = ExtResource("2_x14fu")
+
+[node name="CollisionShape3D" parent="Cheese/Cheese" parent_id_path=PackedInt32Array(1056457711) index="0" unique_id=1057325272]
+visible = false

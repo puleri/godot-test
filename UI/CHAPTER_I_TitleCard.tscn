@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bjjscer221bry"]
+
+[ext_resource type="Texture2D" uid="uid://cd563w73d1dgi" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I00.png" id="1_8nco2"]
+[ext_resource type="Texture2D" uid="uid://ikvix4e2s7ek" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I01.png" id="2_euy72"]
+[ext_resource type="Texture2D" uid="uid://dth2e63l5anhi" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I02.png" id="3_tkue2"]
+[ext_resource type="Texture2D" uid="uid://2tvhshtuqkn2" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I03.png" id="4_k2cpv"]
+[ext_resource type="Texture2D" uid="uid://j7xow6pa6226" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I04.png" id="5_yypy8"]
+[ext_resource type="Texture2D" uid="uid://c6htuhielnjr4" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I05.png" id="6_ryw12"]
+[ext_resource type="Texture2D" uid="uid://c8mvnhx7yfbio" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I06.png" id="7_g5yqs"]
+[ext_resource type="Texture2D" uid="uid://c7hi8nn4eaba0" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I07.png" id="8_hac3w"]
+[ext_resource type="Texture2D" uid="uid://bcwgmbas8y7w" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I08.png" id="9_5h75w"]
+[ext_resource type="Texture2D" uid="uid://6i1dgabiwpdp" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I09.png" id="10_h65ai"]
+[ext_resource type="Texture2D" uid="uid://cdxekmew0355a" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I10.png" id="11_3sh26"]
+[ext_resource type="Texture2D" uid="uid://b5e6k8vc0cp0j" path="res://Animation/CHAPTER_I/CI_TitleCard/CHAPTER-I11.png" id="12_1bix5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pskj0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8nco2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_euy72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tkue2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k2cpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yypy8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ryw12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g5yqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hac3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5h75w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_h65ai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3sh26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1bix5")
+}],
+"loop": 0,
+"name": &"CHAPTER I TITLE",
+"speed": 12.0
+}]
+
+[node name="TitleCard" type="Node2D" unique_id=277716268]
+
+[node name="Control" type="Control" parent="." unique_id=260357761]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3840.0
+offset_bottom = 2160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleCardAnim" type="AnimatedSprite2D" parent="Control" unique_id=815014579]
+position = Vector2(1929, 1092)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_pskj0")
+animation = &"CHAPTER I TITLE"
+frame = 11
+frame_progress = 1.0

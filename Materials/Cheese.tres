@@ -1,0 +1,34 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dsoix8faup6dy"]
+
+[ext_resource type="Shader" uid="uid://70flgb4ewoav" path="res://Materials/stylized.gdshader" id="1_khir1"]
+[ext_resource type="Texture2D" uid="uid://cod7rnmijaorm" path="res://textures/dot-matrix-16x16 (1).png" id="2_idfy7"]
+[ext_resource type="Texture2D" uid="uid://bvisdcw4xlp20" path="res://textures/T_Cheese.png" id="2_nwvro"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_khir1")
+shader_parameter/albedo_color = Color(0.71838135, 0.71838135, 0.71838135, 1)
+shader_parameter/albedo_texture = ExtResource("2_nwvro")
+shader_parameter/albedo_affect = 1.0
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0, 0, 0, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/toon_local_lighting = false
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 2.0
+shader_parameter/rim_smoothness = 0.2
+shader_parameter/rim_mask_shadow = 1.0
+shader_parameter/rim_blend = 1.0
+shader_parameter/rim_uses_light_color = false
+shader_parameter/use_pattern = false
+shader_parameter/pattern_texture = ExtResource("2_idfy7")
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 10.0
+shader_parameter/pattern_amount = 0.0
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
