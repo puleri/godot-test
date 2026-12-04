@@ -10,6 +10,9 @@ godot --path . res://Levels/Tidewatch.tscn
 
 ## Walkthrough
 
+Hold **Ctrl** while moving to sprint at 6.3 m/s. Hold **Shift** to move quietly
+near a Hound. Quiet walk takes priority if both keys are held.
+
 1. Walk right from the service dock and keep pressing **D** into the first
    shutter. Rook plants his feet and leans while the camera looks ahead.
    Release movement to end the peek and let the shutter settle, or keep
@@ -46,6 +49,33 @@ can see and makes a sound at the lamp's location. Tidewatch uses Rook's normal
 jump for the vertical route and the existing layered Hound senses for patrol,
 suspicion, investigation, and pursuit.
 
+## Visual continuity
+
+Tidewatch is a standalone scene. Its route runs from the service dock to the
+warehouse shutter at x1.2, up the step at y0.68 and the catwalk at y1.82, past
+the pump shutter at x17.4, and onto the winch deck at y1.04. The winch at x26.9
+raises the gate at x32. Rook clears the level beyond x35.6. The shutters allow
+the player to observe the next bay before entering. The pump lamp lets the
+player draw the second Hound behind the foreground walking lane.
+
+The Last Barrel's charcoal and warm-cream grade runs on the world behind the
+HUD. The shared shader separates practical lamp pools, route midtones, and
+dark building silhouettes. The same fixtures provide light and stealth
+exposure. The rooflines, dock cranes, and stone arches frame the openings and
+carry the layered depth of the original Rook art into the side-on camera.
+[Source and gameplay comparison](../review/tidewatch/art-and-barrel-comparison.png)
+
+The first render review found bright wall panels that looked lit after the
+lamps went out, a wide gate jamb that obscured Rook, and a partially hidden
+exit sign. The revised pass limits cream in the bays to the lamps and
+interaction cues. Matte backing gives Rook an outline on the dark catwalk
+and winch platform. A thin ink contour separates the Hound from the matte
+pump-house wall after its lamp goes out. The narrowed jamb, moving gate edge,
+rotating wheel and indicator, and repositioned sign show when the route is
+open. The HUD reports the watch in the active bay and shows the winch input
+at the wheel.
+[Matched before and after views](../review/tidewatch/before-and-after.png)
+
 ## Verification
 
 ```sh
@@ -54,4 +84,11 @@ godot --headless --fixed-fps 60 --script res://tests/test_tidewatch.gd
 
 The route test drives movement, jumps, leaning, keyboard and mouse firing, the
 winch, and restart through Godot input. It also checks shutter occlusion,
-shared movement speeds, investigation routing, capture, and the escape state.
+Ctrl sprint, Shift priority, investigation routing, capture, and the escape state.
+
+The native Forward+ reviews follow the same player-camera landmarks across
+passes, with a separate observer camera for the overview. The escape run
+covers both shutters, the catwalk, the dark pump crossing, and the winch
+through release and restart. A second run deliberately enters the lit patrol
+lane to verify capture and restart. [Escape and restart](../review/tidewatch/final/run.json)
+[Capture and recovery](../review/tidewatch/final/capture/run.json)

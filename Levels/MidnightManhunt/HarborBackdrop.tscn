@@ -11,21 +11,25 @@
 [ext_resource type="ArrayMesh" path="res://Levels/MidnightManhunt/HarborArt/FireCores.obj" id="FireCores"]
 [ext_resource type="ArrayMesh" path="res://Levels/MidnightManhunt/HarborArt/LeewardSmoke.obj" id="LeewardSmoke"]
 [ext_resource type="ArrayMesh" path="res://Levels/MidnightManhunt/HarborArt/HarborReflections.obj" id="HarborReflections"]
-[ext_resource type="ArrayMesh" path="res://Levels/MidnightManhunt/HarborArt/HarborCurrent.obj" id="HarborCurrent"]
 [ext_resource type="ArrayMesh" path="res://Levels/MidnightManhunt/HarborArt/OldQuayBuildings.obj" id="OldQuayBuildings"]
 [ext_resource type="ArrayMesh" path="res://Levels/MidnightManhunt/HarborArt/OldQuayRoofs.obj" id="OldQuayRoofs"]
 [ext_resource type="ArrayMesh" path="res://Levels/MidnightManhunt/HarborArt/OldQuayWindows.obj" id="OldQuayWindows"]
 [ext_resource type="Shader" path="res://Levels/MidnightManhunt/HarborArt/merchant_fire.gdshader" id="FlameArt"]
 
-[sub_resource type="StandardMaterial3D" id="Water"]
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.151, 0.155, 0.202, 1)
+[ext_resource type="Texture2D" path="res://Levels/MidnightManhunt/HarborArt/HillCityNight.png" id="city_texture"]
+[ext_resource type="Shader" path="res://Levels/MidnightManhunt/HarborArt/hill_city_paint.gdshader" id="city_shader"]
+[ext_resource type="Shader" path="res://Materials/harbor_water.gdshader" id="harbor_water"]
 
-[sub_resource type="StandardMaterial3D" id="WaterCuts"]
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.202, 0.201, 0.232, 1)
+[sub_resource type="ShaderMaterial" id="CityPaint"]
+shader = ExtResource("city_shader")
+shader_parameter/city_paint = ExtResource("city_texture")
+
+[sub_resource type="PlaneMesh" id="CityPlate"]
+size = Vector2(150, 66)
+material = SubResource("CityPaint")
+
+[sub_resource type="ShaderMaterial" id="Water"]
+shader = ExtResource("harbor_water")
 
 [sub_resource type="StandardMaterial3D" id="ReflectedFire"]
 shading_mode = 0
@@ -40,7 +44,7 @@ albedo_color = Color(0.089, 0.075, 0.081, 1)
 [sub_resource type="StandardMaterial3D" id="DeckWood"]
 shading_mode = 0
 cull_mode = 2
-albedo_color = Color(0.18, 0.146, 0.134, 1)
+albedo_color = Color(0.102, 0.084, 0.077, 1)
 
 [sub_resource type="StandardMaterial3D" id="RigInk"]
 shading_mode = 0
@@ -110,12 +114,18 @@ position = Vector3(-5, -2.20, 18)
 cast_shadow = 0
 mesh = SubResource("SeaMesh")
 
+[node name="PaintedCity" type="MeshInstance3D" parent="."]
+position = Vector3(2, -2.075, -25)
+cast_shadow = 0
+mesh = SubResource("CityPlate")
+
 [node name="OutboundMerchant" type="Node3D" parent="."]
-position = Vector3(-40.65, -1.58, 20.22)
-scale = Vector3(0.88, 0.88, 0.88)
+position = Vector3(-44.4, -0.88, 25.1)
+scale = Vector3(3, 2.063, 2.604)
 rotation = Vector3(0.025, 0.12, 0.02)
 
 [node name="FarQuay" type="Node3D" parent="."]
+visible = false
 
 [node name="MerchantHull" type="MeshInstance3D" parent="OutboundMerchant"]
 cast_shadow = 0
@@ -182,14 +192,9 @@ cast_shadow = 0
 material_override = SubResource("QuayWindows")
 mesh = ExtResource("OldQuayWindows")
 
-[node name="HarborCurrent" type="MeshInstance3D" parent="."]
-position = Vector3(0, -2.091, 0)
-cast_shadow = 0
-material_override = SubResource("WaterCuts")
-mesh = ExtResource("HarborCurrent")
-
 [node name="HarborReflections" type="MeshInstance3D" parent="."]
-position = Vector3(0, -2.091, 0)
+position = Vector3(32.93, -2.091, -19.47)
+scale = Vector3(1.7, 1, 2.1)
 cast_shadow = 0
 material_override = SubResource("ReflectedFire")
 mesh = ExtResource("HarborReflections")

@@ -6,9 +6,38 @@
 [ext_resource type="Script" path="res://scripts/stealth_exposure_sensor.gd" id="sensor"]
 [ext_resource type="PackedScene" path="res://Characters/Hound/hound_npc.tscn" id="hound"]
 [ext_resource type="Script" path="res://scripts/layered_stealth_guard.gd" id="guard"]
+[ext_resource type="PackedScene" path="res://scenes/BlockPrintLighting.tscn" id="print"]
+[ext_resource type="Shader" path="res://Materials/block_print_lighting.gdshader" id="print_shader"]
+
+[sub_resource type="Environment" id="HarborNight"]
+background_mode = 1
+background_color = Color(0.28, 0.27, 0.25, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.68, 0.60, 1)
+ambient_light_energy = 0.063
+reflected_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="TidewatchPrint"]
+shader = ExtResource("print_shader")
+shader_parameter/preserve_black = true
+shader_parameter/middle_threshold = 0.124
+shader_parameter/middle_strength = 0.24
 
 [node name="Tidewatch" type="Node3D"]
 script = ExtResource("level")
+
+[node name="HarborNight" type="WorldEnvironment" parent="."]
+environment = SubResource("HarborNight")
+
+[node name="MoonFill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.698132, -0.418879, -0.174533)
+light_color = Color(0.82, 0.78, 0.72, 1)
+light_energy = 0.115
+
+[node name="BlockPrintLighting" parent="." instance=ExtResource("print")]
+
+[node name="WorldGrade" parent="BlockPrintLighting" index="0"]
+material = SubResource("TidewatchPrint")
 
 [node name="Camera" type="Camera3D" parent="."]
 projection = 1
@@ -67,3 +96,5 @@ has_lamp = false
 show_vision = false
 sight_range = 8.5
 navigation_height_offset = 0.0
+
+[editable path="BlockPrintLighting"]

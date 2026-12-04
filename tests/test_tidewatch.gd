@@ -24,15 +24,17 @@ func check(ok: bool, message: String) -> void:
 		failed = true
 
 
-func key(code: Key) -> void:
+func set_key(code: Key, pressed: bool) -> void:
 	var button := InputEventKey.new()
 	button.physical_keycode = code
-	button.pressed = true
+	button.pressed = pressed
 	Input.parse_input_event(button)
+
+
+func key(code: Key) -> void:
+	set_key(code, true)
 	await tick(2)
-	button = InputEventKey.new()
-	button.physical_keycode = code
-	Input.parse_input_event(button)
+	set_key(code, false)
 	await tick(2)
 
 
@@ -155,6 +157,18 @@ func run() -> void:
 	check(current_scene != level and not current_scene.escaped and not current_scene.dock.doors[0].opened, "restart resets encounter")
 	level = current_scene
 	player = level.player
+	set_key(KEY_D, true)
+	set_key(KEY_CTRL, true)
+	await tick(18)
+	check(is_equal_approx(player.velocity.x, 6.3), "Ctrl and D sprint at the shared speed")
+	set_key(KEY_SHIFT, true)
+	await tick(18)
+	check(is_equal_approx(player.velocity.x, 1.89), "Shift quiet walk takes priority over Ctrl sprint")
+	set_key(KEY_SHIFT, false)
+	set_key(KEY_CTRL, false)
+	await tick(18)
+	check(is_equal_approx(player.velocity.x, 4.2), "releasing Ctrl returns to walking speed")
+	set_key(KEY_D, false)
 	player.position = Vector3(6.25, 2.3, 0.0)
 	await tick(15)
 	check(level.sensor.exposure >= level.sensor.exposed_threshold, "lit catwalk exposes Rook")

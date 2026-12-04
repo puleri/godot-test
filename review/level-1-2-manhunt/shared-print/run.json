@@ -1,0 +1,2093 @@
+{
+  "route": "res://tools/level_review/routes/manhunt-market-failure.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Hear the lookout raise the alarm",
+      "start_tick": 0,
+      "end_tick": 30,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.21,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "step": 2,
+      "name": "Climb from the slip",
+      "start_tick": 30,
+      "destination": [
+        -22.0,
+        1.9,
+        8.0
+      ],
+      "end_tick": 203,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -22.12,
+          2.136,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.28,
+          0.76,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -18.708,
+            14.193,
+            17.748
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 11.4292058944702,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "step": 3,
+      "name": "Read the market before committing",
+      "start_tick": 203,
+      "destination": [
+        -20.3,
+        2.48,
+        8.0
+      ],
+      "end_tick": 230,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -20.421,
+          2.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -15.329,
+            14.74,
+            16.168
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.2613878250122,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "step": 4,
+      "name": "See the district layout",
+      "start_tick": 230,
+      "end_tick": 231,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -20.421,
+          2.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -15.329,
+            14.74,
+            16.168
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.2613878250122,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "step": 5,
+      "name": "Get impatient and step into the lit fish aisle",
+      "start_tick": 231,
+      "destination": [
+        -17.5,
+        2.48,
+        9.4
+      ],
+      "end_tick": 475,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "step": 6,
+      "name": "Retry on the quay",
+      "start_tick": 475,
+      "end_tick": 503,
+      "observed": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "phase",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "respawn_on_roof",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.215,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.21,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -32.6,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.001,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -31.55,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -30.993,
+            12.209,
+            30.683
+          ],
+          "rotation_degrees": [
+            -30.608,
+            11.305,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.4891395568848,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -30.5,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -29.941,
+            12.236,
+            29.527
+          ],
+          "rotation_degrees": [
+            -31.892,
+            11.255,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.2562532424927,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -29.45,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -28.688,
+            12.306,
+            27.383
+          ],
+          "rotation_degrees": [
+            -34.35,
+            11.156,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 14.6587190628052,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -28.4,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -27.241,
+            12.408,
+            24.689
+          ],
+          "rotation_degrees": [
+            -37.768,
+            11.007,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 13.7841806411743,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.904587269208736,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -27.35,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -25.675,
+            12.524,
+            21.941
+          ],
+          "rotation_degrees": [
+            -41.732,
+            10.817,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 12.7935590744019,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.531069882019004,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -26.379,
+          0.716,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -24.112,
+            12.721,
+            19.765
+          ],
+          "rotation_degrees": [
+            -45.154,
+            10.633,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 11.8894319534302,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.141082843056975,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -25.434,
+          1.031,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -22.702,
+            13.045,
+            18.438
+          ],
+          "rotation_degrees": [
+            -47.263,
+            10.508,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 11.2385082244873,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.610925002659525,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -24.489,
+          1.346,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -21.476,
+            13.377,
+            18.098
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 10.9282789230347,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.963689680399232,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -23.544,
+          1.661,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -20.441,
+            13.697,
+            18.028
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 10.8367528915405,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -22.599,
+          1.976,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -19.434,
+            14.015,
+            17.975
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 10.8920764923096,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -21.712,
+          2.272,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.78,
+          1.26,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -17.921,
+            14.347,
+            17.4
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 12.2688932418823,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 0,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -20.743,
+          2.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          -0.401,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -15.896,
+            14.68,
+            16.41
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 14.6741819381714,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -19.958,
+          2.478,
+          8.188
+        ],
+        "floor": true,
+        "velocity": [
+          3.767,
+          0.0,
+          1.857
+        ],
+        "real_velocity": [
+          3.767,
+          0.0,
+          1.857
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -14.631,
+            14.798,
+            16.113
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.8154172897339,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -19.385,
+          2.479,
+          8.649
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          1.78
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          1.78
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.854,
+            14.841,
+            16.385
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.2325134277344,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.474431870380617,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -19.357,
+          2.479,
+          9.035
+        ],
+        "floor": true,
+        "velocity": [
+          0.64,
+          0.0,
+          1.501
+        ],
+        "real_velocity": [
+          0.64,
+          0.0,
+          1.502
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.744,
+            14.854,
+            16.721
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3520107269287,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.524836669180016,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -18.602,
+          2.479,
+          9.274
+        ],
+        "floor": true,
+        "velocity": [
+          4.173,
+          0.0,
+          0.478
+        ],
+        "real_velocity": [
+          4.173,
+          0.0,
+          0.478
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -13.015,
+            14.857,
+            16.958
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3862495422363,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.477682232106157,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.586,
+          2.479,
+          9.39
+        ],
+        "floor": true,
+        "velocity": [
+          2.517,
+          0.0,
+          0.288
+        ],
+        "real_velocity": [
+          2.517,
+          0.0,
+          0.288
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -12.016,
+            14.858,
+            17.078
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3960609436035,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 0.226779793385392,
+        "Guards/MarketWatch01:awareness": 0.390625,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.572,
+          2.479,
+          9.392
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.945,
+            14.858,
+            17.088
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3988723754883,
+          "projection": 1
+        },
+        "last_captor": "",
+        "phase": 1,
+        "capture_count": 0,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.78125,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.572,
+          2.479,
+          9.392
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.928,
+            14.859,
+            17.091
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3996772766113,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 1,
+        "capture_count": 1,
+        "retry_pending": true,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 1.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.572,
+          2.479,
+          9.392
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.924,
+            14.859,
+            17.092
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3999080657959,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 1,
+        "capture_count": 1,
+        "retry_pending": true,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 1.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 360,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.572,
+          2.479,
+          9.392
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.922,
+            14.859,
+            17.092
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3999729156494,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 1,
+        "capture_count": 1,
+        "retry_pending": true,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 1.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 375,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.572,
+          2.479,
+          9.392
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.922,
+            14.859,
+            17.092
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3999881744385,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 1,
+        "capture_count": 1,
+        "retry_pending": true,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 1.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 390,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.572,
+          2.479,
+          9.392
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.922,
+            14.859,
+            17.092
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3999881744385,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 1,
+        "capture_count": 1,
+        "retry_pending": true,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 1.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 405,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -17.572,
+          2.479,
+          9.392
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -11.922,
+            14.859,
+            17.092
+          ],
+          "rotation_degrees": [
+            -47.532,
+            10.491,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 16.3999881744385,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 1,
+        "capture_count": 1,
+        "retry_pending": true,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 1.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 420,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.216,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 435,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.21,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 450,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 465,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 480,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    },
+    {
+      "tick": 495,
+      "state": {
+        "scene": "res://Levels/MidnightManhunt.tscn",
+        "player": [
+          -33.3,
+          0.478,
+          8.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            -32.65,
+            12.208,
+            30.8
+          ],
+          "rotation_degrees": [
+            -30.47,
+            11.31,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 15.5,
+          "projection": 1
+        },
+        "last_captor": "MarketWatch01",
+        "phase": 0,
+        "capture_count": 1,
+        "retry_pending": false,
+        "completed": false,
+        "respawn_on_roof": false,
+        "Player/ExposureSensor:exposure": 1.0,
+        "Guards/MarketWatch01:awareness": 0.0,
+        "Guards/MarketWatch09:awareness": 0.0,
+        "Guards/AlleyPartner:guard_state": 0,
+        "Guards/RoofWest:awareness": 0.0,
+        "Guards/RoofCrossing:awareness": 0.0,
+        "Guards/RoofEast:awareness": 0.0,
+        "Guards/RoofGutter:awareness": 0.0
+      }
+    }
+  ]
+}

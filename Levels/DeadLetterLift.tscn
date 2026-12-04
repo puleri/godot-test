@@ -1,85 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bori06bwhxvmb"]
 
-[ext_resource type="PackedScene" path="res://Levels/DeadLetterLift/Environment.tscn" id="postal_environment"]
-[ext_resource type="Script" path="res://Levels/DeadLetterLift/lift.gd" id="lift"]
-[ext_resource type="Script" path="res://Levels/DeadLetterLift/rook.gd" id="rook"]
-[ext_resource type="PackedScene" path="res://scenes/Player_v2.tscn" id="player"]
-[ext_resource type="Script" path="res://Levels/DeadLetterLift/watch.gd" id="guard"]
+[ext_resource type="AudioStream" uid="uid://clmerwf16per2" path="res://Music/FX/DeadLetterLift/answer.wav" id="answer_audio"]
+[ext_resource type="AudioStream" uid="uid://75d0u6g7fvsv" path="res://Music/FX/DeadLetterLift/cable.wav" id="cable_audio"]
+[ext_resource type="PackedScene" uid="uid://bh3dt627spmd8" path="res://Mesh/MidnightExchange/Crank.glb" id="crank"]
+[ext_resource type="Script" uid="uid://qtxa074dkdio" path="res://scripts/stealth_exposure_sensor.gd" id="exposure"]
+[ext_resource type="PackedScene" uid="uid://cs4wmfdl2o8o" path="res://UI/alert_eye.tscn" id="eye"]
+[ext_resource type="FontFile" uid="uid://deaabaekxpd10" path="res://UI/Fonts/QuayBlockPrint-Regular.ttf" id="font"]
+[ext_resource type="Script" uid="uid://qpxw7oy3ckes" path="res://Levels/DeadLetterLift/watch.gd" id="guard"]
+[ext_resource type="AudioStream" uid="uid://cmyef85v8gxd7" path="res://Music/FX/DeadLetterLift/harbor.wav" id="harbor_audio"]
 [ext_resource type="PackedScene" path="res://Modules/Gameplay/LastBarrel/quay_hound.tscn" id="hound"]
+[ext_resource type="Script" uid="uid://ck5n0crvcjnhy" path="res://Levels/DeadLetterLift/lift.gd" id="lift"]
 [ext_resource type="PackedScene" path="res://Modules/Gameplay/LastBarrel/quay_mouse.tscn" id="mouse"]
-[ext_resource type="Script" path="res://scripts/stealth_exposure_sensor.gd" id="exposure"]
-[ext_resource type="PackedScene" path="res://Mesh/MidnightExchange/Crank.glb" id="crank"]
-[ext_resource type="PackedScene" path="res://UI/alert_eye.tscn" id="eye"]
-[ext_resource type="FontFile" path="res://UI/Fonts/QuayBlockPrint-Regular.ttf" id="font"]
-[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/press.wav" id="press_audio"]
-[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/cable.wav" id="cable_audio"]
-[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/answer.wav" id="answer_audio"]
-[ext_resource type="AudioStream" path="res://Music/FX/DeadLetterLift/harbor.wav" id="harbor_audio"]
-
-[sub_resource type="StandardMaterial3D" id="Stone"]
-albedo_color = Color(0.40784, 0.39216, 0.33725, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Deck"]
-albedo_color = Color(0.45882, 0.41961, 0.33725, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Shelter"]
-albedo_color = Color(0.25490, 0.25098, 0.22745, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Rope"]
-albedo_color = Color(0.28627, 0.27451, 0.23922, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Endgrain"]
-albedo_color = Color(0.54118, 0.47843, 0.38431, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Iron"]
-albedo_color = Color(0.16471, 0.16471, 0.15686, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Brass"]
-albedo_color = Color(0.62745, 0.51765, 0.31373, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Paper"]
-albedo_color = Color(0.90196, 0.85098, 0.68235, 1)
-roughness = 1.0
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="SealInk"]
-albedo_color = Color(0.45098, 0.26275, 0.23137, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="Water"]
-albedo_color = Color(0.34118, 0.35686, 0.32549, 1)
-roughness = 1.0
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="Cable"]
-albedo_color = Color(0.18039, 0.18039, 0.16078, 1)
-roughness = 1.0
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="Lamp"]
-albedo_color = Color(0.95686, 0.86275, 0.65882, 1)
-roughness = 1.0
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="FarDeck"]
-albedo_color = Color(0.32157, 0.32941, 0.28627, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="FarWall"]
-albedo_color = Color(0.23529, 0.25098, 0.22353, 1)
-roughness = 1.0
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="WindowDark"]
-albedo_color = Color(0.13333, 0.14510, 0.12157, 1)
-roughness = 1.0
+[ext_resource type="PackedScene" uid="uid://csg8qevfclebv" path="res://scenes/Player_v2.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Levels/DeadLetterLift/Environment.tscn" id="postal_environment"]
+[ext_resource type="AudioStream" uid="uid://b5ma8y0cwyovf" path="res://Music/FX/DeadLetterLift/press.wav" id="press_audio"]
+[ext_resource type="Script" uid="uid://o77aje44e1qd" path="res://Levels/DeadLetterLift/rook.gd" id="rook"]
 
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
@@ -88,186 +23,204 @@ ambient_light_source = 2
 ambient_light_color = Color(0.72157, 0.78039, 0.81176, 1)
 ambient_light_energy = 0.44
 
-[sub_resource type="NavigationMesh" id="Navigation"]
-geometry_parsed_geometry_type = 1
-geometry_collision_mask = 1
-cell_size = 0.25
-cell_height = 0.25
-agent_height = 1.5
-agent_radius = 0.25
-agent_max_climb = 0.25
+[sub_resource type="StandardMaterial3D" id="Water"]
+shading_mode = 0
+albedo_color = Color(0.34118, 0.35686, 0.32549, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_BlockoutWater"]
 material = SubResource("Water")
 size = Vector3(85, 0.1, 77)
 
+[sub_resource type="NavigationMesh" id="Navigation"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+agent_radius = 0.25
+
+[sub_resource type="BoxShape3D" id="Shape_Landfall"]
+size = Vector3(9.05, 0.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="Stone"]
+albedo_color = Color(0.40784, 0.39216, 0.33725, 1)
+
 [sub_resource type="BoxMesh" id="Mesh_Landfall"]
 material = SubResource("Stone")
 size = Vector3(9.05, 0.5, 5)
 
-[sub_resource type="BoxShape3D" id="Shape_Landfall"]
-size = Vector3(9.05, 0.5, 5)
+[sub_resource type="BoxShape3D" id="Shape_RopeCourt"]
+size = Vector3(13, 0.5, 8)
 
 [sub_resource type="BoxMesh" id="Mesh_RopeCourt"]
 material = SubResource("Stone")
 size = Vector3(13, 0.5, 8)
 
-[sub_resource type="BoxShape3D" id="Shape_RopeCourt"]
-size = Vector3(13, 0.5, 8)
+[sub_resource type="BoxShape3D" id="Shape_ShelteredTurn"]
+size = Vector3(1.8, 0.5, 3.77)
 
 [sub_resource type="BoxMesh" id="Mesh_ShelteredTurn"]
 material = SubResource("Stone")
 size = Vector3(1.8, 0.5, 3.77)
 
-[sub_resource type="BoxShape3D" id="Shape_ShelteredTurn"]
-size = Vector3(1.8, 0.5, 3.77)
+[sub_resource type="BoxShape3D" id="Shape_Ramp"]
+size = Vector3(4.17612, 0.32, 2.7)
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.45882, 0.41961, 0.33725, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_Ramp"]
 material = SubResource("Deck")
 size = Vector3(4.17612, 0.32, 2.7)
 
-[sub_resource type="BoxShape3D" id="Shape_Ramp"]
-size = Vector3(4.17612, 0.32, 2.7)
+[sub_resource type="BoxShape3D" id="Shape_StampRoom"]
+size = Vector3(3.6, 0.5, 6.85)
 
 [sub_resource type="BoxMesh" id="Mesh_StampRoom"]
 material = SubResource("Deck")
 size = Vector3(3.6, 0.5, 6.85)
 
-[sub_resource type="BoxShape3D" id="Shape_StampRoom"]
-size = Vector3(3.6, 0.5, 6.85)
+[sub_resource type="BoxShape3D" id="Shape_ServiceBridge"]
+size = Vector3(6.01, 0.5, 2.24)
 
 [sub_resource type="BoxMesh" id="Mesh_ServiceBridge"]
 material = SubResource("Deck")
 size = Vector3(6.01, 0.5, 2.24)
 
-[sub_resource type="BoxShape3D" id="Shape_ServiceBridge"]
-size = Vector3(6.01, 0.5, 2.24)
+[sub_resource type="BoxShape3D" id="Shape_DispatchLanding"]
+size = Vector3(5, 0.5, 6)
 
 [sub_resource type="BoxMesh" id="Mesh_DispatchLanding"]
 material = SubResource("Deck")
 size = Vector3(5, 0.5, 6)
 
-[sub_resource type="BoxShape3D" id="Shape_DispatchLanding"]
-size = Vector3(5, 0.5, 6)
+[sub_resource type="BoxShape3D" id="Shape_WatchGallery"]
+size = Vector3(8.5, 0.5, 2.3)
 
 [sub_resource type="BoxMesh" id="Mesh_WatchGallery"]
 material = SubResource("Deck")
 size = Vector3(8.5, 0.5, 2.3)
 
-[sub_resource type="BoxShape3D" id="Shape_WatchGallery"]
-size = Vector3(8.5, 0.5, 2.3)
+[sub_resource type="BoxShape3D" id="Shape_GalleryReturn"]
+size = Vector3(1.95, 0.5, 0.42)
 
 [sub_resource type="BoxMesh" id="Mesh_GalleryReturn"]
 material = SubResource("Deck")
 size = Vector3(1.95, 0.5, 0.42)
 
-[sub_resource type="BoxShape3D" id="Shape_GalleryReturn"]
-size = Vector3(1.95, 0.5, 0.42)
+[sub_resource type="BoxShape3D" id="Shape_LandfallRetainingWall"]
+size = Vector3(8.05, 1.24, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Shelter"]
+albedo_color = Color(0.2549, 0.25098, 0.22745, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_LandfallRetainingWall"]
 material = SubResource("Shelter")
 size = Vector3(8.05, 1.24, 0.24)
 
-[sub_resource type="BoxShape3D" id="Shape_LandfallRetainingWall"]
-size = Vector3(8.05, 1.24, 0.24)
+[sub_resource type="BoxShape3D" id="Shape_InlandTurnScreen"]
+size = Vector3(0.22, 1.24, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Rope"]
+albedo_color = Color(0.28627, 0.27451, 0.23922, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_InlandTurnScreen"]
 material = SubResource("Rope")
 size = Vector3(0.22, 1.24, 1.4)
 
-[sub_resource type="BoxShape3D" id="Shape_InlandTurnScreen"]
-size = Vector3(0.22, 1.24, 1.4)
+[sub_resource type="BoxShape3D" id="Shape_ThresholdScreen"]
+size = Vector3(0.55, 1.36, 1.63)
 
 [sub_resource type="BoxMesh" id="Mesh_ThresholdScreen"]
 material = SubResource("Rope")
 size = Vector3(0.55, 1.36, 1.63)
 
-[sub_resource type="BoxShape3D" id="Shape_ThresholdScreen"]
-size = Vector3(0.55, 1.36, 1.63)
+[sub_resource type="BoxShape3D" id="Shape_DryingFrameWest"]
+size = Vector3(3.1, 1.56, 0.58)
 
 [sub_resource type="BoxMesh" id="Mesh_DryingFrameWest"]
 material = SubResource("Rope")
 size = Vector3(3.1, 1.56, 0.58)
 
-[sub_resource type="BoxShape3D" id="Shape_DryingFrameWest"]
-size = Vector3(3.1, 1.56, 0.58)
+[sub_resource type="BoxShape3D" id="Shape_DryingFrameEast"]
+size = Vector3(3.52, 1.46, 0.58)
 
 [sub_resource type="BoxMesh" id="Mesh_DryingFrameEast"]
 material = SubResource("Rope")
 size = Vector3(3.52, 1.46, 0.58)
 
-[sub_resource type="BoxShape3D" id="Shape_DryingFrameEast"]
-size = Vector3(3.52, 1.46, 0.58)
+[sub_resource type="BoxShape3D" id="Shape_CoilingBin"]
+size = Vector3(0.63, 0.92, 1.03)
 
 [sub_resource type="BoxMesh" id="Mesh_CoilingBin"]
 material = SubResource("Rope")
 size = Vector3(0.63, 0.92, 1.03)
 
-[sub_resource type="BoxShape3D" id="Shape_CoilingBin"]
-size = Vector3(0.63, 0.92, 1.03)
+[sub_resource type="BoxShape3D" id="Shape_InlandRetainingWall"]
+size = Vector3(13, 1.44, 0.2)
 
 [sub_resource type="BoxMesh" id="Mesh_InlandRetainingWall"]
 material = SubResource("Shelter")
 size = Vector3(13, 1.44, 0.2)
 
-[sub_resource type="BoxShape3D" id="Shape_InlandRetainingWall"]
-size = Vector3(13, 1.44, 0.2)
+[sub_resource type="BoxShape3D" id="Shape_StampWestWall"]
+size = Vector3(0.28, 1.58, 4.6)
 
 [sub_resource type="BoxMesh" id="Mesh_StampWestWall"]
 material = SubResource("Shelter")
 size = Vector3(0.28, 1.58, 4.6)
 
-[sub_resource type="BoxShape3D" id="Shape_StampWestWall"]
-size = Vector3(0.28, 1.58, 4.6)
+[sub_resource type="BoxShape3D" id="Shape_StampBackWall"]
+size = Vector3(3.61, 1.64, 0.16)
 
 [sub_resource type="BoxMesh" id="Mesh_StampBackWall"]
 material = SubResource("Shelter")
 size = Vector3(3.61, 1.64, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_StampBackWall"]
-size = Vector3(3.61, 1.64, 0.16)
+[sub_resource type="BoxShape3D" id="Shape_BridgePocketWall"]
+size = Vector3(0.26, 1.56, 1.86)
 
 [sub_resource type="BoxMesh" id="Mesh_BridgePocketWall"]
 material = SubResource("Shelter")
 size = Vector3(0.26, 1.56, 1.86)
 
-[sub_resource type="BoxShape3D" id="Shape_BridgePocketWall"]
-size = Vector3(0.26, 1.56, 1.86)
+[sub_resource type="BoxShape3D" id="Shape_StampEastPier"]
+size = Vector3(0.29, 1.44, 2.51)
 
 [sub_resource type="BoxMesh" id="Mesh_StampEastPier"]
 material = SubResource("Shelter")
 size = Vector3(0.29, 1.44, 2.51)
 
-[sub_resource type="BoxShape3D" id="Shape_StampEastPier"]
-size = Vector3(0.29, 1.44, 2.51)
+[sub_resource type="BoxShape3D" id="Shape_BridgeNorthRail"]
+size = Vector3(5.8, 0.42, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.16471, 0.16471, 0.15686, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_BridgeNorthRail"]
 material = SubResource("Iron")
 size = Vector3(5.8, 0.42, 0.12)
 
-[sub_resource type="BoxShape3D" id="Shape_BridgeNorthRail"]
-size = Vector3(5.8, 0.42, 0.12)
+[sub_resource type="BoxShape3D" id="Shape_LandingScreen"]
+size = Vector3(1.38, 1.18, 0.33)
 
 [sub_resource type="BoxMesh" id="Mesh_LandingScreen"]
 material = SubResource("Shelter")
 size = Vector3(1.38, 1.18, 0.33)
 
-[sub_resource type="BoxShape3D" id="Shape_LandingScreen"]
-size = Vector3(1.38, 1.18, 0.33)
+[sub_resource type="BoxShape3D" id="Shape_RampFootRailing"]
+size = Vector3(1.45, 0.56, 0.12)
 
 [sub_resource type="BoxMesh" id="Mesh_RampFootRailing"]
 material = SubResource("Shelter")
 size = Vector3(1.45, 0.56, 0.12)
 
-[sub_resource type="BoxShape3D" id="Shape_RampFootRailing"]
-size = Vector3(1.45, 0.56, 0.12)
+[sub_resource type="BoxShape3D" id="Shape_PressPlinth"]
+size = Vector3(1.12, 0.72, 0.66)
 
 [sub_resource type="BoxMesh" id="Mesh_PressPlinth"]
 material = SubResource("Iron")
 size = Vector3(1.12, 0.72, 0.66)
 
-[sub_resource type="BoxShape3D" id="Shape_PressPlinth"]
-size = Vector3(1.12, 0.72, 0.66)
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.62745, 0.51765, 0.31373, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_PressBed"]
 material = SubResource("Brass")
@@ -293,13 +246,23 @@ rings = 1
 material = SubResource("Iron")
 size = Vector3(0.68, 0.073, 0.078)
 
+[sub_resource type="StandardMaterial3D" id="Endgrain"]
+albedo_color = Color(0.54118, 0.47843, 0.38431, 1)
+
 [sub_resource type="BoxMesh" id="Mesh_ArmGrip"]
 material = SubResource("Endgrain")
 size = Vector3(0.19, 0.092, 0.096)
 
+[sub_resource type="StandardMaterial3D" id="Paper"]
+shading_mode = 0
+albedo_color = Color(0.90196, 0.85098, 0.68235, 1)
+
 [sub_resource type="BoxMesh" id="Mesh_DispatchPaper"]
 material = SubResource("Paper")
 size = Vector3(0.37, 0.015, 0.27)
+
+[sub_resource type="StandardMaterial3D" id="SealInk"]
+albedo_color = Color(0.45098, 0.26275, 0.23137, 1)
 
 [sub_resource type="CylinderMesh" id="Mesh_SealImpression"]
 material = SubResource("SealInk")
@@ -313,15 +276,19 @@ rings = 1
 material = SubResource("Iron")
 size = Vector3(0.33, 0.15, 0.22)
 
+[sub_resource type="StandardMaterial3D" id="Lamp"]
+shading_mode = 0
+albedo_color = Color(0.95686, 0.86275, 0.65882, 1)
+
 [sub_resource type="BoxMesh" id="Mesh_PressLampGlass"]
 material = SubResource("Lamp")
 size = Vector3(0.24, 0.06, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_WindlassStand"]
-material = SubResource("Iron")
+[sub_resource type="BoxShape3D" id="Shape_WindlassStand"]
 size = Vector3(0.72, 0.78, 0.55)
 
-[sub_resource type="BoxShape3D" id="Shape_WindlassStand"]
+[sub_resource type="BoxMesh" id="Mesh_WindlassStand"]
+material = SubResource("Iron")
 size = Vector3(0.72, 0.78, 0.55)
 
 [sub_resource type="BoxMesh" id="Mesh_DispatchLampShade"]
@@ -336,6 +303,10 @@ size = Vector3(0.17, 0.11, 0.14)
 material = SubResource("Iron")
 size = Vector3(0.2, 2.03, 0.21)
 
+[sub_resource type="StandardMaterial3D" id="FarWall"]
+shading_mode = 0
+albedo_color = Color(0.23529, 0.25098, 0.22353, 1)
+
 [sub_resource type="BoxMesh" id="Mesh_ReceiverCablePost"]
 material = SubResource("FarWall")
 size = Vector3(0.2, 2.03, 0.21)
@@ -347,6 +318,10 @@ size = Vector3(0.67, 0.15, 0.68)
 [sub_resource type="BoxMesh" id="Mesh_ReceiverCrossbar"]
 material = SubResource("FarWall")
 size = Vector3(0.21, 0.15, 0.66)
+
+[sub_resource type="StandardMaterial3D" id="Cable"]
+shading_mode = 0
+albedo_color = Color(0.18039, 0.18039, 0.16078, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_CableSpan00"]
 material = SubResource("Cable")
@@ -366,11 +341,11 @@ size = Vector3(0.027, 0.027, 0.811556)
 
 [sub_resource type="BoxMesh" id="Mesh_CableSpan04"]
 material = SubResource("Cable")
-size = Vector3(0.027, 0.027, 0.810240)
+size = Vector3(0.027, 0.027, 0.81024)
 
 [sub_resource type="BoxMesh" id="Mesh_CableSpan05"]
 material = SubResource("Cable")
-size = Vector3(0.027, 0.027, 0.808930)
+size = Vector3(0.027, 0.027, 0.80893)
 
 [sub_resource type="BoxMesh" id="Mesh_CableSpan06"]
 material = SubResource("Cable")
@@ -444,6 +419,9 @@ rings = 1
 material = SubResource("Paper")
 size = Vector3(0.32, 0.2, 0.041)
 
+[sub_resource type="StandardMaterial3D" id="FarDeck"]
+albedo_color = Color(0.32157, 0.32941, 0.28627, 1)
+
 [sub_resource type="BoxMesh" id="Mesh_ReceiverPlatform"]
 material = SubResource("FarDeck")
 size = Vector3(4.02, 0.39, 2.64)
@@ -451,6 +429,9 @@ size = Vector3(4.02, 0.39, 2.64)
 [sub_resource type="BoxMesh" id="Mesh_ReceiverFrontage"]
 material = SubResource("FarWall")
 size = Vector3(2.53, 2.3, 0.58)
+
+[sub_resource type="StandardMaterial3D" id="WindowDark"]
+albedo_color = Color(0.13333, 0.1451, 0.12157, 1)
 
 [sub_resource type="BoxMesh" id="Mesh_ReceiverOpening"]
 material = SubResource("WindowDark")
@@ -461,836 +442,847 @@ material = SubResource("Lamp")
 size = Vector3(0.6, 0.76, 0.022)
 
 [sub_resource type="StyleBoxFlat" id="ObjectivePaper"]
-bg_color = Color(0.91373, 0.84706, 0.67059, 1)
 content_margin_left = 17.0
 content_margin_top = 11.0
 content_margin_right = 17.0
 content_margin_bottom = 10.0
+bg_color = Color(0.91373, 0.84706, 0.67059, 1)
 shadow_color = Color(0.107, 0.102, 0.085, 0.8)
 shadow_size = 3
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="CaptionInk"]
-bg_color = Color(0.107, 0.102, 0.085, 0.93)
 content_margin_left = 17.0
 content_margin_top = 9.0
 content_margin_right = 17.0
 content_margin_bottom = 9.0
+bg_color = Color(0.107, 0.102, 0.085, 0.93)
 
-[node name="DeadLetterLift" type="Node3D"]
+[node name="DeadLetterLift" type="Node3D" unique_id=315484224]
 script = ExtResource("lift")
 
-[node name="LevelCamera" type="Camera3D" parent="."]
+[node name="LevelCamera" type="Camera3D" parent="." unique_id=346870293]
 projection = 1
 size = 7.35
-near = 0.05
 far = 110.0
 
-[node name="PostalStation" parent="." instance=ExtResource("postal_environment")]
+[node name="PostalStation" parent="." unique_id=2071856634 instance=ExtResource("postal_environment")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004272461, 0.016308784, -0.007819176)
 
-[node name="BlockoutAtmosphere" type="Node3D" parent="."]
-visible = true
+[node name="BlockoutAtmosphere" type="Node3D" parent="." unique_id=129435110]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="BlockoutAtmosphere"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="BlockoutAtmosphere" unique_id=940758579]
 environment = SubResource("Environment")
 
-[node name="Key" type="DirectionalLight3D" parent="BlockoutAtmosphere"]
-rotation = Vector3(-0.95, -0.36, 0)
-light_color = Color(0.96078, 0.89020, 0.74902, 1)
+[node name="Key" type="DirectionalLight3D" parent="BlockoutAtmosphere" unique_id=1063548363]
+transform = Transform3D(0.9358968, 0.28654534, -0.20491198, 0, 0.5816831, 0.8134155, 0.35227424, -0.761273, 0.5443954, 0, 0, 0)
+light_color = Color(0.96078, 0.8902, 0.74902, 1)
 light_energy = 0.78
 shadow_enabled = true
 directional_shadow_max_distance = 37.0
 
-[node name="Harbor" type="Node3D" parent="."]
+[node name="Harbor" type="Node3D" parent="." unique_id=1377501461]
 
-[node name="BlockoutWater" type="MeshInstance3D" parent="Harbor" groups=["dead_letter_blockout"]]
+[node name="BlockoutWater" type="MeshInstance3D" parent="Harbor" unique_id=1446273597 groups=["dead_letter_blockout"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.93, 12)
 visible = false
-position = Vector3(6, -0.93, 12)
-mesh = SubResource("Mesh_BlockoutWater")
 cast_shadow = 0
+mesh = SubResource("Mesh_BlockoutWater")
 
-[node name="Walkable" type="NavigationRegion3D" parent="."]
+[node name="Walkable" type="NavigationRegion3D" parent="." unique_id=803769761]
 navigation_mesh = SubResource("Navigation")
 
-[node name="Landfall" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-14.475, -0.25, 2.5)
+[node name="Landfall" type="StaticBody3D" parent="Walkable" unique_id=2042300209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.475, -0.25, 2.5)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/Landfall"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/Landfall" unique_id=747533763]
 shape = SubResource("Shape_Landfall")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/Landfall" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/Landfall" unique_id=290350850 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_Landfall")
 
-[node name="RopeCourt" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-3.5, -0.25, 0)
+[node name="RopeCourt" type="StaticBody3D" parent="Walkable" unique_id=87251540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.25, 0)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/RopeCourt"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/RopeCourt" unique_id=881369510]
 shape = SubResource("Shape_RopeCourt")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/RopeCourt" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/RopeCourt" unique_id=1816273828 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_RopeCourt")
 
-[node name="ShelteredTurn" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-10.85, -0.25, -1.765)
+[node name="ShelteredTurn" type="StaticBody3D" parent="Walkable" unique_id=1309522869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.85, -0.25, -1.765)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/ShelteredTurn"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/ShelteredTurn" unique_id=226513068]
 shape = SubResource("Shape_ShelteredTurn")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/ShelteredTurn" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/ShelteredTurn" unique_id=1502553924 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_ShelteredTurn")
 
-[node name="Ramp" type="StaticBody3D" parent="Walkable"]
-position = Vector3(3.54598, 0.446748, 0.5)
-rotation = Vector3(0, 0, 0.291457)
+[node name="Ramp" type="StaticBody3D" parent="Walkable" unique_id=498019082]
+transform = Transform3D(0.95782626, -0.2873481, 0, 0.2873481, 0.95782626, 0, 0, 0, 1, 3.54598, 0.446748, 0.5)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/Ramp"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/Ramp" unique_id=808196210]
 shape = SubResource("Shape_Ramp")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/Ramp" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/Ramp" unique_id=1654301195 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_Ramp")
 
-[node name="StampRoom" type="StaticBody3D" parent="Walkable"]
-position = Vector3(7.27, 0.95, -1.575)
+[node name="StampRoom" type="StaticBody3D" parent="Walkable" unique_id=747015858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.27, 0.95, -1.575)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/StampRoom"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampRoom" unique_id=696693806]
 shape = SubResource("Shape_StampRoom")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampRoom" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampRoom" unique_id=751652273 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_StampRoom")
 
-[node name="ServiceBridge" type="StaticBody3D" parent="Walkable"]
-position = Vector3(12.035, 0.95, -2)
+[node name="ServiceBridge" type="StaticBody3D" parent="Walkable" unique_id=1919554211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.035, 0.95, -2)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/ServiceBridge"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/ServiceBridge" unique_id=203753791]
 shape = SubResource("Shape_ServiceBridge")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/ServiceBridge" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/ServiceBridge" unique_id=380886877 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_ServiceBridge")
 
-[node name="DispatchLanding" type="StaticBody3D" parent="Walkable"]
-position = Vector3(17.5, 0.95, -1)
+[node name="DispatchLanding" type="StaticBody3D" parent="Walkable" unique_id=807273464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0.95, -1)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/DispatchLanding"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/DispatchLanding" unique_id=1777736680]
 shape = SubResource("Shape_DispatchLanding")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/DispatchLanding" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/DispatchLanding" unique_id=1030745703 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_DispatchLanding")
 
-[node name="WatchGallery" type="StaticBody3D" parent="Walkable"]
-position = Vector3(14.25, 0.95, -5.5)
+[node name="WatchGallery" type="StaticBody3D" parent="Walkable" unique_id=1985592318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 0.95, -5.5)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/WatchGallery"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/WatchGallery" unique_id=148626487]
 shape = SubResource("Shape_WatchGallery")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/WatchGallery" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/WatchGallery" unique_id=192714969 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_WatchGallery")
 
-[node name="GalleryReturn" type="StaticBody3D" parent="Walkable"]
-position = Vector3(17.525, 0.95, -4.16)
+[node name="GalleryReturn" type="StaticBody3D" parent="Walkable" unique_id=571435656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.525, 0.95, -4.16)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/GalleryReturn"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/GalleryReturn" unique_id=2084019245]
 shape = SubResource("Shape_GalleryReturn")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/GalleryReturn" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/GalleryReturn" unique_id=1902371767 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_GalleryReturn")
 
-[node name="LandfallRetainingWall" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-15.06, 0.62, 0.12)
+[node name="LandfallRetainingWall" type="StaticBody3D" parent="Walkable" unique_id=53369204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.06, 0.62, 0.12)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/LandfallRetainingWall"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/LandfallRetainingWall" unique_id=1730888217]
 shape = SubResource("Shape_LandfallRetainingWall")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/LandfallRetainingWall" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/LandfallRetainingWall" unique_id=2065497808 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_LandfallRetainingWall")
 
-[node name="InlandTurnScreen" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-9.65, 0.62, 0.28)
+[node name="InlandTurnScreen" type="StaticBody3D" parent="Walkable" unique_id=2120517914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.65, 0.62, 0.28)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/InlandTurnScreen"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/InlandTurnScreen" unique_id=190744171]
 shape = SubResource("Shape_InlandTurnScreen")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandTurnScreen" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandTurnScreen" unique_id=866698514 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_InlandTurnScreen")
 
-[node name="ThresholdScreen" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-9.57, 0.68, 2.89)
+[node name="ThresholdScreen" type="StaticBody3D" parent="Walkable" unique_id=722055965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.57, 0.68, 2.89)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/ThresholdScreen"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/ThresholdScreen" unique_id=1803076309]
 shape = SubResource("Shape_ThresholdScreen")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/ThresholdScreen" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/ThresholdScreen" unique_id=18952046 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_ThresholdScreen")
 
-[node name="DryingFrameWest" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-6.9, 0.78, -1.27)
+[node name="DryingFrameWest" type="StaticBody3D" parent="Walkable" unique_id=89349786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 0.78, -1.27)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/DryingFrameWest"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/DryingFrameWest" unique_id=1764739522]
 shape = SubResource("Shape_DryingFrameWest")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameWest" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameWest" unique_id=1198358884 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_DryingFrameWest")
 
-[node name="DryingFrameEast" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-2.29, 0.73, -1.28)
+[node name="DryingFrameEast" type="StaticBody3D" parent="Walkable" unique_id=1102186264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29, 0.73, -1.28)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/DryingFrameEast"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/DryingFrameEast" unique_id=1529996602]
 shape = SubResource("Shape_DryingFrameEast")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameEast" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/DryingFrameEast" unique_id=2020756110 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_DryingFrameEast")
 
-[node name="CoilingBin" type="StaticBody3D" parent="Walkable"]
-position = Vector3(0.2, 0.46, -2.2)
+[node name="CoilingBin" type="StaticBody3D" parent="Walkable" unique_id=1374968958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.46, -2.2)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/CoilingBin"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/CoilingBin" unique_id=1692490782]
 shape = SubResource("Shape_CoilingBin")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/CoilingBin" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/CoilingBin" unique_id=912399471 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_CoilingBin")
 
-[node name="InlandRetainingWall" type="StaticBody3D" parent="Walkable"]
-position = Vector3(-3.48, 0.72, -3.96)
+[node name="InlandRetainingWall" type="StaticBody3D" parent="Walkable" unique_id=1739825314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.48, 0.72, -3.96)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/InlandRetainingWall"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/InlandRetainingWall" unique_id=2133917718]
 shape = SubResource("Shape_InlandRetainingWall")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandRetainingWall" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/InlandRetainingWall" unique_id=1138435079 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_InlandRetainingWall")
 
-[node name="StampWestWall" type="StaticBody3D" parent="Walkable"]
-position = Vector3(5.52, 1.99, -2.7)
+[node name="StampWestWall" type="StaticBody3D" parent="Walkable" unique_id=1973442094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.52, 1.99, -2.7)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/StampWestWall"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampWestWall" unique_id=2035231426]
 shape = SubResource("Shape_StampWestWall")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampWestWall" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampWestWall" unique_id=1794520158 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_StampWestWall")
 
-[node name="StampBackWall" type="StaticBody3D" parent="Walkable"]
-position = Vector3(7.27, 2.02, -4.94)
+[node name="StampBackWall" type="StaticBody3D" parent="Walkable" unique_id=1523619753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.27, 2.02, -4.94)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/StampBackWall"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampBackWall" unique_id=647896567]
 shape = SubResource("Shape_StampBackWall")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampBackWall" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampBackWall" unique_id=1667048126 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_StampBackWall")
 
-[node name="BridgePocketWall" type="StaticBody3D" parent="Walkable"]
-position = Vector3(8.94, 1.98, -3.96)
+[node name="BridgePocketWall" type="StaticBody3D" parent="Walkable" unique_id=1362963924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.94, 1.98, -3.96)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/BridgePocketWall"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/BridgePocketWall" unique_id=1372663406]
 shape = SubResource("Shape_BridgePocketWall")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgePocketWall" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgePocketWall" unique_id=2093912657 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_BridgePocketWall")
 
-[node name="StampEastPier" type="StaticBody3D" parent="Walkable"]
-position = Vector3(8.96, 1.92, 0.43)
+[node name="StampEastPier" type="StaticBody3D" parent="Walkable" unique_id=1594797811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.96, 1.92, 0.43)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/StampEastPier"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/StampEastPier" unique_id=1175197238]
 shape = SubResource("Shape_StampEastPier")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampEastPier" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/StampEastPier" unique_id=1775991947 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_StampEastPier")
 
-[node name="BridgeNorthRail" type="StaticBody3D" parent="Walkable"]
-position = Vector3(12.07, 1.41, -3.06)
+[node name="BridgeNorthRail" type="StaticBody3D" parent="Walkable" unique_id=1494729625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.07, 1.41, -3.06)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/BridgeNorthRail"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/BridgeNorthRail" unique_id=616218019]
 shape = SubResource("Shape_BridgeNorthRail")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgeNorthRail" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/BridgeNorthRail" unique_id=1353085466 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_BridgeNorthRail")
 
-[node name="LandingScreen" type="StaticBody3D" parent="Walkable"]
-position = Vector3(15.71, 1.79, -3.63)
+[node name="LandingScreen" type="StaticBody3D" parent="Walkable" unique_id=1949138583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.71, 1.79, -3.63)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/LandingScreen"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/LandingScreen" unique_id=522154264]
 shape = SubResource("Shape_LandingScreen")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/LandingScreen" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/LandingScreen" unique_id=560633644 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_LandingScreen")
 
-[node name="RampFootRailing" type="StaticBody3D" parent="Walkable"]
-position = Vector3(2.21, 0.28, 1.84)
+[node name="RampFootRailing" type="StaticBody3D" parent="Walkable" unique_id=323424074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.21, 0.28, 1.84)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Walkable/RampFootRailing"]
+[node name="Collision" type="CollisionShape3D" parent="Walkable/RampFootRailing" unique_id=2054766367]
 shape = SubResource("Shape_RampFootRailing")
 
-[node name="Blockout" type="MeshInstance3D" parent="Walkable/RampFootRailing" groups=["dead_letter_blockout"]]
+[node name="Blockout" type="MeshInstance3D" parent="Walkable/RampFootRailing" unique_id=412158558 groups=["dead_letter_blockout"]]
 visible = false
 mesh = SubResource("Mesh_RampFootRailing")
 
-[node name="Points" type="Node3D" parent="."]
+[node name="Points" type="Node3D" parent="." unique_id=947591907]
 
-[node name="Landfall" type="Marker3D" parent="Points"]
-position = Vector3(-16, 0.5, 3)
+[node name="Landfall" type="Marker3D" parent="Points" unique_id=1412525336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.5, 3)
 
-[node name="CourtThreshold" type="Marker3D" parent="Points"]
-position = Vector3(-10.6, 0.5, 2.66)
+[node name="CourtThreshold" type="Marker3D" parent="Points" unique_id=1349022564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.5, 2.66)
 
-[node name="OpenLane" type="Marker3D" parent="Points"]
-position = Vector3(-3.5, 0.5, 2.04)
+[node name="OpenLane" type="Marker3D" parent="Points" unique_id=262785786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 2.04)
 
-[node name="ShelteredTurn" type="Marker3D" parent="Points"]
-position = Vector3(-10.65, 0.5, -2.93)
+[node name="ShelteredTurn" type="Marker3D" parent="Points" unique_id=1274318596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.65, 0.5, -2.93)
 
-[node name="DryingFrames" type="Marker3D" parent="Points"]
-position = Vector3(-8.9, 0.5, -2.93)
+[node name="DryingFrames" type="Marker3D" parent="Points" unique_id=510854525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0.5, -2.93)
 
-[node name="InlandEnd" type="Marker3D" parent="Points"]
-position = Vector3(1.23, 0.5, -2.96)
+[node name="InlandEnd" type="Marker3D" parent="Points" unique_id=556406349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.5, -2.96)
 
-[node name="RampFoot" type="Marker3D" parent="Points"]
-position = Vector3(1.25, 0.5, 0.53)
+[node name="RampFoot" type="Marker3D" parent="Points" unique_id=1891416402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.5, 0.53)
 
-[node name="RampTop" type="Marker3D" parent="Points"]
-position = Vector3(6.03, 1.7, 0.53)
+[node name="RampTop" type="Marker3D" parent="Points" unique_id=1558336883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.03, 1.7, 0.53)
 
-[node name="Press" type="Marker3D" parent="Points"]
-position = Vector3(6.6, 1.7, -3)
+[node name="Press" type="Marker3D" parent="Points" unique_id=721661654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.7, -3)
 
-[node name="Checkpoint" type="Marker3D" parent="Points"]
-position = Vector3(6.8, 1.7, -0.67)
+[node name="Checkpoint" type="Marker3D" parent="Points" unique_id=1701910608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 1.7, -0.67)
 
-[node name="BridgeApproach" type="Marker3D" parent="Points"]
-position = Vector3(7.9, 1.7, -2.12)
+[node name="BridgeApproach" type="Marker3D" parent="Points" unique_id=606668890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 1.7, -2.12)
 
-[node name="Bridge" type="Marker3D" parent="Points"]
-position = Vector3(12, 1.7, -1.95)
+[node name="Bridge" type="Marker3D" parent="Points" unique_id=1481668902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.7, -1.95)
 
-[node name="Windlass" type="Marker3D" parent="Points"]
-position = Vector3(17.15, 1.7, -0.08)
+[node name="Windlass" type="Marker3D" parent="Points" unique_id=533422408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.15, 1.7, -0.08)
 
-[node name="FarLanding" type="Marker3D" parent="Points"]
-position = Vector3(26.65, 2.15, 9.1)
+[node name="FarLanding" type="Marker3D" parent="Points" unique_id=259927556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.65, 2.15, 9.1)
 
-[node name="Routes" type="Node3D" parent="."]
+[node name="Routes" type="Node3D" parent="." unique_id=657279271]
 
-[node name="CourtWatch" type="Node3D" parent="Routes"]
+[node name="CourtWatch" type="Node3D" parent="Routes" unique_id=1363356794]
 
-[node name="Point0" type="Marker3D" parent="Routes/CourtWatch"]
-position = Vector3(-5.74, 0, 0.68)
+[node name="Point0" type="Marker3D" parent="Routes/CourtWatch" unique_id=1379504014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.74, 0, 0.68)
 
-[node name="Point1" type="Marker3D" parent="Routes/CourtWatch"]
-position = Vector3(-2.5, 0, 0.68)
+[node name="Point1" type="Marker3D" parent="Routes/CourtWatch" unique_id=1298496621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0.68)
 
-[node name="Point2" type="Marker3D" parent="Routes/CourtWatch"]
-position = Vector3(-0.86, 0, 2.7)
+[node name="Point2" type="Marker3D" parent="Routes/CourtWatch" unique_id=1919796486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0, 2.7)
 
-[node name="Point3" type="Marker3D" parent="Routes/CourtWatch"]
-position = Vector3(-5.74, 0, 2.87)
+[node name="Point3" type="Marker3D" parent="Routes/CourtWatch" unique_id=531833701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.74, 0, 2.87)
 
-[node name="BridgeWatch" type="Node3D" parent="Routes"]
+[node name="BridgeWatch" type="Node3D" parent="Routes" unique_id=1410464215]
 
-[node name="Point0" type="Marker3D" parent="Routes/BridgeWatch"]
-position = Vector3(13.25, 1.2, -4.94)
+[node name="Point0" type="Marker3D" parent="Routes/BridgeWatch" unique_id=1069872849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.25, 1.2, -4.94)
 
-[node name="Point1" type="Marker3D" parent="Routes/BridgeWatch"]
-position = Vector3(13.25, 1.2, -6.05)
+[node name="Point1" type="Marker3D" parent="Routes/BridgeWatch" unique_id=823534912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.25, 1.2, -6.05)
 
-[node name="Point2" type="Marker3D" parent="Routes/BridgeWatch"]
-position = Vector3(17.58, 1.2, -6.05)
+[node name="Point2" type="Marker3D" parent="Routes/BridgeWatch" unique_id=1413245405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.58, 1.2, -6.05)
 
-[node name="Point3" type="Marker3D" parent="Routes/BridgeWatch"]
-position = Vector3(17.58, 1.2, -4.83)
+[node name="Point3" type="Marker3D" parent="Routes/BridgeWatch" unique_id=1756009540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.58, 1.2, -4.83)
 
-[node name="Player" parent="." instance=ExtResource("player")]
-position = Vector3(-16, 0.5, 3)
+[node name="Player" parent="." unique_id=1246558211 instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.5, 3)
 collision_layer = 4
 floor_snap_length = 0.35
 script = ExtResource("rook")
+walking_noise_radius = 5.0
+quiet_noise_radius = 1.6
+sprint_noise_radius = 8.0
+landing_noise_radius = 7.5
+follow_size = 9.4
 overview_camera_path = NodePath("../LevelCamera")
 jump_velocity = 5.0
 side_plane_z = 3.0
 
-[node name="ExposureSensor" type="Node3D" parent="Player"]
+[node name="ExposureSensor" type="Node3D" parent="Player" unique_id=1341497380]
 script = ExtResource("exposure")
 sample_offsets = PackedVector3Array(0, 0.15, 0, 0, 0.55, 0)
 
-[node name="Guards" type="Node3D" parent="."]
+[node name="Guards" type="Node3D" parent="." unique_id=1199326078]
 
-[node name="CourtWatch" parent="Guards" instance=ExtResource("hound")]
-position = Vector3(-5.74, 0.04, 0.68)
-rotation = Vector3(0, -1.5708, 0)
+[node name="CourtWatch" parent="Guards" unique_id=1676163466 instance=ExtResource("hound")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -5.74, 0.04, 0.68)
+floor_snap_length = 0.28
 script = ExtResource("guard")
 guard_title = "ROPE WATCH"
+exposure_sensor_path = NodePath("../../Player/ExposureSensor")
+has_lamp = true
+lamp_range = 6.35
+lamp_fov_degrees = 46.0
+lamp_height_offset = 0.4
+lamp_downward_angle_degrees = 16.0
+hearing_range = 8.5
+sound_wall_transmission = 0.24
+close_recognition_distance = 1.25
+suspicion_cap = 0.35
+suspicion_per_second = 0.25
+uncertain_investigation_delay = 0.8
+alerted_detection_multiplier = 0.3
 player_path = NodePath("../../Player")
-route_path = NodePath("../../Routes/CourtWatch")
-sight_light_path = NodePath("WatchLamp")
+sight_range = 7.7
+field_of_view_degrees = 84.0
+eye_height = 0.75
+player_sight_offset = Vector3(0, 0.5, 0)
+sight_blocker_mask = 1
+seconds_to_detect = 0.92
+seconds_to_forget = 2.0
+lose_sight_delay = 0.65
+search_seconds = 4.0
+capture_distance = 0.9
+pursuit_response = 30.0
+pursuit_repath_seconds = 0.05
+navigation_height_offset = 0.5
 show_vision = false
+weighted_motion_enabled = true
+guard_motion_strength = 1.0
+sight_light_path = NodePath("WatchLamp")
+route_path = NodePath("../../Routes/CourtWatch")
 walk_speed = 1.65
 pause_min_seconds = 1.12
 pause_max_seconds = 1.12
 start_delay_seconds = 0.85
-navigation_height_offset = 0.5
-sight_range = 7.7
-field_of_view_degrees = 84.0
-seconds_to_detect = 0.92
-hearing_range = 8.5
-sound_wall_transmission = 0.24
-lamp_range = 6.35
-lamp_fov_degrees = 46.0
-lamp_height_offset = 0.40
-lamp_downward_angle_degrees = 16.0
-floor_snap_length = 0.28
 
-[node name="WatchLamp" type="SpotLight3D" parent="Guards/CourtWatch" groups=["stealth_lights"]]
-light_color = Color(1.00000, 0.85490, 0.69804, 1)
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/CourtWatch" unique_id=1806140982 groups=["stealth_lights"]]
+light_color = Color(1, 0.8549, 0.69804, 1)
 light_energy = 3.35
+shadow_enabled = true
 spot_attenuation = 0.7
 spot_angle_attenuation = 0.43
-shadow_enabled = true
 
-[node name="BridgeWatch" parent="Guards" instance=ExtResource("mouse")]
-position = Vector3(13.25, 1.24, -4.94)
-rotation = Vector3(0, 0, 0)
+[node name="BridgeWatch" parent="Guards" unique_id=224941362 instance=ExtResource("mouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.25, 1.24, -4.94)
+floor_snap_length = 0.28
 script = ExtResource("guard")
 guard_title = "GALLERY WATCH"
+exposure_sensor_path = NodePath("../../Player/ExposureSensor")
+has_lamp = true
+lamp_range = 6.35
+lamp_fov_degrees = 46.0
+lamp_height_offset = 0.4
+lamp_downward_angle_degrees = 16.0
+hearing_range = 8.5
+sound_wall_transmission = 0.24
+close_recognition_distance = 1.25
+suspicion_cap = 0.35
+suspicion_per_second = 0.25
+uncertain_investigation_delay = 0.8
+alerted_detection_multiplier = 0.3
 player_path = NodePath("../../Player")
-route_path = NodePath("../../Routes/BridgeWatch")
-sight_light_path = NodePath("WatchLamp")
+sight_range = 7.7
+field_of_view_degrees = 84.0
+eye_height = 0.75
+player_sight_offset = Vector3(0, 0.5, 0)
+sight_blocker_mask = 1
+seconds_to_detect = 0.92
+seconds_to_forget = 2.0
+lose_sight_delay = 0.65
+search_seconds = 4.0
+capture_distance = 0.9
+pursuit_response = 30.0
+pursuit_repath_seconds = 0.05
+navigation_height_offset = 0.3
 show_vision = false
+weighted_motion_enabled = true
+guard_motion_strength = 1.0
+sight_light_path = NodePath("WatchLamp")
+route_path = NodePath("../../Routes/BridgeWatch")
 walk_speed = 1.44
 pause_min_seconds = 1.12
 pause_max_seconds = 1.12
 start_delay_seconds = 0.85
-navigation_height_offset = 0.3
-sight_range = 7.7
-field_of_view_degrees = 84.0
-seconds_to_detect = 0.92
-hearing_range = 8.5
-sound_wall_transmission = 0.24
-lamp_range = 6.35
-lamp_fov_degrees = 46.0
-lamp_height_offset = 0.40
-lamp_downward_angle_degrees = 16.0
-floor_snap_length = 0.28
 
-[node name="WatchLamp" type="SpotLight3D" parent="Guards/BridgeWatch" groups=["stealth_lights"]]
-light_color = Color(1.00000, 0.85490, 0.69804, 1)
+[node name="WatchLamp" type="SpotLight3D" parent="Guards/BridgeWatch" unique_id=416348427 groups=["stealth_lights"]]
+light_color = Color(1, 0.8549, 0.69804, 1)
 light_energy = 3.35
+shadow_enabled = true
 spot_attenuation = 0.7
 spot_angle_attenuation = 0.43
-shadow_enabled = true
 
-[node name="Machinery" type="Node3D" parent="."]
+[node name="Machinery" type="Node3D" parent="." unique_id=479204668]
 
-[node name="PressPlinth" type="StaticBody3D" parent="Machinery"]
-position = Vector3(6.6, 1.56, -3.86)
+[node name="PressPlinth" type="StaticBody3D" parent="Machinery" unique_id=1991605298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.56, -3.86)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Machinery/PressPlinth"]
+[node name="Collision" type="CollisionShape3D" parent="Machinery/PressPlinth" unique_id=652139629]
 shape = SubResource("Shape_PressPlinth")
 
-[node name="Mesh" type="MeshInstance3D" parent="Machinery/PressPlinth"]
+[node name="Mesh" type="MeshInstance3D" parent="Machinery/PressPlinth" unique_id=1649797545]
 mesh = SubResource("Mesh_PressPlinth")
 
-[node name="PressBed" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.6, 1.96, -3.8)
+[node name="PressBed" type="MeshInstance3D" parent="Machinery" unique_id=1120455441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.96, -3.8)
 mesh = SubResource("Mesh_PressBed")
 
-[node name="PressUpright" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.3, 2.17, -4.02)
+[node name="PressUpright" type="MeshInstance3D" parent="Machinery" unique_id=1404527074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 2.17, -4.02)
 mesh = SubResource("Mesh_PressUpright")
 
-[node name="PressYoke" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.53, 2.43, -4.02)
+[node name="PressYoke" type="MeshInstance3D" parent="Machinery" unique_id=1454344147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.53, 2.43, -4.02)
 mesh = SubResource("Mesh_PressYoke")
 
-[node name="PressDie" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.63, 2.23, -3.91)
+[node name="PressDie" type="MeshInstance3D" parent="Machinery" unique_id=1758956484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.63, 2.23, -3.91)
 mesh = SubResource("Mesh_PressDie")
 
-[node name="PressArm" type="Node3D" parent="Machinery"]
-position = Vector3(6.61, 2.49, -4.02)
+[node name="PressArm" type="Node3D" parent="Machinery" unique_id=1368806379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.61, 2.49, -4.02)
 
-[node name="ArmHandle" type="MeshInstance3D" parent="Machinery/PressArm"]
-position = Vector3(0.31, 0.028, 0.04)
-rotation = Vector3(0, 0, 0.16)
+[node name="ArmHandle" type="MeshInstance3D" parent="Machinery/PressArm" unique_id=1300435943]
+transform = Transform3D(0.98722726, -0.15931821, 0, 0.15931821, 0.98722726, 0, 0, 0, 1, 0.31, 0.028, 0.04)
 mesh = SubResource("Mesh_ArmHandle")
 
-[node name="ArmGrip" type="MeshInstance3D" parent="Machinery/PressArm"]
-position = Vector3(0.58, 0.079, 0.04)
-rotation = Vector3(0, 0, 0.16)
+[node name="ArmGrip" type="MeshInstance3D" parent="Machinery/PressArm" unique_id=2097487674]
+transform = Transform3D(0.98722726, -0.15931821, 0, 0.15931821, 0.98722726, 0, 0, 0, 1, 0.58, 0.079, 0.04)
 mesh = SubResource("Mesh_ArmGrip")
 
-[node name="DispatchPaper" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.66, 2.034, -3.71)
-rotation = Vector3(0, -0.13, 0)
+[node name="DispatchPaper" type="MeshInstance3D" parent="Machinery" unique_id=1659932579]
+transform = Transform3D(0.9915619, 0, -0.12963414, 0, 1, 0, 0.12963414, 0, 0.9915619, 6.66, 2.034, -3.71)
 mesh = SubResource("Mesh_DispatchPaper")
 
-[node name="SealImpression" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.65, 2.05, -3.71)
+[node name="SealImpression" type="MeshInstance3D" parent="Machinery" unique_id=726425305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 2.05, -3.71)
 mesh = SubResource("Mesh_SealImpression")
 
-[node name="PressLampHousing" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.71, 3.16, -4.04)
+[node name="PressLampHousing" type="MeshInstance3D" parent="Machinery" unique_id=150950193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.71, 3.16, -4.04)
 mesh = SubResource("Mesh_PressLampHousing")
 
-[node name="PressLampGlass" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(6.71, 3.08, -3.99)
+[node name="PressLampGlass" type="MeshInstance3D" parent="Machinery" unique_id=1916444156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.71, 3.08, -3.99)
 mesh = SubResource("Mesh_PressLampGlass")
 
-[node name="PressLamp" type="SpotLight3D" parent="Machinery"]
-position = Vector3(6.71, 3.04, -3.97)
-rotation = Vector3(-1.07, 0, 0)
-light_color = Color(1.00000, 0.80784, 0.55686, 1)
+[node name="PressLamp" type="SpotLight3D" parent="Machinery" unique_id=1105957357]
+transform = Transform3D(1, 0, 0, 0, 0.48012418, 0.87720054, 0, -0.87720054, 0.48012418, 6.71, 3.04, -3.97)
+light_color = Color(1, 0.80784, 0.55686, 1)
 light_energy = 2.6
+shadow_enabled = true
 spot_range = 3.33
 spot_angle = 42.0
-shadow_enabled = true
 
-[node name="WindlassStand" type="StaticBody3D" parent="Machinery"]
-position = Vector3(17.66, 1.59, 0.73)
+[node name="WindlassStand" type="StaticBody3D" parent="Machinery" unique_id=1202106616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.66, 1.59, 0.73)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="Machinery/WindlassStand"]
+[node name="Collision" type="CollisionShape3D" parent="Machinery/WindlassStand" unique_id=155194475]
 shape = SubResource("Shape_WindlassStand")
 
-[node name="Mesh" type="MeshInstance3D" parent="Machinery/WindlassStand"]
+[node name="Mesh" type="MeshInstance3D" parent="Machinery/WindlassStand" unique_id=700422158]
 mesh = SubResource("Mesh_WindlassStand")
 
-[node name="WindlassCrank" type="Node3D" parent="Machinery"]
-position = Vector3(17.66, 2.02, 0.73)
+[node name="WindlassCrank" type="Node3D" parent="Machinery" unique_id=2064401929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.66, 2.02, 0.73)
 
-[node name="CrankModel" parent="Machinery/WindlassCrank" instance=ExtResource("crank")]
-scale = Vector3(0.72, 0.72, 0.72)
+[node name="CrankModel" parent="Machinery/WindlassCrank" unique_id=1951703248 instance=ExtResource("crank")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
 
-[node name="DispatchLampShade" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(18.24, 3.19, 1.51)
+[node name="DispatchLampShade" type="MeshInstance3D" parent="Machinery" unique_id=1773154279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.24, 3.19, 1.51)
 mesh = SubResource("Mesh_DispatchLampShade")
 
-[node name="DispatchLampGlass" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(18.2, 3.06, 1.42)
+[node name="DispatchLampGlass" type="MeshInstance3D" parent="Machinery" unique_id=1874365831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 3.06, 1.42)
 mesh = SubResource("Mesh_DispatchLampGlass")
 
-[node name="DispatchLamp" type="SpotLight3D" parent="Machinery"]
-position = Vector3(18.21, 3.04, 1.4)
-rotation = Vector3(-0.78, 0.8, 0)
-light_color = Color(1.00000, 0.85490, 0.60784, 1)
+[node name="DispatchLamp" type="SpotLight3D" parent="Machinery" unique_id=1481305335]
+transform = Transform3D(0.6967067, -0.50450176, 0.5099782, 0, 0.71091354, 0.7032794, -0.7173561, -0.48997948, 0.49529824, 18.21, 3.04, 1.4)
+light_color = Color(1, 0.8549, 0.60784, 1)
 light_energy = 2.75
+shadow_enabled = true
 spot_range = 3.0
 spot_angle = 46.0
-shadow_enabled = true
 
-[node name="SenderCablePost" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(18.24, 2.23, 1.55)
+[node name="SenderCablePost" type="MeshInstance3D" parent="Machinery" unique_id=662893725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.24, 2.23, 1.55)
 mesh = SubResource("Mesh_SenderCablePost")
 
-[node name="ReceiverCablePost" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(26.86, 1.71, 9.51)
+[node name="ReceiverCablePost" type="MeshInstance3D" parent="Machinery" unique_id=1448748127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.86, 1.71, 9.51)
 mesh = SubResource("Mesh_ReceiverCablePost")
 
-[node name="SenderCrossbar" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(18, 3.24, 1.26)
+[node name="SenderCrossbar" type="MeshInstance3D" parent="Machinery" unique_id=1546143222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.24, 1.26)
 mesh = SubResource("Mesh_SenderCrossbar")
 
-[node name="ReceiverCrossbar" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(26.86, 2.72, 9.24)
+[node name="ReceiverCrossbar" type="MeshInstance3D" parent="Machinery" unique_id=1648592032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.86, 2.72, 9.24)
 mesh = SubResource("Mesh_ReceiverCrossbar")
 
-[node name="CableOrigin" type="Marker3D" parent="Machinery"]
-position = Vector3(17.75, 2.7, 1.05)
+[node name="CableOrigin" type="Marker3D" parent="Machinery" unique_id=1966405892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.7, 1.05)
 
-[node name="CableEnd" type="Marker3D" parent="Machinery"]
-position = Vector3(26.65, 2.15, 9.1)
+[node name="CableEnd" type="Marker3D" parent="Machinery" unique_id=1621442898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.65, 2.15, 9.1)
 
-[node name="Cable" type="Node3D" parent="Machinery"]
+[node name="Cable" type="Node3D" parent="Machinery" unique_id=16898419]
 
-[node name="CableSpan00" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(18.046667, 3.193203, 1.318333)
-rotation = Vector3(0.141044, 0.835504, 0)
+[node name="CableSpan00" type="MeshInstance3D" parent="Machinery/Cable" unique_id=366396307]
+transform = Transform3D(0.67080396, 0.104256645, 0.73427004, 0, 0.99006975, -0.14057682, -0.74163467, 0.09429949, 0.6641427, 18.046667, 3.193203, 1.318333)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan00")
-cast_shadow = 0
 
-[node name="CableSpan01" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(18.640000, 3.081290, 1.855000)
-rotation = Vector3(0.136922, 0.835504, 0)
+[node name="CableSpan01" type="MeshInstance3D" parent="Machinery/Cable" unique_id=792830414]
+transform = Transform3D(0.67080396, 0.10122911, 0.7346936, 0, 0.9906408, -0.13649458, -0.74163467, 0.0915611, 0.6645258, 18.64, 3.08129, 1.855)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan01")
-cast_shadow = 0
 
-[node name="CableSpan02" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(19.233333, 2.974347, 2.391667)
-rotation = Vector3(0.128845, 0.835504, 0)
+[node name="CableSpan02" type="MeshInstance3D" parent="Machinery/Cable" unique_id=1580173312]
+transform = Transform3D(0.67080396, 0.095291756, 0.7354872, 0, 0.99171096, -0.12848881, -0.74163467, 0.086190805, 0.6652436, 19.233334, 2.974347, 2.391667)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan02")
-cast_shadow = 0
 
-[node name="CableSpan03" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(19.826667, 2.875445, 2.928333)
-rotation = Vector3(0.117143, 0.835504, 0)
+[node name="CableSpan03" type="MeshInstance3D" parent="Machinery/Cable" unique_id=566614454]
+transform = Transform3D(0.67080396, 0.08667875, 0.73655194, 0, 0.9931466, -0.11687527, -0.74163467, 0.078400396, 0.66620666, 19.826668, 2.875445, 2.928333)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan03")
-cast_shadow = 0
 
-[node name="CableSpan04" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(20.420000, 2.787304, 3.465000)
-rotation = Vector3(0.102303, 0.835504, 0)
+[node name="CableSpan04" type="MeshInstance3D" parent="Machinery/Cable" unique_id=736804946]
+transform = Transform3D(0.67080396, 0.075739175, 0.7377571, 0, 0.9947716, -0.10212465, -0.74163467, 0.068505615, 0.6672967, 20.42, 2.787304, 3.465)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan04")
-cast_shadow = 0
 
-[node name="CableSpan05" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(21.013333, 2.712173, 4.001667)
-rotation = Vector3(0.084952, 0.835504, 0)
+[node name="CableSpan05" type="MeshInstance3D" parent="Machinery/Cable" unique_id=449921572]
+transform = Transform3D(0.67080396, 0.06292759, 0.73896015, 0, 0.99639374, -0.08484985, -0.74163467, 0.056917615, 0.66838485, 21.013332, 2.712173, 4.001667)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan05")
-cast_shadow = 0
 
-[node name="CableSpan06" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(21.606667, 2.651735, 4.538333)
-rotation = Vector3(0.065838, 0.835504, 0)
+[node name="CableSpan06" type="MeshInstance3D" parent="Machinery/Cable" unique_id=103720728]
+transform = Transform3D(0.67080396, 0.048792474, 0.7400279, 0, 0.9978335, -0.065790445, -0.74163467, 0.04413249, 0.6693507, 21.606667, 2.651735, 4.538333)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan06")
-cast_shadow = 0
 
-[node name="CableSpan07" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(22.200000, 2.607027, 5.075000)
-rotation = Vector3(0.045799, 0.835504, 0)
+[node name="CableSpan07" type="MeshInstance3D" parent="Machinery/Cable" unique_id=1539981230]
+transform = Transform3D(0.67080396, 0.03395425, 0.740857, 0, 0.99895144, -0.04578299, -0.74163467, 0.030711412, 0.67010057, 22.2, 2.607027, 5.075)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan07")
-cast_shadow = 0
 
-[node name="CableSpan08" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(22.793333, 2.578401, 5.611667)
-rotation = Vector3(0.025724, 0.835504, 0)
+[node name="CableSpan08" type="MeshInstance3D" parent="Machinery/Cable" unique_id=1640572776]
+transform = Transform3D(0.67080396, 0.019075707, 0.7413893, 0, 0.99966913, -0.025721163, -0.74163467, 0.017253857, 0.670582, 22.793333, 2.578401, 5.611667)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan08")
-cast_shadow = 0
 
-[node name="CableSpan09" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(23.386667, 2.565507, 6.148333)
-rotation = Vector3(0.006506, 0.835504, 0)
+[node name="CableSpan09" type="MeshInstance3D" parent="Machinery/Cable" unique_id=914450264]
+transform = Transform3D(0.67080396, 0.004825041, 0.741619, 0, 0.99997884, -0.006505954, -0.74163467, 0.00436422, 0.6707898, 23.386667, 2.565507, 6.148333)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan09")
-cast_shadow = 0
 
-[node name="CableSpan10" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(23.980000, 2.567304, 6.685000)
-rotation = Vector3(-0.010998, 0.835504, 0)
+[node name="CableSpan10" type="MeshInstance3D" parent="Machinery/Cable" unique_id=1556597299]
+transform = Transform3D(0.67080396, -0.008156334, 0.7415898, 0, 0.9999395, 0.010997779, -0.74163467, -0.0073773535, 0.6707634, 23.98, 2.567304, 6.685)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan10")
-cast_shadow = 0
 
-[node name="CableSpan11" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(24.573333, 2.582111, 7.221667)
-rotation = Vector3(-0.026013, 0.835504, 0)
+[node name="CableSpan11" type="MeshInstance3D" parent="Machinery/Cable" unique_id=1475624000]
+transform = Transform3D(0.67080396, -0.019289967, 0.74138373, 0, 0.9996617, 0.026010066, -0.74163467, -0.017447656, 0.67057705, 24.573334, 2.582111, 7.221667)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan11")
-cast_shadow = 0
 
-[node name="CableSpan12" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(25.166667, 2.607680, 7.758333)
-rotation = Vector3(-0.037882, 0.835504, 0)
+[node name="CableSpan12" type="MeshInstance3D" parent="Machinery/Cable" unique_id=2004634902]
+transform = Transform3D(0.67080396, -0.028087886, 0.7411026, 0, 0.99928254, 0.03787294, -0.74163467, -0.02540532, 0.6703227, 25.166668, 2.60768, 7.758333)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan12")
-cast_shadow = 0
 
-[node name="CableSpan13" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(25.760000, 2.641290, 8.295000)
-rotation = Vector3(-0.046089, 0.835504, 0)
+[node name="CableSpan13" type="MeshInstance3D" parent="Machinery/Cable" unique_id=1910460531]
+transform = Transform3D(0.67080396, -0.0341691, 0.7408471, 0, 0.9989381, 0.046072684, -0.74163467, -0.030905738, 0.6700916, 25.76, 2.64129, 8.295)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan13")
-cast_shadow = 0
 
-[node name="CableSpan14" type="MeshInstance3D" parent="Machinery/Cable"]
-position = Vector3(26.353333, 2.679870, 8.831667)
-rotation = Vector3(-0.050281, 0.835504, 0)
+[node name="CableSpan14" type="MeshInstance3D" parent="Machinery/Cable" unique_id=1055692895]
+transform = Transform3D(0.67080396, -0.03727442, 0.7406974, 0, 0.9987362, 0.050259814, -0.74163467, -0.03371448, 0.6699562, 26.353333, 2.67987, 8.831667)
+cast_shadow = 0
 mesh = SubResource("Mesh_CableSpan14")
-cast_shadow = 0
 
-[node name="Basket" type="Node3D" parent="Machinery"]
-position = Vector3(17.75, 2.7, 1.05)
+[node name="Basket" type="Node3D" parent="Machinery" unique_id=1724141507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.7, 1.05)
 
-[node name="BasketFloor" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(0, -0.22, 0)
+[node name="BasketFloor" type="MeshInstance3D" parent="Machinery/Basket" unique_id=566372929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 mesh = SubResource("Mesh_BasketFloor")
 
-[node name="BasketBack" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(0, -0.11, -0.18)
+[node name="BasketBack" type="MeshInstance3D" parent="Machinery/Basket" unique_id=2002472203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -0.18)
 mesh = SubResource("Mesh_BasketBack")
 
-[node name="BasketFront" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(0, -0.13, 0.18)
+[node name="BasketFront" type="MeshInstance3D" parent="Machinery/Basket" unique_id=1223272591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0.18)
 mesh = SubResource("Mesh_BasketFront")
 
-[node name="BasketLeft" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(-0.255, -0.1, 0)
+[node name="BasketLeft" type="MeshInstance3D" parent="Machinery/Basket" unique_id=1209298871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, -0.1, 0)
 mesh = SubResource("Mesh_BasketLeft")
 
-[node name="BasketRight" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(0.255, -0.1, 0)
+[node name="BasketRight" type="MeshInstance3D" parent="Machinery/Basket" unique_id=2055465001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.255, -0.1, 0)
 mesh = SubResource("Mesh_BasketRight")
 
-[node name="BasketStrap" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(0, 0.26, 0)
+[node name="BasketStrap" type="MeshInstance3D" parent="Machinery/Basket" unique_id=864373421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
 mesh = SubResource("Mesh_BasketStrap")
 
-[node name="BasketSheave" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(0, 0.55, 0)
-rotation = Vector3(0, 0, 1.5708)
+[node name="BasketSheave" type="MeshInstance3D" parent="Machinery/Basket" unique_id=758154381]
+transform = Transform3D(-3.6199901e-06, -1, 0, 1, -3.6199901e-06, 0, 0, 0, 1, 0, 0.55, 0)
 mesh = SubResource("Mesh_BasketSheave")
 
-[node name="Dispatch" type="MeshInstance3D" parent="Machinery/Basket"]
-position = Vector3(0, -0.029, 0)
-rotation = Vector3(-0.36, 0.1, 0)
+[node name="Dispatch" type="MeshInstance3D" parent="Machinery/Basket" unique_id=2120714967]
+transform = Transform3D(0.9950042, -0.03516874, 0.09343378, 0, 0.9358968, 0.35227424, -0.09983342, -0.35051435, 0.93122125, 0, -0.029, 0)
+visible = false
 mesh = SubResource("Mesh_Dispatch")
-visible = false
 
-[node name="Receiver" type="Node3D" parent="Machinery"]
+[node name="Receiver" type="Node3D" parent="Machinery" unique_id=961177601]
 
-[node name="ReceiverPlatform" type="MeshInstance3D" parent="Machinery/Receiver" groups=["dead_letter_blockout"]]
+[node name="ReceiverPlatform" type="MeshInstance3D" parent="Machinery/Receiver" unique_id=1304588801 groups=["dead_letter_blockout"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.8, 0.56, 9.55)
 visible = false
-position = Vector3(26.8, 0.56, 9.55)
 mesh = SubResource("Mesh_ReceiverPlatform")
 
-[node name="ReceiverFrontage" type="MeshInstance3D" parent="Machinery/Receiver" groups=["dead_letter_blockout"]]
+[node name="ReceiverFrontage" type="MeshInstance3D" parent="Machinery/Receiver" unique_id=1985677226 groups=["dead_letter_blockout"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.76, 1.91, 10.19)
 visible = false
-position = Vector3(26.76, 1.91, 10.19)
 mesh = SubResource("Mesh_ReceiverFrontage")
 
-[node name="ReceiverOpening" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(26.6, 2.42, 10.505)
+[node name="ReceiverOpening" type="MeshInstance3D" parent="Machinery" unique_id=152401961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, 2.42, 10.505)
 mesh = SubResource("Mesh_ReceiverOpening")
 
-[node name="AnswerWindow" type="MeshInstance3D" parent="Machinery"]
-position = Vector3(26.6, 2.42, 10.52)
-mesh = SubResource("Mesh_AnswerWindow")
+[node name="AnswerWindow" type="MeshInstance3D" parent="Machinery" unique_id=962754248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, 2.42, 10.52)
 visible = false
+mesh = SubResource("Mesh_AnswerWindow")
 
-[node name="AnswerLamp" type="OmniLight3D" parent="Machinery"]
-position = Vector3(26.6, 2.38, 10.67)
+[node name="AnswerLamp" type="OmniLight3D" parent="Machinery" unique_id=183168170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, 2.38, 10.67)
 visible = false
 light_color = Color(0.97255, 0.82745, 0.58039, 1)
 light_energy = 2.3
 omni_range = 2.45
 
-[node name="PressAudio" type="AudioStreamPlayer3D" parent="Machinery"]
-position = Vector3(6.59, 1.97, -3.8)
+[node name="PressAudio" type="AudioStreamPlayer3D" parent="Machinery" unique_id=1785343694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.59, 1.97, -3.8)
 stream = ExtResource("press_audio")
 volume_db = -10.0
 unit_size = 6.0
 max_distance = 24.0
 
-[node name="CableAudio" type="AudioStreamPlayer3D" parent="Machinery"]
-position = Vector3(17.75, 2.7, 1.05)
+[node name="CableAudio" type="AudioStreamPlayer3D" parent="Machinery" unique_id=2034733030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.7, 1.05)
 stream = ExtResource("cable_audio")
 volume_db = -12.0
 unit_size = 6.0
-max_distance = 24.0
 pitch_scale = 0.67
+max_distance = 24.0
 
-[node name="AnswerAudio" type="AudioStreamPlayer3D" parent="Machinery"]
-position = Vector3(26.65, 2.15, 9.1)
+[node name="AnswerAudio" type="AudioStreamPlayer3D" parent="Machinery" unique_id=729440800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.65, 2.15, 9.1)
 stream = ExtResource("answer_audio")
 volume_db = -12.0
 unit_size = 6.0
 max_distance = 24.0
 
-[node name="HarborAudio" type="AudioStreamPlayer" parent="Machinery"]
+[node name="HarborAudio" type="AudioStreamPlayer" parent="Machinery" unique_id=1431373321]
 stream = ExtResource("harbor_audio")
 volume_db = -21.0
 autoplay = true
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=210723045]
 layer = 10
 
-[node name="Objective" type="PanelContainer" parent="HUD"]
-mouse_filter = 2
+[node name="Objective" type="PanelContainer" parent="HUD" unique_id=485879019]
 offset_left = 43.0
 offset_top = 36.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("ObjectivePaper")
 
-[node name="Contents" type="VBoxContainer" parent="HUD/Objective"]
+[node name="Contents" type="VBoxContainer" parent="HUD/Objective" unique_id=766631317]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="Chapter" type="Label" parent="HUD/Objective/Contents"]
+[node name="Chapter" type="Label" parent="HUD/Objective/Contents" unique_id=1372565248]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.39216, 0.32941, 0.26667, 1)
 theme_override_font_sizes/font_size = 13
 text = "1–2   THE DEAD LETTER LIFT"
 
-[node name="Text" type="Label" parent="HUD/Objective/Contents"]
-mouse_filter = 2
+[node name="Text" type="Label" parent="HUD/Objective/Contents" unique_id=771680226]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.16863, 0.14510, 0.11373, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.16863, 0.1451, 0.11373, 1)
 theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
 text = "Press the Night Seal"
 
-[node name="Prompt" type="PanelContainer" parent="HUD"]
-mouse_filter = 2
+[node name="Prompt" type="PanelContainer" parent="HUD" unique_id=1734567542]
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 42.0
 offset_top = -106.0
-theme_override_styles/panel = SubResource("CaptionInk")
-offset_bottom = -106.0
 offset_right = 42.0
+offset_bottom = -106.0
 grow_vertical = 0
-
-[node name="Text" type="Label" parent="HUD/Prompt"]
 mouse_filter = 2
+theme_override_styles/panel = SubResource("CaptionInk")
+
+[node name="Text" type="Label" parent="HUD/Prompt" unique_id=1565588874]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96078, 0.90196, 0.72941, 1)
 theme_override_font_sizes/font_size = 22
-text = ""
 
-[node name="Caption" type="PanelContainer" parent="HUD"]
-mouse_filter = 2
+[node name="Caption" type="PanelContainer" parent="HUD" unique_id=663936644]
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 42.0
 offset_top = -42.0
-theme_override_styles/panel = SubResource("CaptionInk")
-offset_bottom = -42.0
 offset_right = 42.0
+offset_bottom = -42.0
 grow_vertical = 0
-
-[node name="Text" type="Label" parent="HUD/Caption"]
 mouse_filter = 2
+theme_override_styles/panel = SubResource("CaptionInk")
+
+[node name="Text" type="Label" parent="HUD/Caption" unique_id=664980480]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96078, 0.90196, 0.72941, 1)
 theme_override_font_sizes/font_size = 23
-text = ""
 
-[node name="AlertEye" parent="HUD" instance=ExtResource("eye")]
+[node name="AlertEye" parent="HUD" unique_id=2044248019 instance=ExtResource("eye")]
 position = Vector2(46, 111)
 scale = Vector2(0.36, 0.36)

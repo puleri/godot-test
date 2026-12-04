@@ -1,0 +1,22 @@
+{
+  "scene": "res://Levels/Tidewatch.tscn",
+  "watch": ["caught", "escaped", "lever_pulled", "Player:leaning", "sensor.exposure", "Drydock/LeanDoor:opened", "Drydock/BreakableLamp:collision_layer", "Guards/WarehouseWatch:guard_state", "Guards/PumpWatch:guard_state", "Guards/PumpWatch:position", "Drydock/Floodgate:opened"],
+  "steps": [
+    {"name":"Settle at the service dock", "wait":25, "expect":{"caught":false, "escaped":false}},
+    {"name":"Approach the warehouse shutter", "keys":["D"], "frames":68},
+    {"name":"Crack the warehouse shutter and release", "keys":["D"], "frames":18, "expect":{"Drydock/LeanDoor:opened":false}},
+    {"name":"Let the shutter settle", "wait":18},
+    {"name":"Hold through the warehouse shutter", "move":[1.55,0.48,0], "radius":0.08, "timeout":100, "expect":{"Drydock/LeanDoor:opened":true}},
+    {"name":"Break the warehouse lamp", "keys":["F"], "wait":22, "expect":{"Drydock/BreakableLamp:collision_layer":0}},
+    {"name":"Approach the low step", "move":[2.4,0.48,0], "radius":0.06},
+    {"name":"Jump onto the low step", "keys":["D", "Space"], "frames":17, "wait":14},
+    {"name":"Line up the catwalk jump", "move":[3.91,1.16,0], "height_tolerance":0.1, "radius":0.07},
+    {"name":"Jump onto the inspection catwalk", "keys":["D", "Space"], "frames":25, "wait":14},
+    {"name":"Break the far lamp from the catwalk", "keys":["F"], "wait":25, "expect":{"caught":false}},
+    {"name":"Cross the catwalk toward the pump house", "move":[16.85,0.48,0], "height_tolerance":0.1, "radius":0.08, "expect":{"caught":false}},
+    {"name":"Hold through the pump house shutter", "move":[17.85,0.48,0], "radius":0.09, "timeout":100},
+    {"name":"Enter the lit patrol lane without distracting the Hound", "move":[23.25,0.48,0], "radius":0.11, "timeout":300, "stop_when":{"caught":true}, "capture":"01-lit-patrol-lane"},
+    {"name":"Wait for capture in the exposed lane", "until":{"caught":true}, "timeout":190, "expect":{"Player:interaction_locked":true, "escaped":false}, "capture":"02-watch-capture"},
+    {"name":"Restart after capture", "keys":["R"], "wait":25, "expect":{"Player:interaction_locked":false, "caught":false, "escaped":false, "lever_pulled":false, "Drydock/LeanDoor:opened":false, "Drydock/BreakableLamp:collision_layer":8}, "capture":"03-capture-restart"}
+  ]
+}

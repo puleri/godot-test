@@ -1,6 +1,6 @@
 extends "res://scripts/exchange_player.gd"
 
-const OPENING_OFFSET := Vector3(4.0, 12.0, 20.0)
+const OPENING_OFFSET := Vector3(4.0, 14.4, 20.0)
 const STREET_OFFSET := Vector3(2.0, 12.0, 10.8)
 
 func snap_camera() -> void:
@@ -22,12 +22,12 @@ func _target() -> Vector3:
 	var reveal := 1.0 - smoothstep(-32.0, -25.0, global_position.x)
 	var lead := Vector3(velocity.x, 0.0, velocity.z) * 0.17
 	return global_position + Vector3(1.15, 0.28, -0.8) + lead \
-		+ Vector3(-4.5, -0.55, 3.6) * reveal + Vector3(2.5, 0.1, -2.3) * _market_preview()
+		+ Vector3(-12.1, 1.1, 6.0) * reveal + Vector3(2.5, 0.1, -2.3) * _market_preview()
 
 func _place_camera(weight: float) -> void:
 	var reveal := 1.0 - smoothstep(-32.0, -25.0, global_position.x)
 	var offset := STREET_OFFSET.lerp(OPENING_OFFSET, reveal)
-	var size := lerpf(10.8 + _market_preview() * 5.6, 15.5, reveal)
+	var size := lerpf(10.8 + _market_preview() * 5.6, 30.5, reveal)
 	overview_camera.size = lerpf(overview_camera.size, size, weight)
 	overview_camera.global_position = _focus + offset
 	overview_camera.look_at(_focus)

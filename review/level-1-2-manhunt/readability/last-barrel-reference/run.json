@@ -1,0 +1,740 @@
+{
+  "route": "/tmp/rook-last-barrel-surface-reference.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Boarding start",
+      "start_tick": 0,
+      "end_tick": 30,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.15,
+          0.478,
+          -21.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.739,
+            4.791,
+            -13.842
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "step": 2,
+      "name": "Approach the tally",
+      "start_tick": 30,
+      "destination": [
+        2.85,
+        0.49,
+        -22.75
+      ],
+      "end_tick": 80,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.77,
+          0.478,
+          -22.698
+        ],
+        "floor": true,
+        "velocity": [
+          2.126,
+          0.0,
+          -1.378
+        ],
+        "real_velocity": [
+          2.126,
+          0.0,
+          -1.378
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.453,
+            4.798,
+            -15.602
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "step": 3,
+      "name": "Read the manifest tally",
+      "start_tick": 80,
+      "end_tick": 83,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.782,
+          0.478,
+          -22.706
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.441,
+            4.798,
+            -15.594
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "step": 4,
+      "name": "Line up with the hatch stairs",
+      "start_tick": 83,
+      "destination": [
+        3.7,
+        0.0,
+        -21.8
+      ],
+      "end_tick": 105,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          3.609,
+          0.478,
+          -21.89
+        ],
+        "floor": true,
+        "velocity": [
+          1.803,
+          0.0,
+          1.78
+        ],
+        "real_velocity": [
+          1.803,
+          0.0,
+          1.78
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            6.274,
+            4.794,
+            -14.686
+          ],
+          "rotation_degrees": [
+            -27.129,
+            15.994,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "step": 5,
+      "name": "Descend the hatch stairs",
+      "start_tick": 105,
+      "destination": [
+        7.35,
+        -1.2,
+        -21.8
+      ],
+      "end_tick": 159,
+      "observed": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          7.256,
+          -0.722,
+          -21.8
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.005
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.005
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            9.455,
+            2.114,
+            -16.0
+          ],
+          "rotation_degrees": [
+            -20.652,
+            15.018,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "phase",
+      "expected": 11.0,
+      "actual": 11,
+      "pass": true
+    },
+    {
+      "property": "checkpoint",
+      "expected": 3.0,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "ship_step",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "checkpoint",
+      "expected": 4.0,
+      "actual": 4,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.15,
+          0.478,
+          -21.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.681,
+            4.751,
+            -13.796
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.15,
+          0.478,
+          -21.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            2.739,
+            4.791,
+            -13.842
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          0.737,
+          0.478,
+          -21.381
+        ],
+        "floor": true,
+        "velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "real_velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            3.397,
+            4.797,
+            -14.269
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          1.619,
+          0.478,
+          -21.952
+        ],
+        "floor": true,
+        "velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "real_velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            4.302,
+            4.798,
+            -14.856
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.5,
+          0.478,
+          -22.523
+        ],
+        "floor": true,
+        "velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "real_velocity": [
+          3.524,
+          0.0,
+          -2.284
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.186,
+            4.798,
+            -15.429
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 3,
+        "ship_step": 0,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Smoke already. The hatch tally should tell me where they stowed that seal."
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          2.898,
+          0.478,
+          -22.591
+        ],
+        "floor": true,
+        "velocity": [
+          1.993,
+          0.0,
+          1.967
+        ],
+        "real_velocity": [
+          1.993,
+          0.0,
+          1.967
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            5.543,
+            4.798,
+            -15.443
+          ],
+          "rotation_degrees": [
+            -27.143,
+            15.996,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          3.609,
+          0.478,
+          -21.89
+        ],
+        "floor": true,
+        "velocity": [
+          1.803,
+          0.0,
+          1.78
+        ],
+        "real_velocity": [
+          1.803,
+          0.0,
+          1.78
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            6.274,
+            4.794,
+            -14.686
+          ],
+          "rotation_degrees": [
+            -27.129,
+            15.994,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          4.552,
+          0.239,
+          -21.806
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.009
+        ],
+        "real_velocity": [
+          4.2,
+          -1.682,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            7.138,
+            4.35,
+            -14.937
+          ],
+          "rotation_degrees": [
+            -25.997,
+            15.816,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          5.602,
+          -0.181,
+          -21.804
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.009
+        ],
+        "real_velocity": [
+          4.202,
+          -1.682,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            7.981,
+            3.3,
+            -15.528
+          ],
+          "rotation_degrees": [
+            -23.318,
+            15.408,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/TheLastBarrelShip.tscn",
+        "player": [
+          6.653,
+          -0.602,
+          -21.801
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.009
+        ],
+        "real_velocity": [
+          4.204,
+          -1.682,
+          0.009
+        ],
+        "camera": {
+          "name": "LevelCamera",
+          "position": [
+            8.871,
+            2.371,
+            -15.964
+          ],
+          "rotation_degrees": [
+            -20.88,
+            15.051,
+            0.0
+          ],
+          "fov": 42.0,
+          "size": 11.1000003814697,
+          "projection": 0
+        },
+        "phase": 11,
+        "checkpoint": 4,
+        "ship_step": 1,
+        "seal.collected": false,
+        "comic.panel": -1,
+        "_caption._body.text": "Night Seal. One case. Stowed below under the crescent and two dots."
+      }
+    }
+  ]
+}
