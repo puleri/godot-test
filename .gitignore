@@ -3,3 +3,5 @@
 /android/
 .vercel
 /.inspiration/
+
+.DS_Store
