@@ -8,6 +8,9 @@ const SHOT_SPEED := 31.0
 const GLASS_RADIUS := 6.5
 const WINCH_REACH := 0.9
 
+@export var authored_dock: Node3D
+@export var escape_marker: Marker3D
+
 @onready var player: CharacterBody3D = $Player
 @onready var sensor: StealthExposureSensor = $Player/ExposureSensor
 @onready var camera: Camera3D = $Camera
@@ -29,13 +32,15 @@ var _glass_sound: AudioStreamPlayer3D
 func _ready() -> void:
 	get_window().content_scale_size = Vector2i(1440, 810)
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	dock = Dock.new()
-	dock.name = "Drydock"
-	add_child(dock)
-	dock.build()
-	# Keep each Hound on the ground of its own bay. Rook alone uses the platforms.
-	_navigation_strip(4.35, 16.25)
-	_navigation_strip(18.55, 24.35, -2.22)
+	dock = authored_dock
+	if dock == null:
+		dock = Dock.new()
+		dock.name = "Drydock"
+		add_child(dock)
+		dock.build()
+		# Keep each Hound on the ground of its own bay. Rook alone uses the platforms.
+		_navigation_strip(4.35, 16.25)
+		_navigation_strip(18.55, 24.35, -2.22)
 	_door_sound = _spatial_sound(preload("res://Music/FX/knock1.mp3"), -13.0)
 	_glass_sound = _spatial_sound(_glass_clip(), -10.0)
 	sensor.refresh_lights()
@@ -61,28 +66,29 @@ func _physics_process(delta: float) -> void:
 		return
 	_shot_cooldown = maxf(0.0, _shot_cooldown - delta)
 	_message_time = maxf(0.0, _message_time - delta)
-	for door in dock.doors:
+	for door in dock.lean_doors:
 		if door.opened:
 			continue
 		door.update_lean(player.lean_door == door, delta)
 		if door.opened:
-			_door_sound.position = door.position
+			_door_sound.global_position = door.global_position
 			_door_sound.play()
-			_on_noise(door.position, 2.8, "SHUTTER")
+			_on_noise(door.global_position, 2.8, "SHUTTER")
 	if _mouse_shot.is_finite():
 		_fire(_mouse_shot)
 		_mouse_shot = Vector3.INF
 	elif _keyboard_shot:
 		var lamp := _nearest_lamp()
 		if lamp != null:
-			_fire(lamp.position)
+			_fire(lamp.global_position)
 		else:
 			_report("No clear lamp in front of Rook.")
 	_keyboard_shot = false
 	if _interact:
 		_interact = false
 		_try_winch()
-	if player.position.x > 35.6 and lever_pulled:
+	var exit_x := escape_marker.position.x if escape_marker != null else 35.6
+	if player.position.x > exit_x and lever_pulled:
 		escaped = true
 		player.set_interaction_locked(true)
 	if player.position.y < -4.0:
@@ -95,11 +101,13 @@ func _process(_delta: float) -> void:
 	var x := player.position.x
 	var objective := "Reach the pump house"
 	var tip := "Walk into the shutter to peek. Keep moving into it to open it."
-	if dock.doors[0].opened:
+	var warehouse_shutter: Node3D = dock.doors[0] if dock.doors.size() > 0 else null
+	var pump_shutter: Node3D = dock.doors[1] if dock.doors.size() > 1 else null
+	if warehouse_shutter == null or warehouse_shutter.opened:
 		tip = "Shoot a lamp with a click or F. Jump from the step to take the catwalk."
 	if x > 12.5:
 		tip = "Walk into the pump house shutter. Release movement to end the peek."
-	if dock.doors[1].opened:
+	if pump_shutter == null or pump_shutter.opened:
 		objective = "Raise the floodgate"
 		tip = "Shoot the recessed lamp. Let the Hound go to it, then jump to the winch."
 		if _at_winch():
@@ -109,7 +117,8 @@ func _process(_delta: float) -> void:
 		tip = "The floodgate is up. Head right to the quay."
 	var danger := ""
 	if x < dock.escape_gate.position.x - 1.0:
-		var watch := $Guards/PumpWatch if x >= dock.doors[1].position.x - 1.0 else $Guards/WarehouseWatch
+		var pump_boundary := to_local(pump_shutter.global_position).x - 1.0 if pump_shutter != null else 16.4
+		var watch := $Guards/PumpWatch if x >= pump_boundary else $Guards/WarehouseWatch
 		match watch.guard_state:
 			StealthGuard.GuardState.CHASE:
 				danger = "PURSUIT"
@@ -147,13 +156,13 @@ func _try_winch() -> void:
 	lever_pulled = true
 	dock.escape_gate.open()
 	dock.signal_gate_open()
-	_door_sound.position = dock.escape_gate.position
+	_door_sound.global_position = dock.escape_gate.global_position
 	_door_sound.play()
 
 
 func _at_winch() -> bool:
-	var feet := player.position - Vector3.UP * 0.47
-	return feet.distance_to(dock.winch.position) <= WINCH_REACH and player.is_on_floor()
+	var feet := player.global_position - Vector3.UP * 0.47
+	return feet.distance_to(dock.winch.global_position) <= WINCH_REACH and player.is_on_floor()
 
 
 func _aim_point(screen: Vector2) -> Vector3:
@@ -190,10 +199,10 @@ func _nearest_lamp() -> StaticBody3D:
 	var distance := SHOT_RANGE
 	var from := _shot_origin()
 	for lamp in dock.lamps:
-		var offset: Vector3 = lamp.position - from
+		var offset: Vector3 = lamp.global_position - from
 		if lamp.collision_layer == 0 or offset.x * player.facing < 0 or offset.length() >= distance:
 			continue
-		if _cast_shot(from, lamp.position).get("collider") == lamp:
+		if _cast_shot(from, lamp.global_position).get("collider") == lamp:
 			chosen = lamp
 			distance = offset.length()
 	return chosen
@@ -226,10 +235,11 @@ func _break_lamp(lamp: StaticBody3D) -> void:
 	lamp.collision_layer = 0
 	lamp.get_node("Light").hide()
 	lamp.get_node("Bulb").hide()
-	_glass_sound.position = lamp.position
+	_glass_sound.global_position = lamp.global_position
 	_glass_sound.play()
-	_on_noise(Vector3(lamp.position.x, 0.0, lamp.position.z), GLASS_RADIUS, "BROKEN GLASS")
-	_glass_feedback(lamp.position)
+	var impact := lamp.global_position
+	_on_noise(Vector3(impact.x, 0.0, impact.z), GLASS_RADIUS, "BROKEN GLASS")
+	_glass_feedback(impact)
 	_report("Lamp out. Glass draws the watch toward the impact.")
 
 

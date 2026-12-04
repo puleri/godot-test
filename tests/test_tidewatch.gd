@@ -101,7 +101,15 @@ func click_lamp(index: int) -> void:
 
 
 func run() -> void:
-	change_scene_to_file("res://Levels/Tidewatch.tscn")
+	var scene_path := "res://Levels/Tidewatch.tscn"
+	var editable := "--editable" in OS.get_cmdline_user_args()
+	if editable:
+		scene_path = "res://Levels/TidewatchEditable.tscn"
+	var error := change_scene_to_file(scene_path)
+	if error != OK:
+		push_error("Could not open Tidewatch: %s" % error_string(error))
+		quit(1)
+		return
 	await scene_changed
 	level = current_scene
 	player = level.player
@@ -182,4 +190,40 @@ func run() -> void:
 	await create_timer(0.2, true, false, true).timeout
 	unload_current_scene()
 	await tick(10)
+	if editable:
+		await check_authored_edits(scene_path)
 	quit(int(failed))
+
+
+func check_authored_edits(scene_path: String) -> void:
+	var scene := (load(scene_path) as PackedScene).instantiate()
+	var dock := scene.get_node("Drydock")
+	var step := dock.get_node("Service Step") as Node3D
+	step.position.y = 1.25
+	var lamp := dock.get_node("Warehouse West Lamp").duplicate() as StaticBody3D
+	lamp.position = Vector3(-2.5, 1.1, 0)
+	dock.add_child(lamp)
+	var shutter := dock.get_node("Warehouse Shutter").duplicate() as Node3D
+	shutter.position.x = -1.7
+	dock.add_child(shutter)
+	root.add_child(scene)
+	current_scene = scene
+	level = scene
+	player = level.player
+	# The route test already covers sound-triggered guard reactions. Leave the
+	# audio streams unloaded for this accelerated layout check.
+	level._door_sound.stream = null
+	level._glass_sound.stream = null
+	await tick(25)
+	var ground_ray := PhysicsRayQueryParameters3D.create(Vector3(3.45, 1.4, 0), Vector3(3.45, 0.8, 0), 1)
+	var hit := player.get_world_3d().direct_space_state.intersect_ray(ground_ray)
+	check(is_equal_approx(hit.get("position", Vector3.ZERO).y, 1.25), "moving a step also moves its collision")
+	await key(KEY_F)
+	await tick(24)
+	check(lamp.collision_layer == 0, "duplicating a lamp keeps it shootable")
+	Input.action_press("move_right")
+	await tick(100)
+	Input.action_release("move_right")
+	check(shutter.opened and player.position.x > shutter.position.x, "duplicating a shutter keeps it playable")
+	unload_current_scene()
+	await tick(10)

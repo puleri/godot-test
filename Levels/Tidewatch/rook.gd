@@ -4,6 +4,9 @@ extends "res://scripts/exchange_player.gd"
 const LeanDoor = preload("res://Levels/Tidewatch/door.gd")
 const SHUTTER_REACH := 0.38
 
+## Horizontal limits of the gameplay camera along the quay's X axis.
+@export var camera_x_limits := Vector2(-0.8, 35.5)
+
 var facing := 1.0
 var lean_door: LeanDoor
 var leaning: bool:
@@ -67,7 +70,8 @@ func _update_phase_camera() -> void:
 	if overview_camera == null:
 		return
 	var lead := facing * 2.9 if leaning else clampf(velocity.x * 0.25, -1.1, 1.1) + 0.8
-	var target := Vector3(clampf(position.x + lead, -0.8, 35.5), 1.67 + maxf(position.y - 0.5, 0) * 0.18, 0)
+	var camera_x := clampf(position.x + lead, camera_x_limits.x, camera_x_limits.y)
+	var target := Vector3(camera_x, 1.67 + maxf(position.y - 0.5, 0) * 0.18, 0)
 	_focus = _focus.lerp(target, 1.0 - exp(-6.5 * get_physics_process_delta_time()))
 	overview_camera.position = _focus + Vector3(0, 2.4, 14)
 	overview_camera.look_at(_focus)

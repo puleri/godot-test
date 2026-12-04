@@ -1,0 +1,3903 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Levels/Tidewatch/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/Player_v2.tscn" id="rook"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/rook.gd" id="player"]
+[ext_resource type="Script" path="res://scripts/stealth_exposure_sensor.gd" id="sensor"]
+[ext_resource type="PackedScene" path="res://Characters/Hound/hound_npc.tscn" id="hound"]
+[ext_resource type="Script" path="res://scripts/layered_stealth_guard.gd" id="guard"]
+[ext_resource type="PackedScene" path="res://scenes/BlockPrintLighting.tscn" id="print"]
+[ext_resource type="Shader" path="res://Materials/block_print_lighting.gdshader" id="print_shader"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/dock.gd" id="1_6w4bn"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/door.gd" id="2_2ud51"]
+[ext_resource type="PackedScene" path="res://Modules/Props/CargoBarrel.tscn" id="3_15kw4"]
+[ext_resource type="PackedScene" path="res://Mesh/Harboretum-Mesh/habor_archway.tscn" id="4_gquvc"]
+[ext_resource type="PackedScene" path="res://Mesh/Harboretum-Mesh/stone_railing.tscn" id="5_yxiag"]
+[ext_resource type="FontFile" path="res://UI/Fonts/ROOK-BLOCK.otf" id="6_ktwmg"]
+
+[sub_resource type="Environment" id="HarborNight"]
+background_mode = 1
+background_color = Color(0.28, 0.27, 0.25, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.68, 0.60, 1)
+ambient_light_energy = 0.063
+reflected_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="TidewatchPrint"]
+shader = ExtResource("print_shader")
+shader_parameter/preserve_black = true
+shader_parameter/middle_threshold = 0.124
+shader_parameter/middle_strength = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ox1m"]
+albedo_color = Color(0.3137255, 0.27058825, 0.21960784, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_48oqo"]
+size = Vector3(12.3, 4.64, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opf2e"]
+albedo_color = Color(0.31764707, 0.2901961, 0.24705882, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_6slvg"]
+size = Vector3(12.75, 0.29, 4.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xldtr"]
+size = Vector3(12.75, 0.14, 2.289738)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6y5g6"]
+size = Vector3(12.75, 0.14, 2.289738)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qujwx"]
+albedo_color = Color(0.39607844, 0.35686275, 0.29803923, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_dekeg"]
+size = Vector3(0.19, 4.56, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pfucl"]
+size = Vector3(0.19, 4.56, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_svmhw"]
+size = Vector3(0.19, 4.56, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hn2kw"]
+size = Vector3(0.19, 4.56, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s8obm"]
+albedo_color = Color(0.27058825, 0.25882354, 0.23921569, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_thr3i"]
+size = Vector3(0.42, 0.74, 0.067)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqrav"]
+shading_mode = 0
+albedo_color = Color(0.3372549, 0.3137255, 0.2901961, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l226e"]
+size = Vector3(0.33, 0.62, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blofy"]
+size = Vector3(0.42, 0.043, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_io4h0"]
+size = Vector3(0.42, 0.74, 0.067)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a6j37"]
+size = Vector3(0.33, 0.62, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m3dqs"]
+size = Vector3(0.42, 0.043, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yhr5r"]
+size = Vector3(0.42, 0.74, 0.067)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wmkk0"]
+size = Vector3(0.33, 0.62, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nyurk"]
+size = Vector3(0.42, 0.043, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4lk7o"]
+albedo_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_dxljc"]
+size = Vector3(12.3, 0.016, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ti7hj"]
+size = Vector3(12.3, 0.016, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oqfrb"]
+size = Vector3(12.3, 0.016, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rwwej"]
+size = Vector3(12.3, 0.016, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fsbd5"]
+size = Vector3(12.3, 0.016, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bcy0w"]
+size = Vector3(12.3, 0.016, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oxkfh"]
+size = Vector3(12.3, 0.016, 0.013)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_030wm"]
+shading_mode = 0
+albedo_color = Color(0.28627452, 0.27450982, 0.24705882, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8weyv"]
+size = Vector3(3.06, 1.1, 0.027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g0ncn"]
+size = Vector3(3.8300004, 1.1, 0.027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4fd84"]
+size = Vector3(3.6599998, 1.1, 0.027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xtp8o"]
+size = Vector3(2.34, 1.37, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kuoju"]
+size = Vector3(2.37, 0.045, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25r1l"]
+size = Vector3(2.34, 1.37, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vvqgb"]
+size = Vector3(2.37, 0.045, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dbvg8"]
+size = Vector3(2.34, 1.37, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5r1rh"]
+size = Vector3(2.37, 0.045, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4kqh6"]
+albedo_color = Color(0.39607844, 0.34901962, 0.2901961, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_xhi1o"]
+size = Vector3(14.7, 5.16, 0.37)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mlug2"]
+size = Vector3(15, 0.31, 3.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x1kkm"]
+size = Vector3(2.95, 2.2, 1.74)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6umgi"]
+size = Vector3(3.13, 0.14, 1.1310724)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aqwin"]
+size = Vector3(3.13, 0.14, 1.1310724)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p2mhw"]
+size = Vector3(0.36, 5.1, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qnudj"]
+size = Vector3(0.36, 5.1, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v5x4d"]
+size = Vector3(0.36, 5.1, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jubcb"]
+size = Vector3(0.51, 0.86, 0.067)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wti68"]
+size = Vector3(0.42, 0.74, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f4ds3"]
+size = Vector3(0.51, 0.043, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3p4p"]
+size = Vector3(0.51, 0.86, 0.067)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h3k7o"]
+size = Vector3(0.42, 0.74, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ap7tm"]
+size = Vector3(0.51, 0.043, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1pmax"]
+size = Vector3(0.51, 0.86, 0.067)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gdaut"]
+size = Vector3(0.42, 0.74, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s5sg8"]
+size = Vector3(0.51, 0.043, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y8qgf"]
+size = Vector3(0.51, 0.86, 0.067)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mw5wa"]
+size = Vector3(0.42, 0.74, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oybpj"]
+size = Vector3(0.51, 0.043, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qkbfx"]
+size = Vector3(0.51, 0.86, 0.067)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4hwa4"]
+size = Vector3(0.42, 0.74, 0.031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26px4"]
+size = Vector3(0.51, 0.043, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ahiys"]
+size = Vector3(14.7, 0.022, 0.023)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t6y1y"]
+size = Vector3(14.7, 0.022, 0.023)
+
+[sub_resource type="BoxMesh" id="BoxMesh_llpwo"]
+size = Vector3(14.7, 0.022, 0.023)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c71hm"]
+size = Vector3(14.7, 0.022, 0.023)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ect4s"]
+size = Vector3(14.7, 0.022, 0.023)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rs157"]
+size = Vector3(6.28, 1.16, 0.028)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ngm4"]
+shading_mode = 0
+albedo_color = Color(0.16078432, 0.14117648, 0.11764706, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j5qog"]
+size = Vector3(0.029, 0.62, 0.016)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yls34"]
+size = Vector3(0.029, 0.62, 0.016)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nj546"]
+size = Vector3(0.029, 0.62, 0.016)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w8ycg"]
+size = Vector3(0.029, 0.62, 0.016)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a2k70"]
+size = Vector3(0.17, 1.2900009, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tijgi"]
+size = Vector3(0.17, 2.1499999, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_06c2t"]
+size = Vector3(0.17, 1.8699989, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ci4b1"]
+size = Vector3(2.81, 1.51, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7p7i7"]
+size = Vector3(2.98, 0.07, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dxtb8"]
+size = Vector3(0.15, 1.55, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c7twj"]
+size = Vector3(0.15, 1.55, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmena"]
+shading_mode = 0
+albedo_color = Color(0.20392157, 0.1882353, 0.16470589, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n2ler"]
+size = Vector3(220, 0.28, 170)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3nym"]
+shading_mode = 0
+albedo_color = Color(0.11372549, 0.105882354, 0.09019608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryti5"]
+size = Vector3(0.6, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tg4ir"]
+size = Vector3(1.23, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shgro"]
+size = Vector3(1.86, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mgw5p"]
+size = Vector3(2.49, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ospwy"]
+size = Vector3(3.12, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dv0e"]
+size = Vector3(1.15, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3vl7l"]
+size = Vector3(1.78, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qso1d"]
+size = Vector3(2.41, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4e7of"]
+size = Vector3(3.04, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ux040"]
+size = Vector3(1.07, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yyym2"]
+size = Vector3(1.7, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nobaf"]
+size = Vector3(2.33, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mcq83"]
+size = Vector3(2.96, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_urxh7"]
+size = Vector3(0.99, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pl4oo"]
+size = Vector3(1.62, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rt2ss"]
+size = Vector3(2.25, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pj3xd"]
+size = Vector3(2.88, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xfc3y"]
+size = Vector3(0.91, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lljk2"]
+size = Vector3(1.54, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lf36e"]
+size = Vector3(2.17, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hsx17"]
+size = Vector3(2.8, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j7r18"]
+size = Vector3(0.83, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_baist"]
+size = Vector3(1.46, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34adj"]
+size = Vector3(2.09, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ulqsr"]
+size = Vector3(2.72, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ny0hc"]
+size = Vector3(0.75, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tlbu2"]
+size = Vector3(1.38, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_icoqd"]
+size = Vector3(2.01, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aua38"]
+size = Vector3(2.64, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xiug7"]
+size = Vector3(0.67, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5qwf4"]
+size = Vector3(1.3, 0.008, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4qo3a"]
+size = Vector3(1.93, 0.008, 0.028)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjbn0"]
+shading_mode = 0
+albedo_color = Color(0.09803922, 0.09411765, 0.08235294, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p2s4q"]
+size = Vector3(4.1, 0.8, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iuf4x"]
+size = Vector3(4.1, 1.99, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28cbu"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_it4fu"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w2gpa"]
+size = Vector3(4.1, 3.18, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wbxwt"]
+size = Vector3(4.1, 1.92, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uam81"]
+size = Vector3(4.1, 3.11, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i5we4"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qnare"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uc5xn"]
+size = Vector3(4.1, 1.85, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u4nj4"]
+size = Vector3(4.1, 3.04, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11l53"]
+size = Vector3(4.1, 1.78, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nl1re"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_krayq"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jrvfa"]
+size = Vector3(4.1, 2.97, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_owcwq"]
+size = Vector3(4.1, 1.71, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_umrp4"]
+size = Vector3(4.1, 2.9, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bk6nk"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t3w7s"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3yukb"]
+size = Vector3(4.1, 1.64, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8mgb"]
+size = Vector3(4.1, 2.83, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xo77e"]
+size = Vector3(4.1, 1.57, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qru4q"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_atuuf"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d6ari"]
+size = Vector3(4.1, 2.76, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_for6o"]
+size = Vector3(4.1, 1.5, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aqimy"]
+size = Vector3(4.1, 2.69, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iklc0"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fkbny"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bmdwb"]
+size = Vector3(4.1, 1.43, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x8t8s"]
+size = Vector3(4.1, 2.62, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oc0ql"]
+size = Vector3(4.1, 1.36, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8if32"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ggbfn"]
+size = Vector3(4.2, 0.14, 0.9541488)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8gao"]
+shading_mode = 0
+albedo_color = Color(0.047058824, 0.043137256, 0.03529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8clk1"]
+size = Vector3(5.5, 0.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0je76"]
+size = Vector3(0.16, 3.0700002, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_skuvr"]
+size = Vector3(0.115, 2.6, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_icfff"]
+size = Vector3(0.08, 1.512085, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r6el2"]
+size = Vector3(0.026, 1.4200001, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_00kt1"]
+size = Vector3(5.5, 0.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t0ou6"]
+size = Vector3(0.16, 3.0700002, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1cf70"]
+size = Vector3(0.115, 2.6000004, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d7yjd"]
+size = Vector3(0.08, 1.5120846, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5iugl"]
+size = Vector3(0.026, 1.4200001, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o45np"]
+size = Vector3(5.5, 0.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g6kdm"]
+size = Vector3(0.16, 3.0700002, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ep1o"]
+size = Vector3(0.115, 2.6000023, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_egsja"]
+size = Vector3(0.08, 1.5120853, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c00y4"]
+size = Vector3(0.026, 1.4200001, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cekhe"]
+size = Vector3(5.5, 0.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w1dgq"]
+size = Vector3(0.16, 3.0700002, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cmn6b"]
+size = Vector3(0.115, 2.6000023, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1wpee"]
+size = Vector3(0.08, 1.5120853, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y1uuw"]
+size = Vector3(0.026, 1.4200001, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vr4rb"]
+shading_mode = 0
+albedo_color = Color(0.79607844, 0.7647059, 0.6627451, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_h7cl2"]
+radius = 0.39
+height = 0.78
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mus33"]
+size = Vector3(46, 0.7, 4.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hjspw"]
+size = Vector3(46, 0.7, 4.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cibs"]
+albedo_color = Color(0.56078434, 0.5254902, 0.46666667, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_7qx44"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mb0jg"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s8kqj"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pomw3"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_82rxj"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h63lh"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dyqhu"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q2fkw"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b0j8u"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_csht7"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c616w"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vdytr"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_euxr3"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kqjhq"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aeov2"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eo4vy"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w7ayf"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r4a0m"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_joevq"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18q84"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1qpf8"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oy4bl"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_coc12"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eoji2"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3w146"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hqpvy"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yiv1p"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ddfo1"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cj0p8"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8v43"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s3khh"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xb6om"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21li0"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_slgvn"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m52yy"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dduoi"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k6dbe"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e7aov"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_om0mg"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dmba7"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sq8co"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k8edm"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4r3gy"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m821a"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7exs"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ibe8"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fhg6n"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jp7ex"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jos3o"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1jsxf"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8j0jh"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1uc7j"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytugm"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4fvdq"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tmbea"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6h4lx"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_42x37"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_03mtm"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lnsm1"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5nor7"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l8pol"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o6vkv"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jx7uf"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uuaxm"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_002w5"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l5jsx"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uka1r"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sqpe5"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x0b5u"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ky7qo"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ecin6"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jj32r"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_akvw0"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sqkfp"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u81iq"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rlw8b"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bmoyh"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gcruc"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8xvsq"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n1h2k"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25dxf"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dia0r"]
+size = Vector3(1.555, 0.012, 3.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uso0x"]
+size = Vector3(1.555, 0.012, 1.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q7ykk"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_npw5b"]
+size = Vector3(1.555, 0.012, 2.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33q2e"]
+size = Vector3(1.555, 0.012, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3n3bf"]
+size = Vector3(1.53, 0.28, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kyjkj"]
+size = Vector3(46, 0.16, 0.11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ivswa"]
+size = Vector3(0.35, 5, 3.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3q77m"]
+size = Vector3(0.35, 5, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_318bq"]
+size = Vector3(0.35, 5, 3.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m4sip"]
+size = Vector3(0.35, 5, 3.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7p1t"]
+size = Vector3(0.55, 2.26, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4giem"]
+size = Vector3(0.045, 2.22, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtkww"]
+size = Vector3(0.25, 2.26, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u487v"]
+size = Vector3(0.045, 2.22, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_urgnx"]
+size = Vector3(0.69, 0.25, 3.17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sl86h"]
+size = Vector3(0.38, 2.12, 2.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cnhep"]
+size = Vector3(0.38, 2.12, 2.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uo4na"]
+size = Vector3(0.24, 2.06, 2.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kptlk"]
+size = Vector3(0.24, 2.35, 2.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4fyyk"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3emne"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ufke7"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0rxrv"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dxflq"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onrfm"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wt1xj"]
+size = Vector3(0.16, 0.07, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7bkoh"]
+size = Vector3(0.55, 2.26, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lq78c"]
+size = Vector3(0.045, 2.22, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2sru8"]
+size = Vector3(0.25, 2.26, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h72nh"]
+size = Vector3(0.045, 2.22, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5w0bv"]
+size = Vector3(0.69, 0.25, 3.17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1jokh"]
+size = Vector3(0.38, 2.12, 2.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8hc21"]
+size = Vector3(0.38, 2.12, 2.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ecacx"]
+size = Vector3(0.24, 2.06, 2.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynw8b"]
+size = Vector3(0.24, 2.35, 2.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xuk2g"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w0eda"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blyu8"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lyk7l"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dcmh6"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1qp4m"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5p3p3"]
+size = Vector3(0.16, 0.07, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p2m5m"]
+size = Vector3(0.55, 2.26, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l8qvj"]
+size = Vector3(0.045, 2.22, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l1knk"]
+size = Vector3(0.25, 2.26, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gwkse"]
+size = Vector3(0.045, 2.22, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fq0sb"]
+size = Vector3(0.69, 0.25, 3.17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7pu8b"]
+size = Vector3(0.38, 2.12, 2.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qjug8"]
+size = Vector3(0.38, 2.12, 2.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f7ws3"]
+size = Vector3(0.24, 2.06, 2.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tcefk"]
+size = Vector3(0.24, 2.35, 2.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_argb4"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mddw2"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p7nuh"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5jngv"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1yexn"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vprei"]
+size = Vector3(0.26, 0.027, 2.93)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kvjjv"]
+size = Vector3(0.35, 2.02, 0.055)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gv1iq"]
+shading_mode = 0
+albedo_color = Color(0.9019608, 0.8117647, 0.6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hktdm"]
+size = Vector3(0.45, 0.09, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j04eu"]
+size = Vector3(1.45, 0.16, 2.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1vavv"]
+size = Vector3(1.45, 0.16, 2.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ltw5t"]
+albedo_color = Color(0.6431373, 0.6, 0.5176471, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="BoxMesh_5cmvv"]
+size = Vector3(0.3485, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gfyqa"]
+size = Vector3(0.3485, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fdgxt"]
+size = Vector3(0.3485, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7xkg8"]
+size = Vector3(0.3485, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sy5ah"]
+size = Vector3(1.45, 0.21, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grikj"]
+size = Vector3(1.45, 0.065, 0.018)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ak5r5"]
+size = Vector3(1.45, 0.075, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pn7u5"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8qeyc"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_302mx"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kaw7w"]
+size = Vector3(0.14, 0.68, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_elqmp"]
+size = Vector3(0.13, 0.55757207, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5h2id"]
+size = Vector3(0.14, 0.68, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bqc7o"]
+size = Vector3(0.13, 0.5575719, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_677e0"]
+size = Vector3(7.4, 0.16, 2.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c38y4"]
+size = Vector3(7.4, 0.16, 2.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t41dk"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6twjk"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jisn3"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lj68q"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5smlr"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1wiak"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7exu6"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1fti2"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dntqr"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_srvbo"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_reyxv"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fndba"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wuude"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3rpty"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hv4r0"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fmv4y"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e2mvf"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_odgp1"]
+size = Vector3(0.39711112, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ofywk"]
+size = Vector3(7.4, 0.21, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7yxpm"]
+size = Vector3(7.4, 0.065, 0.018)
+
+[sub_resource type="BoxMesh" id="BoxMesh_85m2l"]
+size = Vector3(7.4, 0.075, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gevsd"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m8c7x"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l8kvp"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vo8nu"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4kffe"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njxs1"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_js8j0"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vbuwc"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryulr"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cepri"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s1wft"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xhp7i"]
+size = Vector3(0.14, 1.82, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8lku"]
+size = Vector3(0.13, 1.3494599, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fgc20"]
+size = Vector3(0.14, 1.82, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s2sb6"]
+size = Vector3(0.13, 1.3494596, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xgefv"]
+size = Vector3(4.2, 0.16, 2.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2waj5"]
+size = Vector3(4.2, 0.16, 2.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0rxq2"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_niojk"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l5c2c"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ecr3k"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rxd66"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0julx"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0vacq"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rc41k"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qrfph"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_awfft"]
+size = Vector3(0.406, 0.043, 2.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hhw00"]
+size = Vector3(4.2, 0.21, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ye6l"]
+size = Vector3(4.2, 0.065, 0.018)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uj2ux"]
+size = Vector3(4.2, 0.075, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f18oh"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njsvb"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h8ako"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_athly"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kenv3"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hsxs8"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_188l3"]
+size = Vector3(0.065, 0.55, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tb80x"]
+size = Vector3(0.14, 1.04, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4b8xf"]
+size = Vector3(0.13, 0.9758397, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vxem0"]
+size = Vector3(0.14, 1.04, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l4ms1"]
+size = Vector3(0.13, 0.9758412, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bm8mj"]
+size = Vector3(0.52, 0.45, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pdyye"]
+shading_mode = 0
+albedo_color = Color(0.94509804, 0.9019608, 0.8, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5lme4"]
+size = Vector3(0.33, 0.28, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dy5kw"]
+size = Vector3(0.49, 0.1, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mg4s2"]
+size = Vector3(0.38, 0.052, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1u1e"]
+shading_mode = 0
+albedo_color = Color(0.27058825, 0.25882354, 0.23921569, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a2qpl"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6qkac"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2itfq"]
+size = Vector3(0.06, 0.97, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t50tt"]
+size = Vector3(0.52, 0.45, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fcgd6"]
+size = Vector3(0.33, 0.28, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mdmqw"]
+size = Vector3(0.49, 0.1, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6xfl1"]
+size = Vector3(0.38, 0.052, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gcx8s"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_la776"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r1k06"]
+size = Vector3(0.06, 1.45, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ujjqo"]
+size = Vector3(0.52, 0.45, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a2ojr"]
+size = Vector3(0.33, 0.28, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6yqbi"]
+size = Vector3(0.49, 0.1, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c5l5x"]
+size = Vector3(0.38, 0.052, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_684bx"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lxqwy"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e82hp"]
+size = Vector3(0.06, 1.57, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_50yo1"]
+size = Vector3(0.52, 0.45, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x0a55"]
+size = Vector3(0.33, 0.28, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uruyj"]
+size = Vector3(0.49, 0.1, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jq4d6"]
+size = Vector3(0.38, 0.052, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_117fe"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a5654"]
+size = Vector3(0.031, 0.34, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2egl4"]
+size = Vector3(0.06, 1.02, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e4bhq"]
+size = Vector3(1.2, 0.31, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_85g8r"]
+size = Vector3(1.8, 0.31, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p0i81"]
+size = Vector3(1.16, 0.31, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xd6gd"]
+size = Vector3(1.5, 0.31, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dxe1i"]
+size = Vector3(1.16, 0.31, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_du3vi"]
+size = Vector3(0.72, 0.76, 0.52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_csy45"]
+size = Vector3(0.94, 0.22, 0.53)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ml3x1"]
+inner_radius = 0.23
+outer_radius = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_3jjwe"]
+size = Vector3(0.046, 0.27, 0.046)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q55kx"]
+size = Vector3(0.046, 0.27, 0.046)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s41h3"]
+size = Vector3(0.046, 0.27, 0.046)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h0qko"]
+size = Vector3(0.067, 0.075, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n2ye2"]
+size = Vector3(0.093, 0.32, 0.086)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p6g85"]
+size = Vector3(0.095, 0.46, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ky53i"]
+shading_mode = 0
+albedo_color = Color(0.7137255, 0.5058824, 0.3372549, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gphnp"]
+size = Vector3(0.065, 0.28, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5aq1"]
+size = Vector3(0.038, 0.16, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yeygl"]
+size = Vector3(0.04, 0.17, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nq0mk"]
+size = Vector3(0.15, 0.017, 0.03)
+
+[sub_resource type="NavigationMesh" id="WarehouseNav"]
+vertices = PackedVector3Array(-5.95, 0, -0.65, 5.95, 0, -0.65, 5.95, 0, 0.65, -5.95, 0, 0.65)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[sub_resource type="NavigationMesh" id="PumpNav"]
+vertices = PackedVector3Array(-2.9, 0, -2.22, 2.9, 0, -2.22, 2.9, 0, 0.65, -2.9, 0, 0.65)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="TidewatchEditable" type="Node3D" node_paths=PackedStringArray("authored_dock", "escape_marker")]
+script = ExtResource("level")
+authored_dock = NodePath("Drydock")
+escape_marker = NodePath("Escape Line")
+
+[node name="HarborNight" type="WorldEnvironment" parent="."]
+environment = SubResource("HarborNight")
+
+[node name="MoonFill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.698132, -0.418879, -0.174533)
+light_color = Color(0.82, 0.78, 0.72, 1)
+light_energy = 0.115
+
+[node name="BlockPrintLighting" parent="." instance=ExtResource("print")]
+
+[node name="WorldGrade" parent="BlockPrintLighting" index="0"]
+material = SubResource("TidewatchPrint")
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+size = 6.7
+near = 0.1
+far = 120.0
+
+[node name="Player" parent="." instance=ExtResource("rook")]
+position = Vector3(-4, 0.49, 0)
+collision_layer = 4
+floor_snap_length = 0.18
+script = ExtResource("player")
+overview_camera_path = NodePath("../Camera")
+
+[node name="ExposureSensor" type="Node3D" parent="Player"]
+script = ExtResource("sensor")
+
+[node name="Routes" type="Node3D" parent="."]
+
+[node name="Warehouse" type="Node3D" parent="Routes"]
+
+[node name="West" type="Marker3D" parent="Routes/Warehouse"]
+position = Vector3(7.1, 0, 0)
+
+[node name="East" type="Marker3D" parent="Routes/Warehouse"]
+position = Vector3(11.3, 0, 0)
+
+[node name="PumpHouse" type="Node3D" parent="Routes"]
+
+[node name="West" type="Marker3D" parent="Routes/PumpHouse"]
+position = Vector3(20.25, 0, 0)
+
+[node name="East" type="Marker3D" parent="Routes/PumpHouse"]
+position = Vector3(23.7, 0, 0)
+
+[node name="Guards" type="Node3D" parent="."]
+
+[node name="WarehouseWatch" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(11.3, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("guard")
+player_path = NodePath("../../Player")
+route_path = NodePath("../../Routes/Warehouse")
+has_lamp = false
+show_vision = false
+sight_range = 7.5
+navigation_height_offset = 0.0
+
+[node name="PumpWatch" parent="Guards" instance=ExtResource("hound")]
+position = Vector3(23.7, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("guard")
+player_path = NodePath("../../Player")
+route_path = NodePath("../../Routes/PumpHouse")
+has_lamp = false
+show_vision = false
+sight_range = 8.5
+navigation_height_offset = 0.0
+
+[node name="Drydock" type="Node3D" parent="." unique_id=1967986654 node_paths=PackedStringArray("doors", "escape_gate", "winch", "beacon", "slingshot", "_wheel", "_indicator")]
+script = ExtResource("1_6w4bn")
+doors = [NodePath("Warehouse Shutter"), NodePath("Pump House Shutter")]
+escape_gate = NodePath("Floodgate")
+winch = NodePath("Winch")
+beacon = NodePath("Winch/Gate Indicator/Beacon")
+slingshot = NodePath("Slingshot Effect")
+_wheel = NodePath("Winch/Wheel")
+_indicator = NodePath("Winch/Gate Indicator")
+
+[node name="Warehouse" type="Node3D" parent="Drydock" unique_id=332430041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0, -2.64)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1094170652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31, 0)
+material_override = SubResource("StandardMaterial3D_8ox1m")
+mesh = SubResource("BoxMesh_48oqo")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=942692100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 1.8900001)
+material_override = SubResource("StandardMaterial3D_opf2e")
+mesh = SubResource("BoxMesh_6slvg")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=345454177]
+transform = Transform3D(1, 0, 0, 0, 0.89529896, 0.4454658, 0, -0.4454658, 0.89529896, 0, 5.35, 0.8650001)
+material_override = SubResource("StandardMaterial3D_opf2e")
+mesh = SubResource("BoxMesh_xldtr")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=424143350]
+transform = Transform3D(1, 0, 0, 0, 0.89529896, -0.4454658, 0, 0.4454658, 0.89529896, 0, 5.35, 2.9150002)
+material_override = SubResource("StandardMaterial3D_opf2e")
+mesh = SubResource("BoxMesh_6y5g6")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1536033648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 2.28, 0.21000004)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_dekeg")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1142744516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.33, 2.28, 0.21000004)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_pfucl")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1299276502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8499999, 2.28, 0.21000004)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_svmhw")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1419981503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7000003, 2.28, 0.21000004)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_hn2kw")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1024566559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9099998, 3.67, 0.22000003)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_thr3i")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1093702798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9099998, 3.67, 0.26)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_l226e")
+
+[node name="MeshInstance 11" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=703601788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9099998, 3.61, 0.29300022)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_blofy")
+
+[node name="MeshInstance 12" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1497789909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9000001, 3.67, 0.22000003)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_io4h0")
+
+[node name="MeshInstance 13" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1172044157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9000001, 3.67, 0.26)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_a6j37")
+
+[node name="MeshInstance 14" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1686917837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9000001, 3.61, 0.29300022)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_m3dqs")
+
+[node name="MeshInstance 15" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1716591902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.31, 3.67, 0.22000003)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_yhr5r")
+
+[node name="MeshInstance 16" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=112798004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.31, 3.67, 0.26)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_wmkk0")
+
+[node name="MeshInstance 17" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1020402362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.31, 3.61, 0.29300022)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_nyurk")
+
+[node name="MeshInstance 18" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=468804731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.18300009)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_dxljc")
+
+[node name="MeshInstance 19" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1990873782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.18300009)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_ti7hj")
+
+[node name="MeshInstance 20" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1014985132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26, 0.18300009)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_oqfrb")
+
+[node name="MeshInstance 21" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1730248873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27, 0.18300009)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_rwwej")
+
+[node name="MeshInstance 22" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1126121412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.67, 0.18300009)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_fsbd5")
+
+[node name="MeshInstance 23" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=679950972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.07, 0.18300009)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_bcy0w")
+
+[node name="MeshInstance 24" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1043209474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.13, 0.18300009)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_oxkfh")
+
+[node name="MeshInstance 25" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=2091699518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8999999, 0.55, 0.19200015)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_8weyv")
+
+[node name="MeshInstance 26" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=231652922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21499968, 0.55, 0.19200015)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_g0ncn")
+
+[node name="MeshInstance 27" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=208363238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8200002, 0.55, 0.19200015)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_4fd84")
+
+[node name="MeshInstance 28" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1089750740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5699997, 2.61, 0.19200015)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_xtp8o")
+
+[node name="MeshInstance 29" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1552408061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5699997, 2.18, 0.21399999)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_kuoju")
+
+[node name="MeshInstance 30" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=42336518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9100003, 2.61, 0.19200015)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_25r1l")
+
+[node name="MeshInstance 31" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=650409680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9100003, 2.18, 0.21399999)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_vvqgb")
+
+[node name="MeshInstance 32" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=778754754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.39, 2.61, 0.19200015)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_dbvg8")
+
+[node name="MeshInstance 33" type="MeshInstance3D" parent="Drydock/Warehouse" unique_id=1403727908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.39, 2.18, 0.21399999)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_5r1rh")
+
+[node name="Pump House" type="Node3D" parent="Drydock" unique_id=953981964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.45, 0, -2.69)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=952192324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.58, 0)
+material_override = SubResource("StandardMaterial3D_4kqh6")
+mesh = SubResource("BoxMesh_xhi1o")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=203449396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.11, 1.73)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_mlug2")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1261618898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3500004, 6.22, 0.26)
+material_override = SubResource("StandardMaterial3D_4kqh6")
+mesh = SubResource("BoxMesh_x1kkm")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=955610546]
+transform = Transform3D(1, 0, 0, 0, 0.85317254, 0.52162886, 0, -0.52162886, 0.85317254, -2.3500004, 7.585, -0.22249985)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_6umgi")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1193515960]
+transform = Transform3D(1, 0, 0, 0, 0.85317254, -0.52162886, 0, 0.52162886, 0.85317254, -2.3500004, 7.585, 0.74250007)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_aqwin")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=781170352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.67, 2.56, 0.26999998)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_p2mhw")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1583782178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19999886, 2.56, 0.26999998)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_qnudj")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1069111841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0099983, 2.56, 0.26999998)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_v5x4d")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1437952304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.620001, 3.92, 0.26999998)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_jubcb")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=2070066853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.620001, 3.92, 0.30999994)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_wti68")
+
+[node name="MeshInstance 11" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1379905550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.620001, 3.86, 0.34300017)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_f4ds3")
+
+[node name="MeshInstance 12" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=419126348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7700005, 3.92, 0.26999998)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_o3p4p")
+
+[node name="MeshInstance 13" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=223857586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7700005, 3.92, 0.30999994)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_h3k7o")
+
+[node name="MeshInstance 14" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=884028562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7700005, 3.86, 0.34300017)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_ap7tm")
+
+[node name="MeshInstance 15" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1772990780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.92, 0.26999998)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_1pmax")
+
+[node name="MeshInstance 16" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1383301979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.92, 0.30999994)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_gdaut")
+
+[node name="MeshInstance 17" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=553407702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.86, 0.34300017)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_s5sg8")
+
+[node name="MeshInstance 18" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1961332997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62000084, 3.92, 0.26999998)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_y8qgf")
+
+[node name="MeshInstance 19" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=991081375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62000084, 3.92, 0.30999994)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_mw5wa")
+
+[node name="MeshInstance 20" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=791870433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62000084, 3.86, 0.34300017)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_oybpj")
+
+[node name="MeshInstance 21" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1897852230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.92, 0.26999998)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_qkbfx")
+
+[node name="MeshInstance 22" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1509772604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.92, 0.30999994)
+material_override = SubResource("StandardMaterial3D_uqrav")
+mesh = SubResource("BoxMesh_4hwa4")
+
+[node name="MeshInstance 23" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1691229304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.86, 0.34300017)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_26px4")
+
+[node name="MeshInstance 24" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1466531773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0.19500017)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_ahiys")
+
+[node name="MeshInstance 25" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1545781093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89, 0.19500017)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_t6y1y")
+
+[node name="MeshInstance 26" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1710119379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0.19500017)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_llpwo")
+
+[node name="MeshInstance 27" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=977509781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.38, 0.19500017)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_c71hm")
+
+[node name="MeshInstance 28" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1075486154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.46, 0.19500017)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_ect4s")
+
+[node name="MeshInstance 29" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1454034221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8500004, 0.58, 0.20500016)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_rs157")
+
+[node name="MeshInstance 30" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=573518176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4300003, 0.31, 0.22600007)
+material_override = SubResource("StandardMaterial3D_5ngm4")
+mesh = SubResource("BoxMesh_j5qog")
+
+[node name="MeshInstance 31" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1426506532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0300007, 0.31, 0.22600007)
+material_override = SubResource("StandardMaterial3D_5ngm4")
+mesh = SubResource("BoxMesh_yls34")
+
+[node name="MeshInstance 32" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1388829653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1900005, 0.31, 0.22600007)
+material_override = SubResource("StandardMaterial3D_5ngm4")
+mesh = SubResource("BoxMesh_nj546")
+
+[node name="MeshInstance 33" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=23862034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8200016, 0.31, 0.22600007)
+material_override = SubResource("StandardMaterial3D_5ngm4")
+mesh = SubResource("BoxMesh_w8ycg")
+
+[node name="MeshInstance 34" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=495669785]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.6650009, 2.66, 0.30999994)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_a2k70")
+
+[node name="MeshInstance 35" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=607948283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020000458, 3.7350001, 0.30999994)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_tijgi")
+
+[node name="MeshInstance 36" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=295292365]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.914999, 4.81, 0.30999994)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_06c2t")
+
+[node name="MeshInstance 37" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1754840262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.58, 1.86, 0.22099996)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_ci4b1")
+
+[node name="MeshInstance 38" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=123990174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.58, 2.63, 0.23699999)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_7p7i7")
+
+[node name="MeshInstance 39" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1601308200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1299992, 1.86, 0.24000001)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_dxtb8")
+
+[node name="MeshInstance 40" type="MeshInstance3D" parent="Drydock/Pump House" unique_id=1658918080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.029999, 1.86, 0.24000001)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_c7twj")
+
+[node name="Harbor Backdrop" type="Node3D" parent="Drydock" unique_id=1558257330]
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=955945741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -0.94, -29)
+material_override = SubResource("StandardMaterial3D_hmena")
+mesh = SubResource("BoxMesh_n2ler")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1435707584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -0.797, -18)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_ryti5")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=285730785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, -0.797, -14.87)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_tg4ir")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=132943976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.58, -0.797, -11.74)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_shgro")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=443646212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.37, -0.797, -8.61)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_mgw5p")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=670871111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.16, -0.797, -5.48)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_ospwy")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1985018755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.05, -0.797, -2.35)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_7dv0e")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=199670758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.74, -0.797, 0.78)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_3vl7l")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=112919657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.53, -0.797, 3.91)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_qso1d")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=347388983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.32, -0.797, -15.96)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_4e7of")
+
+[node name="MeshInstance 11" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=742971757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.11, -0.797, -12.83)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_ux040")
+
+[node name="MeshInstance 12" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=522704741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, -0.797, -9.7)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_yyym2")
+
+[node name="MeshInstance 13" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=806496653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.69, -0.797, -6.57)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_nobaf")
+
+[node name="MeshInstance 14" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=805221508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.48, -0.797, -3.44)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_mcq83")
+
+[node name="MeshInstance 15" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=250110482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.27, -0.797, -0.31)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_urxh7")
+
+[node name="MeshInstance 16" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1815792888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.06, -0.797, 2.82)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_pl4oo")
+
+[node name="MeshInstance 17" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1680738496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, -0.797, -17.05)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_rt2ss")
+
+[node name="MeshInstance 18" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=456204414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.64, -0.797, -13.92)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_pj3xd")
+
+[node name="MeshInstance 19" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=942199889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.43, -0.797, -10.79)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_xfc3y")
+
+[node name="MeshInstance 20" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1572406669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.22, -0.797, -7.66)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_lljk2")
+
+[node name="MeshInstance 21" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=352395703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.99, -0.797, -4.53)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_lf36e")
+
+[node name="MeshInstance 22" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=456263070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.797, -1.4)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_hsx17")
+
+[node name="MeshInstance 23" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1131579959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.59, -0.797, 1.73)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_j7r18")
+
+[node name="MeshInstance 24" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=396894819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.38, -0.797, 4.86)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_baist")
+
+[node name="MeshInstance 25" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1284767184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.17, -0.797, -15.01)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_34adj")
+
+[node name="MeshInstance 26" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=426582144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.04, -0.797, -11.88)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_ulqsr")
+
+[node name="MeshInstance 27" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=201247987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, -0.797, -8.75)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_ny0hc")
+
+[node name="MeshInstance 28" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=2139814080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.54, -0.797, -5.62)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_tlbu2")
+
+[node name="MeshInstance 29" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=121287657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.33, -0.797, -2.49)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_icoqd")
+
+[node name="MeshInstance 30" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1233989691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.12, -0.797, 0.64)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_aua38")
+
+[node name="MeshInstance 31" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1024011633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.09, -0.797, 3.77)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_xiug7")
+
+[node name="MeshInstance 32" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=475444914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, -0.797, -16.1)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_5qwf4")
+
+[node name="MeshInstance 33" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=197476491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.49, -0.797, -12.97)
+material_override = SubResource("StandardMaterial3D_w3nym")
+mesh = SubResource("BoxMesh_4qo3a")
+
+[node name="MeshInstance 34" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=213260604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, -0.47, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_p2s4q")
+
+[node name="MeshInstance 35" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=298671962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0.125, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_iuf4x")
+
+[node name="MeshInstance 36" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=2129905726]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, 0.5449884, 0, -0.5449884, 0.8384436, -19.2, 1.38, -17.9)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_28cbu")
+
+[node name="MeshInstance 37" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=426162303]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, -0.5449884, 0, 0.5449884, 0.8384436, -19.2, 1.38, -17.1)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_it4fu")
+
+[node name="MeshInstance 38" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1668885310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 0.72, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_w2gpa")
+
+[node name="MeshInstance 39" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=711181354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0.09, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_wbxwt")
+
+[node name="MeshInstance 40" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=526480408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 0.685, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_uam81")
+
+[node name="MeshInstance 41" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1725834079]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, 0.5449884, 0, -0.5449884, 0.8384436, -7.8, 2.5, -17.9)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_i5we4")
+
+[node name="MeshInstance 42" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1132162268]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, -0.5449884, 0, 0.5449884, 0.8384436, -7.8, 2.5, -17.1)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_qnare")
+
+[node name="MeshInstance 43" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1474853570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.055, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_uc5xn")
+
+[node name="MeshInstance 44" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1783577128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.65, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_u4nj4")
+
+[node name="MeshInstance 45" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=828502077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.02, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_11l53")
+
+[node name="MeshInstance 46" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1753318346]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, 0.5449884, 0, -0.5449884, 0.8384436, 3.6, 1.17, -17.9)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_nl1re")
+
+[node name="MeshInstance 47" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=370144360]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, -0.5449884, 0, 0.5449884, 0.8384436, 3.6, 1.17, -17.1)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_krayq")
+
+[node name="MeshInstance 48" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=828976329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0.615, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_jrvfa")
+
+[node name="MeshInstance 49" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1095260404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, -0.015, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_owcwq")
+
+[node name="MeshInstance 50" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=955196111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.58, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_umrp4")
+
+[node name="MeshInstance 51" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=673594244]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, 0.5449884, 0, -0.5449884, 0.8384436, 15, 2.29, -17.9)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_bk6nk")
+
+[node name="MeshInstance 52" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=521209008]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, -0.5449884, 0, 0.5449884, 0.8384436, 15, 2.29, -17.1)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_t3w7s")
+
+[node name="MeshInstance 53" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=635857250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, -0.05, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_3yukb")
+
+[node name="MeshInstance 54" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=299808993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 0.545, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_u8mgb")
+
+[node name="MeshInstance 55" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1602616893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4, -0.085, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_xo77e")
+
+[node name="MeshInstance 56" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1923830473]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, 0.5449884, 0, -0.5449884, 0.8384436, 26.4, 0.96, -17.9)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_qru4q")
+
+[node name="MeshInstance 57" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=581082230]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, -0.5449884, 0, 0.5449884, 0.8384436, 26.4, 0.96, -17.1)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_atuuf")
+
+[node name="MeshInstance 58" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=20402077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.2, 0.51, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_d6ari")
+
+[node name="MeshInstance 59" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=521536301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -0.12, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_for6o")
+
+[node name="MeshInstance 60" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=977795514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8, 0.475, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_aqimy")
+
+[node name="MeshInstance 61" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1908109099]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, 0.5449884, 0, -0.5449884, 0.8384436, 37.8, 2.08, -17.9)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_iklc0")
+
+[node name="MeshInstance 62" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=934394336]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, -0.5449884, 0, 0.5449884, 0.8384436, 37.8, 2.08, -17.1)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_fkbny")
+
+[node name="MeshInstance 63" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=881273421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.6, -0.155, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_bmdwb")
+
+[node name="MeshInstance 64" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1133495085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.4, 0.44, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_x8t8s")
+
+[node name="MeshInstance 65" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1023549357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.2, -0.19, -17.5)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_oc0ql")
+
+[node name="MeshInstance 66" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=167412877]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, 0.5449884, 0, -0.5449884, 0.8384436, 49.2, 0.75, -17.9)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_8if32")
+
+[node name="MeshInstance 67" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=172166243]
+transform = Transform3D(1, 0, 0, 0, 0.8384436, -0.5449884, 0, 0.5449884, 0.8384436, 49.2, 0.75, -17.1)
+material_override = SubResource("StandardMaterial3D_hjbn0")
+mesh = SubResource("BoxMesh_ggbfn")
+
+[node name="MeshInstance 68" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=910190432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.48, -11.9)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_8clk1")
+
+[node name="MeshInstance 69" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=291771121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 1.135, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_0je76")
+
+[node name="MeshInstance 70" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=758585683]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -5.6000004, 2.67, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_skuvr")
+
+[node name="MeshInstance 71" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1434105196]
+transform = Transform3D(0.6084315, 0.7936064, 0, -0.7936064, 0.6084315, 0, 0, 0, 1, -6.3, 2.21, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_icfff")
+
+[node name="MeshInstance 72" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=108134734]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -4.59, 1.96, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_r6el2")
+
+[node name="MeshInstance 73" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=701134686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, -0.48, -11.9)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_00kt1")
+
+[node name="MeshInstance 74" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1200080686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.135, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_t0ou6")
+
+[node name="MeshInstance 75" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1317692900]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 14.8, 2.67, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_1cf70")
+
+[node name="MeshInstance 76" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=502291886]
+transform = Transform3D(0.60843164, 0.7936063, 0, -0.7936063, 0.60843164, 0, 0, 0, 1, 14.1, 2.21, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_d7yjd")
+
+[node name="MeshInstance 77" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=52062564]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 15.81, 1.96, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_5iugl")
+
+[node name="MeshInstance 78" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1518051682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.7, -0.48, -11.9)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_o45np")
+
+[node name="MeshInstance 79" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=869494255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.8, 1.135, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_g6kdm")
+
+[node name="MeshInstance 80" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1334439783]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 36.1, 2.67, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_1ep1o")
+
+[node name="MeshInstance 81" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=663303360]
+transform = Transform3D(0.60843134, 0.7936065, 0, -0.7936065, 0.60843134, 0, 0, 0, 1, 35.4, 2.21, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_egsja")
+
+[node name="MeshInstance 82" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=716998701]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 37.11, 1.96, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_c00y4")
+
+[node name="MeshInstance 83" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1168525485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, -0.48, -11.9)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_cekhe")
+
+[node name="MeshInstance 84" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=657469500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.1, 1.135, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_w1dgq")
+
+[node name="MeshInstance 85" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1993739894]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 49.4, 2.67, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_cmn6b")
+
+[node name="MeshInstance 86" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=1094114158]
+transform = Transform3D(0.60843134, 0.7936065, 0, -0.7936065, 0.60843134, 0, 0, 0, 1, 48.699997, 2.21, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_1wpee")
+
+[node name="MeshInstance 87" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=549768128]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 50.41, 1.96, -11.8)
+material_override = SubResource("StandardMaterial3D_f8gao")
+mesh = SubResource("BoxMesh_y1uuw")
+
+[node name="MeshInstance 88" type="MeshInstance3D" parent="Drydock/Harbor Backdrop" unique_id=355240719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 1.83, -19)
+material_override = SubResource("StandardMaterial3D_vr4rb")
+mesh = SubResource("SphereMesh_h7cl2")
+
+[node name="Quay Deck" type="Node3D" parent="Drydock" unique_id=781799451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+metadata/_edit_group_ = true
+
+[node name="Solid Deck" type="StaticBody3D" parent="Drydock/Quay Deck" unique_id=154313399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, -0.35)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Quay Deck/Solid Deck" unique_id=200696621]
+shape = SubResource("BoxShape3D_mus33")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/Quay Deck/Solid Deck" unique_id=1542534625]
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_hjspw")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=410376579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_7qx44")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=357147861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_mb0jg")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1242306477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_s8kqj")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1822057707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.619999, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_pomw3")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=554395696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.619999, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_82rxj")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1194742924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.880001, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_h63lh")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=108994450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.04, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_dyqhu")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1258587500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.04, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_q2fkw")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1913524335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.04, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_b0j8u")
+
+[node name="MeshInstance 11" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1170216810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.46, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_csht7")
+
+[node name="MeshInstance 12" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1990367098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.46, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_c616w")
+
+[node name="MeshInstance 13" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1549393104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.72, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_vdytr")
+
+[node name="MeshInstance 14" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=2035194037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.88, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_euxr3")
+
+[node name="MeshInstance 15" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=452721731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.88, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_kqjhq")
+
+[node name="MeshInstance 16" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=689315478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.88, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_aeov2")
+
+[node name="MeshInstance 17" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=585832252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_eo4vy")
+
+[node name="MeshInstance 18" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=599859725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_w7ayf")
+
+[node name="MeshInstance 19" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=284760854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.559999, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_r4a0m")
+
+[node name="MeshInstance 20" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1110083208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.72, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_joevq")
+
+[node name="MeshInstance 21" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1930959361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.72, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_18q84")
+
+[node name="MeshInstance 22" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1362140492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.72, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_1qpf8")
+
+[node name="MeshInstance 23" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=348961414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.139999, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_oy4bl")
+
+[node name="MeshInstance 24" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1118482756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.139999, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_coc12")
+
+[node name="MeshInstance 25" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=185887677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_eoji2")
+
+[node name="MeshInstance 26" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1004815637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.559999, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_3w146")
+
+[node name="MeshInstance 27" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1622394307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.559999, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_hqpvy")
+
+[node name="MeshInstance 28" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=372028545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.559999, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_yiv1p")
+
+[node name="MeshInstance 29" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1183121512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9799995, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_ddfo1")
+
+[node name="MeshInstance 30" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=701656711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9799995, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_cj0p8")
+
+[node name="MeshInstance 31" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=464510489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.24, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_d8v43")
+
+[node name="MeshInstance 32" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1667787643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3999996, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_s3khh")
+
+[node name="MeshInstance 33" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=44725076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3999996, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_xb6om")
+
+[node name="MeshInstance 34" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=175645920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3999996, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_21li0")
+
+[node name="MeshInstance 35" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1210810713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8199997, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_slgvn")
+
+[node name="MeshInstance 36" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1144343251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8199997, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_m52yy")
+
+[node name="MeshInstance 37" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1892551866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.08, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_dduoi")
+
+[node name="MeshInstance 38" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=306606402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2399998, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_k6dbe")
+
+[node name="MeshInstance 39" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1190334012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2399998, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_e7aov")
+
+[node name="MeshInstance 40" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=336330624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2399998, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_om0mg")
+
+[node name="MeshInstance 41" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1146352581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6599998, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_dmba7")
+
+[node name="MeshInstance 42" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=769009689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6599998, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_sq8co")
+
+[node name="MeshInstance 43" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=531242054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9200001, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_k8edm")
+
+[node name="MeshInstance 44" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1582628848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07999992, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_4r3gy")
+
+[node name="MeshInstance 45" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=2020465489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07999992, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_m821a")
+
+[node name="MeshInstance 46" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=938167643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07999992, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_i7exs")
+
+[node name="MeshInstance 47" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=731719309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_7ibe8")
+
+[node name="MeshInstance 48" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1693802293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_fhg6n")
+
+[node name="MeshInstance 49" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=344781442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2399998, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_jp7ex")
+
+[node name="MeshInstance 50" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1999491942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.08, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_jos3o")
+
+[node name="MeshInstance 51" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=659142895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.08, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_1jsxf")
+
+[node name="MeshInstance 52" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1370292950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.08, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_8j0jh")
+
+[node name="MeshInstance 53" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1410831259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_1uc7j")
+
+[node name="MeshInstance 54" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1899954029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_ytugm")
+
+[node name="MeshInstance 55" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1590464039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3999996, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_4fvdq")
+
+[node name="MeshInstance 56" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1068338320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.24, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_tmbea")
+
+[node name="MeshInstance 57" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=947640829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.24, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_6h4lx")
+
+[node name="MeshInstance 58" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1318519413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.24, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_42x37")
+
+[node name="MeshInstance 59" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=508367630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8199997, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_03mtm")
+
+[node name="MeshInstance 60" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=703346310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8199997, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_lnsm1")
+
+[node name="MeshInstance 61" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=701199955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5599995, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_5nor7")
+
+[node name="MeshInstance 62" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1301727904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_l8pol")
+
+[node name="MeshInstance 63" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1819967387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_o6vkv")
+
+[node name="MeshInstance 64" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=316964366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_jx7uf")
+
+[node name="MeshInstance 65" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=742137117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.98, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_uuaxm")
+
+[node name="MeshInstance 66" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=430196659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.98, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_002w5")
+
+[node name="MeshInstance 67" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1542511822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.719999, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_l5jsx")
+
+[node name="MeshInstance 68" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=2065849974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.559999, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_uka1r")
+
+[node name="MeshInstance 69" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=2085936825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.559999, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_sqpe5")
+
+[node name="MeshInstance 70" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1664217467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.559999, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_x0b5u")
+
+[node name="MeshInstance 71" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=914745182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.139999, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_ky7qo")
+
+[node name="MeshInstance 72" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=836353973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.139999, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_ecin6")
+
+[node name="MeshInstance 73" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=169139528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.879999, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_jj32r")
+
+[node name="MeshInstance 74" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1454139983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.719999, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_akvw0")
+
+[node name="MeshInstance 75" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1956720048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.719999, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_sqkfp")
+
+[node name="MeshInstance 76" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=344897764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.719999, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_u81iq")
+
+[node name="MeshInstance 77" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1581651331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_rlw8b")
+
+[node name="MeshInstance 78" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1251197491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_bmoyh")
+
+[node name="MeshInstance 79" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=812910393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.04, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_gcruc")
+
+[node name="MeshInstance 80" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1316688388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.880001, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_8xvsq")
+
+[node name="MeshInstance 81" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=406725788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.880001, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_n1h2k")
+
+[node name="MeshInstance 82" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1645104137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.880001, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_25dxf")
+
+[node name="MeshInstance 83" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1990956241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.46, 0.004, -1.175)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_dia0r")
+
+[node name="MeshInstance 84" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1016567328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.46, 0.004, 1.22)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_uso0x")
+
+[node name="MeshInstance 85" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=1240707657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_q7ykk")
+
+[node name="MeshInstance 86" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=2076360466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.04, 0.004, -1.71)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_npw5b")
+
+[node name="MeshInstance 87" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=2105098862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.04, 0.004, 0.685)
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_33q2e")
+
+[node name="MeshInstance 88" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=203453230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.04, -0.52, 2.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_3n3bf")
+
+[node name="MeshInstance 89" type="MeshInstance3D" parent="Drydock/Quay Deck" unique_id=545790827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 2.02)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_kyjkj")
+
+[node name="West Boundary" type="StaticBody3D" parent="Drydock" unique_id=569018500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 2.5, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/West Boundary" unique_id=1198636735]
+shape = SubResource("BoxShape3D_ivswa")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/West Boundary" unique_id=1796112631]
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_3q77m")
+
+[node name="East Boundary" type="StaticBody3D" parent="Drydock" unique_id=1237962860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.9, 2.5, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/East Boundary" unique_id=1962850567]
+shape = SubResource("BoxShape3D_318bq")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/East Boundary" unique_id=190276255]
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_m4sip")
+
+[node name="Warehouse Shutter" type="Node3D" parent="Drydock" unique_id=1965613709 groups=["tidewatch_lean_doors"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 0)
+script = ExtResource("2_2ud51")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Warehouse Shutter" unique_id=1475689525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, -1.48)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_i7p1t")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Warehouse Shutter" unique_id=157120086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.14, -1.4)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_4giem")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Warehouse Shutter" unique_id=424378573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 1.48)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_vtkww")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Warehouse Shutter" unique_id=361371928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.14, 1.56)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_u487v")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Warehouse Shutter" unique_id=1641581299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_urgnx")
+
+[node name="Solid Deck" type="StaticBody3D" parent="Drydock/Warehouse Shutter" unique_id=1622247315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.42, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Warehouse Shutter/Solid Deck" unique_id=755782047]
+shape = SubResource("BoxShape3D_sl86h")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Solid Deck" unique_id=1876353261]
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_cnhep")
+
+[node name="Panel" type="StaticBody3D" parent="Drydock/Warehouse Shutter" unique_id=1271713869]
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=1562946426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_uo4na")
+
+[node name="CollisionShape 2" type="CollisionShape3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=1058217565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+shape = SubResource("BoxShape3D_kptlk")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=827438418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_4fyyk")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=859997060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_3emne")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=586800327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_ufke7")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=928296155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_0rxrv")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=1588096673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_dxflq")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=1187681580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_onrfm")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Warehouse Shutter/Panel" unique_id=225822905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 1.49)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_wt1xj")
+
+[node name="Pump House Shutter" type="Node3D" parent="Drydock" unique_id=1308426835 groups=["tidewatch_lean_doors"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 0, 0)
+script = ExtResource("2_2ud51")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Pump House Shutter" unique_id=33257537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, -1.48)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_7bkoh")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Pump House Shutter" unique_id=1015042905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.14, -1.4)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_lq78c")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Pump House Shutter" unique_id=533375500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 1.48)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_2sru8")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Pump House Shutter" unique_id=1890796103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.14, 1.56)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_h72nh")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Pump House Shutter" unique_id=574801742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_5w0bv")
+
+[node name="Solid Deck" type="StaticBody3D" parent="Drydock/Pump House Shutter" unique_id=1058861323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.42, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Pump House Shutter/Solid Deck" unique_id=509268943]
+shape = SubResource("BoxShape3D_1jokh")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Solid Deck" unique_id=1159829096]
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_8hc21")
+
+[node name="Panel" type="StaticBody3D" parent="Drydock/Pump House Shutter" unique_id=1736598404]
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=1566228421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_ecacx")
+
+[node name="CollisionShape 2" type="CollisionShape3D" parent="Drydock/Pump House Shutter/Panel" unique_id=1232965183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+shape = SubResource("BoxShape3D_ynw8b")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=294194581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_xuk2g")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=1378536984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_w0eda")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=1578588632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_blyu8")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=1473536498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_lyk7l")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=1676542324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_dcmh6")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=1576996502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_1qp4m")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Pump House Shutter/Panel" unique_id=254821494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 1.49)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_5p3p3")
+
+[node name="Floodgate" type="Node3D" parent="Drydock" unique_id=1210284825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+script = ExtResource("2_2ud51")
+opens_on_lean = false
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Floodgate" unique_id=964302613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, -1.48)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_p2m5m")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Floodgate" unique_id=1916310853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.14, -1.4)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_l8qvj")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Floodgate" unique_id=1481153311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 1.48)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_l1knk")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Floodgate" unique_id=1745621010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.14, 1.56)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_gwkse")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Floodgate" unique_id=102479524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_fq0sb")
+
+[node name="Solid Deck" type="StaticBody3D" parent="Drydock/Floodgate" unique_id=545941065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.42, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Floodgate/Solid Deck" unique_id=929905622]
+shape = SubResource("BoxShape3D_7pu8b")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/Floodgate/Solid Deck" unique_id=590519352]
+material_override = SubResource("StandardMaterial3D_0cibs")
+mesh = SubResource("BoxMesh_qjug8")
+
+[node name="Panel" type="StaticBody3D" parent="Drydock/Floodgate" unique_id=138339408]
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=191073972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_f7ws3")
+
+[node name="CollisionShape 2" type="CollisionShape3D" parent="Drydock/Floodgate/Panel" unique_id=1454074134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+shape = SubResource("BoxShape3D_tcefk")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=1722168056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_argb4")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=1937372738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_mddw2")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=859054439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_p7nuh")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=1459471199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_5jngv")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=474197247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_1yexn")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=809255680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_vprei")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=2026830412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 1.438)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_kvjjv")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Floodgate/Panel" unique_id=162226606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 1.64)
+material_override = SubResource("StandardMaterial3D_gv1iq")
+mesh = SubResource("BoxMesh_hktdm")
+
+[node name="Service Step" type="Node3D" parent="Drydock" unique_id=608885241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 0.68, 0)
+metadata/_edit_group_ = true
+
+[node name="Solid Deck" type="StaticBody3D" parent="Drydock/Service Step" unique_id=884025265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07999998, -0.12)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Service Step/Solid Deck" unique_id=642479390]
+shape = SubResource("BoxShape3D_j04eu")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/Service Step/Solid Deck" unique_id=203219046]
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_1vavv")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1073766929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54375005, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_5cmvv")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=968565045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1812501, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_gfyqa")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1720433933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18124986, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_fdgxt")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1595099395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54375005, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_7xkg8")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1234056135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.120000005, 1.025)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_sy5ah")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1197547099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055000007, 1.097)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_grikj")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1349178444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_ak5r5")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1380829710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.645, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_pn7u5")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=106772960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055000067, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_8qeyc")
+
+[node name="MeshInstance 11" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1835782194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64499974, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_302mx")
+
+[node name="MeshInstance 12" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1982748315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5050001, -0.34, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_kaw7w")
+
+[node name="MeshInstance 13" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=1402563701]
+transform = Transform3D(0.6255694, 0.78016853, 0, -0.78016853, 0.6255694, 0, 0, 0, 1, -0.28750014, -0.27440003, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_elqmp")
+
+[node name="MeshInstance 14" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=900477544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5049999, -0.34, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_5h2id")
+
+[node name="MeshInstance 15" type="MeshInstance3D" parent="Drydock/Service Step" unique_id=2060600991]
+transform = Transform3D(0.6255696, -0.7801684, 0, 0.7801684, 0.6255696, 0, 0, 0, 1, 0.2874999, -0.27440003, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_bqc7o")
+
+[node name="Inspection Catwalk" type="Node3D" parent="Drydock" unique_id=1073127759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 1.82, 0)
+metadata/_edit_group_ = true
+
+[node name="Solid Deck" type="StaticBody3D" parent="Drydock/Inspection Catwalk" unique_id=1421441077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08000004, -0.12)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Inspection Catwalk/Solid Deck" unique_id=239100031]
+shape = SubResource("BoxShape3D_677e0")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/Inspection Catwalk/Solid Deck" unique_id=1958757964]
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_c38y4")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1384336973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4944444, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_t41dk")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1642692692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0833335, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_6twjk")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=679244837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6722221, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_jisn3")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=124286989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2611113, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_lj68q")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=20822103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8499999, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_5smlr")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1837978153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.438889, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_1wiak")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=444661848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0277777, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_7exu6")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=749850762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6166668, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_1fti2")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1040549654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20555592, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_dntqr")
+
+[node name="MeshInstance 11" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=2076231967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20555592, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_srvbo")
+
+[node name="MeshInstance 12" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1853279525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6166668, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_reyxv")
+
+[node name="MeshInstance 13" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1990144371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0277777, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_fndba")
+
+[node name="MeshInstance 14" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=200239578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4388885, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_wuude")
+
+[node name="MeshInstance 15" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1631553240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8500004, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_3rpty")
+
+[node name="MeshInstance 16" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=596125131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2611113, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_hv4r0")
+
+[node name="MeshInstance 17" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=566213875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6722221, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_fmv4y")
+
+[node name="MeshInstance 18" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=839138160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.083333, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_e2mvf")
+
+[node name="MeshInstance 19" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1903114514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4944448, -0.0200001, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_odgp1")
+
+[node name="MeshInstance 20" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1716298949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.120000005, 1.025)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_ofywk")
+
+[node name="MeshInstance 21" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=876007966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055000067, 1.097)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_7yxpm")
+
+[node name="MeshInstance 22" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=246230043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54999983, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_85m2l")
+
+[node name="MeshInstance 23" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1299495881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.62, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_gevsd")
+
+[node name="MeshInstance 24" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1891076098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.92, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_m8c7x")
+
+[node name="MeshInstance 25" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1575753358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2199998, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_l8kvp")
+
+[node name="MeshInstance 26" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=2147218614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_vo8nu")
+
+[node name="MeshInstance 27" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=507407778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8200002, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_4kffe")
+
+[node name="MeshInstance 28" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1887637242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.119999886, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_njxs1")
+
+[node name="MeshInstance 29" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1089049860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5799999, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_js8j0")
+
+[node name="MeshInstance 30" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=2125515394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2799997, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_vbuwc")
+
+[node name="MeshInstance 31" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=21620575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9799995, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_ryulr")
+
+[node name="MeshInstance 32" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1971347691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6800003, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_cepri")
+
+[node name="MeshInstance 33" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=263204711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 0.26999986, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_s1wft")
+
+[node name="MeshInstance 34" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=2001897403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.48, -0.91, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_xhp7i")
+
+[node name="MeshInstance 35" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1523776633]
+transform = Transform3D(0.8160302, 0.57800925, 0, -0.57800925, 0.8160302, 0, 0, 0, 1, -3.0900002, -0.6506001, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_d8lku")
+
+[node name="MeshInstance 36" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1611887786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4799995, -0.91, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_fgc20")
+
+[node name="MeshInstance 37" type="MeshInstance3D" parent="Drydock/Inspection Catwalk" unique_id=1092599982]
+transform = Transform3D(0.8160304, -0.578009, 0, 0.578009, 0.8160304, 0, 0, 0, 1, 3.0900002, -0.6506001, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_s2sb6")
+
+[node name="Winch Platform" type="Node3D" parent="Drydock" unique_id=965738447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.9, 1.04, 0)
+metadata/_edit_group_ = true
+
+[node name="Solid Deck" type="StaticBody3D" parent="Drydock/Winch Platform" unique_id=875424612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07999998, -0.12)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Winch Platform/Solid Deck" unique_id=68768051]
+shape = SubResource("BoxShape3D_xgefv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Drydock/Winch Platform/Solid Deck" unique_id=1536051724]
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_2waj5")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=784238855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8899994, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_0rxq2")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=541368175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4699993, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_niojk")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1443725916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0499992, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_l5c2c")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=244665599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62999916, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_ecr3k")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1336837473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20999908, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_rxd66")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=679637631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21000099, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_0julx")
+
+[node name="MeshInstance 8" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=163192395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63000107, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_0vacq")
+
+[node name="MeshInstance 9" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=869662545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0500011, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_rc41k")
+
+[node name="MeshInstance 10" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=135197889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4700012, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_qrfph")
+
+[node name="MeshInstance 11" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1529730806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8900013, -0.01999998, -0.12)
+material_override = SubResource("StandardMaterial3D_ltw5t")
+mesh = SubResource("BoxMesh_awfft")
+
+[node name="MeshInstance 12" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1157846866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.119999945, 1.025)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_hhw00")
+
+[node name="MeshInstance 13" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=425359294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054999948, 1.097)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_1ye6l")
+
+[node name="MeshInstance 14" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1396914027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5500001, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_uj2ux")
+
+[node name="MeshInstance 15" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1075203049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0200005, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_f18oh")
+
+[node name="MeshInstance 16" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1282131425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3199997, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_njsvb")
+
+[node name="MeshInstance 17" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=920116697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61999893, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_h8ako")
+
+[node name="MeshInstance 18" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=903313700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07999992, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_athly")
+
+[node name="MeshInstance 19" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=683995227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7800007, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_kenv3")
+
+[node name="MeshInstance 20" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=12181174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4799995, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_hsxs8")
+
+[node name="MeshInstance 21" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1470251448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0200005, 0.26999998, -1.25)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_188l3")
+
+[node name="MeshInstance 22" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=319587014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8799992, -0.52, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_tb80x")
+
+[node name="MeshInstance 23" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=653463759]
+transform = Transform3D(0.60091835, 0.7993104, 0, -0.7993104, 0.60091835, 0, 0, 0, 1, -1.4899998, -0.39319998, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_4b8xf")
+
+[node name="MeshInstance 24" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1989365905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8800011, -0.52, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_vxem0")
+
+[node name="MeshInstance 25" type="MeshInstance3D" parent="Drydock/Winch Platform" unique_id=1832165694]
+transform = Transform3D(0.60091746, -0.7993111, 0, 0.7993111, 0.60091746, 0, 0, 0, 1, 1.4899998, -0.39319998, -1.05)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_l4ms1")
+
+[node name="Warehouse West Lamp" type="StaticBody3D" parent="Drydock" unique_id=1721784948 groups=["tidewatch_breakable_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 3.48, 0)
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Warehouse West Lamp" unique_id=639423368]
+shape = SubResource("BoxShape3D_bm8mj")
+
+[node name="Bulb" type="MeshInstance3D" parent="Drydock/Warehouse West Lamp" unique_id=1436886133]
+material_override = SubResource("StandardMaterial3D_pdyye")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_5lme4")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Warehouse West Lamp" unique_id=240712061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_dy5kw")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Warehouse West Lamp" unique_id=194642910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_mg4s2")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Warehouse West Lamp" unique_id=1382739280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_a2qpl")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Warehouse West Lamp" unique_id=207654555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_6qkac")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Warehouse West Lamp" unique_id=1702533897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.685, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_2itfq")
+
+[node name="Light" type="OmniLight3D" parent="Drydock/Warehouse West Lamp" unique_id=405671882 groups=["stealth_lights"]]
+light_color = Color(0.94509804, 0.9019608, 0.8, 1)
+light_energy = 4.2
+shadow_enabled = true
+omni_range = 4.45
+omni_attenuation = 1.05
+metadata/stealth_strength = 0.52
+
+[node name="Warehouse East Lamp" type="StaticBody3D" parent="Drydock" unique_id=1035800275 groups=["tidewatch_breakable_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9, 3, 0)
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Warehouse East Lamp" unique_id=1472032286]
+shape = SubResource("BoxShape3D_t50tt")
+
+[node name="Bulb" type="MeshInstance3D" parent="Drydock/Warehouse East Lamp" unique_id=560261395]
+material_override = SubResource("StandardMaterial3D_pdyye")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_fcgd6")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Warehouse East Lamp" unique_id=1488158620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_mdmqw")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Warehouse East Lamp" unique_id=258022244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_6xfl1")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Warehouse East Lamp" unique_id=1937630874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_gcx8s")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Warehouse East Lamp" unique_id=663513535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_la776")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Warehouse East Lamp" unique_id=1307506615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_r1k06")
+
+[node name="Light" type="OmniLight3D" parent="Drydock/Warehouse East Lamp" unique_id=1152039130 groups=["stealth_lights"]]
+light_color = Color(0.94509804, 0.9019608, 0.8, 1)
+light_energy = 4.2
+shadow_enabled = true
+omni_range = 3.05
+omni_attenuation = 1.05
+metadata/stealth_strength = 0.52
+
+[node name="Recessed Pump Lamp" type="StaticBody3D" parent="Drydock" unique_id=1579711631 groups=["tidewatch_breakable_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.45, 2.88, -2.03)
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Recessed Pump Lamp" unique_id=277341850]
+shape = SubResource("BoxShape3D_ujjqo")
+
+[node name="Bulb" type="MeshInstance3D" parent="Drydock/Recessed Pump Lamp" unique_id=1577350655]
+material_override = SubResource("StandardMaterial3D_pdyye")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_a2ojr")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Recessed Pump Lamp" unique_id=234580449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_6yqbi")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Recessed Pump Lamp" unique_id=1112564922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_c5l5x")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Recessed Pump Lamp" unique_id=835449769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_684bx")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Recessed Pump Lamp" unique_id=488503852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lxqwy")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Recessed Pump Lamp" unique_id=1172289676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_e82hp")
+
+[node name="Light" type="OmniLight3D" parent="Drydock/Recessed Pump Lamp" unique_id=587522500 groups=["stealth_lights"]]
+light_color = Color(0.94509804, 0.9019608, 0.8, 1)
+light_energy = 4.2
+shadow_enabled = true
+omni_range = 4.7
+omni_attenuation = 1.05
+metadata/stealth_strength = 0.52
+
+[node name="Winch Lamp" type="StaticBody3D" parent="Drydock" unique_id=1608367846 groups=["tidewatch_breakable_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.1, 3.43, 0)
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape 1" type="CollisionShape3D" parent="Drydock/Winch Lamp" unique_id=1974145474]
+shape = SubResource("BoxShape3D_50yo1")
+
+[node name="Bulb" type="MeshInstance3D" parent="Drydock/Winch Lamp" unique_id=860619196]
+material_override = SubResource("StandardMaterial3D_pdyye")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_x0a55")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Winch Lamp" unique_id=1468820434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_uruyj")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Winch Lamp" unique_id=1918326328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_s8obm")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_jq4d6")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Winch Lamp" unique_id=2062744740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_117fe")
+
+[node name="MeshInstance 6" type="MeshInstance3D" parent="Drydock/Winch Lamp" unique_id=206069606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0, 0.168)
+material_override = SubResource("StandardMaterial3D_n1u1e")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_a5654")
+
+[node name="MeshInstance 7" type="MeshInstance3D" parent="Drydock/Winch Lamp" unique_id=1111365691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, 0)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_2egl4")
+
+[node name="Light" type="OmniLight3D" parent="Drydock/Winch Lamp" unique_id=1018803066 groups=["stealth_lights"]]
+light_color = Color(0.94509804, 0.9019608, 0.8, 1)
+light_energy = 4.2
+shadow_enabled = true
+omni_range = 3.55
+omni_attenuation = 1.05
+metadata/stealth_strength = 0.52
+
+[node name="Props" type="Node3D" parent="Drydock" unique_id=2070783075]
+
+[node name="CargoBarrel" type="Node3D" parent="Drydock/Props" unique_id=401083659 instance=ExtResource("3_15kw4")]
+transform = Transform3D(-0.5429763, 0, -0.58751744, 0, 0.8, 0, 0.58751744, 0, -0.5429763, -4.3, 0, -1.73)
+
+[node name="CargoBarrel2" type="Node3D" parent="Drydock/Props" unique_id=1447984024 instance=ExtResource("3_15kw4")]
+transform = Transform3D(0.78127015, 0, -0.172096, 0, 0.8, 0, 0.172096, 0, 0.78127015, -3.25, 0, -1.73)
+
+[node name="CargoBarrel3" type="Node3D" parent="Drydock/Props" unique_id=883559735 instance=ExtResource("3_15kw4")]
+transform = Transform3D(0.3508378, 0, 0.71896654, 0, 0.8, 0, -0.71896654, 0, 0.3508378, 3.7, 0, -1.73)
+
+[node name="CargoBarrel4" type="Node3D" parent="Drydock/Props" unique_id=455290786 instance=ExtResource("3_15kw4")]
+transform = Transform3D(-0.6642407, 0, 0.44585228, 0, 0.8, 0, -0.44585228, 0, -0.6642407, 10.7, 0, -1.73)
+
+[node name="CargoBarrel5" type="Node3D" parent="Drydock/Props" unique_id=1610940628 instance=ExtResource("3_15kw4")]
+transform = Transform3D(0.42146584, 0, -0.67997545, 0, 0.8, 0, 0.67997545, 0, 0.42146584, 15.2, 0, -1.73)
+
+[node name="CargoBarrel6" type="Node3D" parent="Drydock/Props" unique_id=747672476 instance=ExtResource("3_15kw4")]
+transform = Transform3D(0.76405895, 0, 0.23709486, 0, 0.8, 0, -0.23709486, 0, 0.76405895, 19, 0, -1.73)
+
+[node name="CargoBarrel7" type="Node3D" parent="Drydock/Props" unique_id=989447246 instance=ExtResource("3_15kw4")]
+transform = Transform3D(-0.28460416, 0, 0.7476634, 0, 0.8, 0, -0.7476634, 0, -0.28460416, 26.1, 1.04, -1.73)
+
+[node name="CargoBarrel8" type="Node3D" parent="Drydock/Props" unique_id=1043177642 instance=ExtResource("3_15kw4")]
+transform = Transform3D(0.7947123, 0, -0.091827855, 0, 0.8, 0, 0.091827855, 0, 0.7947123, 34.5, 0, -1.73)
+
+[node name="CargoBarrel9" type="Node3D" parent="Drydock/Props" unique_id=275969631 instance=ExtResource("3_15kw4")]
+transform = Transform3D(-0.79179204, 0, -0.114303865, 0, 0.8, 0, 0.114303865, 0, -0.79179204, 36.2, 0, -1.73)
+
+[node name="HaborArchway" type="Node3D" parent="Drydock/Props" unique_id=852411595 instance=ExtResource("4_gquvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.04, -2.2)
+
+[node name="HaborArchway2" type="Node3D" parent="Drydock/Props" unique_id=1022280211 instance=ExtResource("4_gquvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.35, 0.04, -2.2)
+
+[node name="HaborArchway3" type="Node3D" parent="Drydock/Props" unique_id=1946350215 instance=ExtResource("4_gquvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.35, 0.04, -2.2)
+
+[node name="StoneRailing" type="Node3D" parent="Drydock/Props" unique_id=174119090 instance=ExtResource("5_yxiag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -1.82)
+
+[node name="StoneRailing2" type="Node3D" parent="Drydock/Props" unique_id=18840399 instance=ExtResource("5_yxiag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -1.82)
+
+[node name="StoneRailing3" type="Node3D" parent="Drydock/Props" unique_id=270632334 instance=ExtResource("5_yxiag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1, 0, -1.82)
+
+[node name="StoneRailing4" type="Node3D" parent="Drydock/Props" unique_id=1476042070 instance=ExtResource("5_yxiag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 0, -1.82)
+
+[node name="StoneRailing5" type="Node3D" parent="Drydock/Props" unique_id=1256967765 instance=ExtResource("5_yxiag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 0, -1.82)
+
+[node name="Service Dock Sign" type="Node3D" parent="Drydock" unique_id=1457766152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, 2.11, -1.9)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Service Dock Sign" unique_id=1516773319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.044999957)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_e4bhq")
+
+[node name="Label 2" type="Label3D" parent="Drydock/Service Dock Sign" unique_id=51944459]
+pixel_size = 0.0038
+modulate = Color(0.6627451, 0.61960787, 0.5254902, 1)
+text = "SERVICE DOCK"
+font = ExtResource("6_ktwmg")
+font_size = 40
+outline_size = 0
+
+[node name="Inspection Catwalk Sign" type="Node3D" parent="Drydock" unique_id=1313408659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 2.91, -2.23)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Inspection Catwalk Sign" unique_id=1579057841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.045000076)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_85g8r")
+
+[node name="Label 2" type="Label3D" parent="Drydock/Inspection Catwalk Sign" unique_id=557267746]
+pixel_size = 0.0038
+modulate = Color(0.6627451, 0.61960787, 0.5254902, 1)
+text = "INSPECTION CATWALK"
+font = ExtResource("6_ktwmg")
+font_size = 40
+outline_size = 0
+
+[node name="Pump House Sign" type="Node3D" parent="Drydock" unique_id=957491388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1, 2.31, -1.55)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Pump House Sign" unique_id=107517602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.044999957)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_p0i81")
+
+[node name="Label 2" type="Label3D" parent="Drydock/Pump House Sign" unique_id=1783221732]
+pixel_size = 0.0038
+modulate = Color(0.6627451, 0.61960787, 0.5254902, 1)
+text = "PUMP HOUSE"
+font = ExtResource("6_ktwmg")
+font_size = 40
+outline_size = 0
+
+[node name="Floodgate Winch Sign" type="Node3D" parent="Drydock" unique_id=1005448621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.9, 2.6, -1.52)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Floodgate Winch Sign" unique_id=1395723515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.044999957)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_xd6gd")
+
+[node name="Label 2" type="Label3D" parent="Drydock/Floodgate Winch Sign" unique_id=808141466]
+pixel_size = 0.0038
+modulate = Color(0.6627451, 0.61960787, 0.5254902, 1)
+text = "FLOODGATE WINCH"
+font = ExtResource("6_ktwmg")
+font_size = 40
+outline_size = 0
+
+[node name="East Quay Sign" type="Node3D" parent="Drydock" unique_id=75544965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.3, 2.32, -0.85)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/East Quay Sign" unique_id=128367823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.045000017)
+material_override = SubResource("StandardMaterial3D_4lk7o")
+mesh = SubResource("BoxMesh_dxe1i")
+
+[node name="Label 2" type="Label3D" parent="Drydock/East Quay Sign" unique_id=867835218]
+pixel_size = 0.0038
+modulate = Color(0.6627451, 0.61960787, 0.5254902, 1)
+text = "EAST QUAY"
+font = ExtResource("6_ktwmg")
+font_size = 40
+outline_size = 0
+
+[node name="Winch" type="Node3D" parent="Drydock" unique_id=335279003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.9, 1.04, 0)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Winch" unique_id=2101096533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -0.64)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_du3vi")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Winch" unique_id=301156584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -0.57)
+material_override = SubResource("StandardMaterial3D_qujwx")
+mesh = SubResource("BoxMesh_csy45")
+
+[node name="Wheel" type="Node3D" parent="Drydock/Winch" unique_id=1548583284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.68, -0.34)
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Winch/Wheel" unique_id=24889733]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_gv1iq")
+mesh = SubResource("TorusMesh_ml3x1")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Winch/Wheel" unique_id=802100018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.135, 0)
+material_override = SubResource("StandardMaterial3D_gv1iq")
+mesh = SubResource("BoxMesh_3jjwe")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Winch/Wheel" unique_id=1135574923]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, -0.11691343, -0.06750001, 0)
+material_override = SubResource("StandardMaterial3D_gv1iq")
+mesh = SubResource("BoxMesh_q55kx")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Winch/Wheel" unique_id=1911918674]
+transform = Transform3D(-0.49999985, 0.8660255, 0, -0.8660255, -0.49999985, 0, 0, 0, 1, 0.11691344, -0.06749999, 0)
+material_override = SubResource("StandardMaterial3D_gv1iq")
+mesh = SubResource("BoxMesh_s41h3")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Winch/Wheel" unique_id=1112934025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.052)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_h0qko")
+
+[node name="Gate Indicator" type="Node3D" parent="Drydock/Winch" unique_id=1917691745]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.7, 0.84, -0.58)
+
+[node name="Beacon" type="MeshInstance3D" parent="Drydock/Winch/Gate Indicator" unique_id=1248214996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0.02)
+material_override = SubResource("StandardMaterial3D_030wm")
+mesh = SubResource("BoxMesh_n2ye2")
+
+[node name="MeshInstance 5" type="MeshInstance3D" parent="Drydock/Winch" unique_id=1287269129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.64, -0.63)
+material_override = SubResource("StandardMaterial3D_s8obm")
+mesh = SubResource("BoxMesh_p6g85")
+
+[node name="Slingshot Effect" type="Node3D" parent="Drydock" unique_id=778098389]
+visible = false
+
+[node name="MeshInstance 1" type="MeshInstance3D" parent="Drydock/Slingshot Effect" unique_id=1220647737]
+transform = Transform3D(0.94604236, 0.32404304, 0, -0.32404304, 0.94604236, 0, 0, 0, 1, -0.075, -0.15, 0)
+material_override = SubResource("StandardMaterial3D_ky53i")
+mesh = SubResource("BoxMesh_gphnp")
+
+[node name="MeshInstance 2" type="MeshInstance3D" parent="Drydock/Slingshot Effect" unique_id=1568497328]
+transform = Transform3D(0.88233286, -0.4706259, 0, 0.4706259, 0.88233286, 0, 0, 0, 1, -0.085, 0.048, 0)
+material_override = SubResource("StandardMaterial3D_ky53i")
+mesh = SubResource("BoxMesh_o5aq1")
+
+[node name="MeshInstance 3" type="MeshInstance3D" parent="Drydock/Slingshot Effect" unique_id=1334744345]
+transform = Transform3D(0.87758255, 0.47942555, 0, -0.47942555, 0.87758255, 0, 0, 0, 1, 0.004, 0.052, 0)
+material_override = SubResource("StandardMaterial3D_ky53i")
+mesh = SubResource("BoxMesh_yeygl")
+
+[node name="MeshInstance 4" type="MeshInstance3D" parent="Drydock/Slingshot Effect" unique_id=185577898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036, 0.11, 0)
+material_override = SubResource("StandardMaterial3D_gv1iq")
+mesh = SubResource("BoxMesh_nq0mk")
+
+[node name="Guard Navigation" type="Node3D" parent="."]
+
+[node name="Warehouse Floor" type="NavigationRegion3D" parent="Guard Navigation"]
+position = Vector3(10.3, 0, 0)
+navigation_mesh = SubResource("WarehouseNav")
+
+[node name="Pump House Floor" type="NavigationRegion3D" parent="Guard Navigation"]
+position = Vector3(21.45, 0, 0)
+navigation_mesh = SubResource("PumpNav")
+
+[node name="Escape Line" type="Marker3D" parent="."]
+position = Vector3(35.6, 0, 0)
+gizmo_extents = 1.1
+
+[editable path="BlockPrintLighting"]

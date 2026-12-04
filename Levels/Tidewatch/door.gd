@@ -1,7 +1,7 @@
 extends Node3D
 
 const OPEN_DELAY := 0.55
-var opens_on_lean := true
+@export var opens_on_lean := true
 var progress := 0.0
 var opened := false
 var _panel: StaticBody3D

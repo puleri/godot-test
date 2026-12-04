@@ -8,6 +8,29 @@ launch it directly from the project directory.
 godot --path . res://Levels/Tidewatch.tscn
 ```
 
+## Build in the 3D editor
+
+Open `res://Levels/TidewatchEditable.tscn`. In the Scene tree, expand
+**Drydock**, select **Service Step** or **Inspection Catwalk**, and press
+**F** with the pointer over the 3D viewport to frame the selection. Use the
+Move gizmo to drag a whole assembly. Red (X) runs along the quay, green (Y)
+changes height, and blue (Z) changes depth. Rook walks on the X/Y plane at
+Z = 0. Each platform's deck and collision move together.
+
+- Duplicate steps, catwalks, lamps, shutters, railings, and props from the
+  Scene tree. A duplicated lamp can be shot, and a duplicated shutter still
+  opens when Rook leans into it. Keep shutter panels across the walking lane.
+- Move **Player** to change the starting point. Move the Hounds in **Guards**
+  and their patrol markers in **Routes**. The two regions under **Guard
+  Navigation** define where the Hounds can walk and investigate. Move or adjust
+  those regions when you change the patrol floor.
+- **Winch** opens **Floodgate**. Place the winch within reach of a platform and
+  put **Escape Line** beyond the gate. For a longer or shorter level, update
+  **Camera X Limits** on **Player** so the camera can follow the new route.
+- Select **Run Current Scene** (F6) after a change to try the jumps and check
+  patrols, lamp reach, and gate clearance. `Tidewatch.tscn` is the original
+  runtime-built scene. Make level edits in `TidewatchEditable.tscn`.
+
 ## Walkthrough
 
 Hold **Ctrl** while moving to sprint at 6.3 m/s. Hold **Shift** to move quietly
@@ -80,6 +103,7 @@ at the wheel.
 
 ```sh
 godot --headless --fixed-fps 60 --script res://tests/test_tidewatch.gd
+godot --headless --fixed-fps 60 --script res://tests/test_tidewatch.gd -- --editable
 ```
 
 The route test drives movement, jumps, leaning, keyboard and mouse firing, the

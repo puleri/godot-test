@@ -15,15 +15,26 @@ const EDGE := Color("49463f")
 const QUAY_DARK := Color("35312d")
 const LETTERING := preload("res://UI/Fonts/ROOK-BLOCK.otf")
 
-var doors: Array[Node3D] = []
+@export var doors: Array[Node3D] = []
+var lean_doors: Array[Node3D] = []
 var lamps: Array[StaticBody3D] = []
-var escape_gate: Node3D
-var winch: Node3D
-var beacon: MeshInstance3D
-var _wheel: Node3D
-var _indicator: Node3D
-var slingshot: Node3D
+@export var escape_gate: Node3D
+@export var winch: Node3D
+@export var beacon: MeshInstance3D
+@export var slingshot: Node3D
+@export var _wheel: Node3D
+@export var _indicator: Node3D
 var _materials: Dictionary = {}
+
+
+func _ready() -> void:
+	# Duplicated fixtures and shutters keep their gameplay groups in the editor.
+	for door in get_tree().get_nodes_in_group("tidewatch_lean_doors"):
+		if door is Door and is_ancestor_of(door):
+			lean_doors.append(door)
+	for lamp in get_tree().get_nodes_in_group("tidewatch_breakable_lamps"):
+		if lamp is StaticBody3D and is_ancestor_of(lamp):
+			lamps.append(lamp)
 
 
 func build() -> void:
@@ -33,6 +44,7 @@ func build() -> void:
 	box(self, Vector3(38.9, 2.5, 0), Vector3(0.35, 5.0, 3.3), STONE, true)
 	for x in [1.2, 17.4]:
 		doors.append(_door(x))
+	lean_doors.assign(doors)
 	escape_gate = _door(32.0, true)
 	_walkway(3.45, 0.68, 1.45)
 	_walkway(8.75, 1.82, 7.4)
