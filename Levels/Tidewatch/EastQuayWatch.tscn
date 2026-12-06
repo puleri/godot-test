@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Characters/Hound/hound_npc.tscn" id="1"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/guard.gd" id="2"]
+
+[node name="EastWatch" instance=ExtResource("1")]
+position = Vector3(51.8, -1.15, -0.95)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("2")
+player_path = NodePath("../../Player")
+exposure_sensor_path = NodePath("../../Player/ExposureSensor")
+route_path = NodePath("../../Routes/SluiceWatch")
+navigation_height_offset = 0.0
+hearing_range = 10.5
+sound_wall_transmission = 0.65
+sight_range = 6.6
+close_recognition_distance = 1.25
+seconds_to_detect = 0.95
+search_seconds = 3.0
+capture_distance = 1.0
+show_vision = false
+has_lamp = true
+lamp_range = 5.5
+lamp_fov_degrees = 32.0
+lamp_height_offset = 0.0
+lamp_downward_angle_degrees = 7.0
+
+[node name="SightLight" type="SpotLight3D" parent="." groups=["stealth_lights"]]
+light_color = Color(1, 0.77, 0.44, 1)
+light_energy = 0.72
+spot_range = 5.5
+spot_angle = 16.0
+shadow_enabled = true

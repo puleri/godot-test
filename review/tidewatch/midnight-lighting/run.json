@@ -1,0 +1,5771 @@
+{
+  "route": "res://review/tidewatch/editor-conversion/escape.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Settle at the service dock",
+      "start_tick": 0,
+      "end_tick": 25,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -4.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -1.013,
+            3.991,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.465,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 2,
+      "name": "Whole floodgate route",
+      "start_tick": 25,
+      "end_tick": 26,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -4.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -1.013,
+            3.991,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.465,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 3,
+      "name": "Approach the warehouse shutter",
+      "start_tick": 26,
+      "end_tick": 96,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.467,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            1.657,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.545,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 4,
+      "name": "Crack the warehouse shutter and release",
+      "start_tick": 96,
+      "end_tick": 116,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.756,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            2.805,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.291,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 5,
+      "name": "Let the shutter settle",
+      "start_tick": 116,
+      "end_tick": 134,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.756,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            1.754,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.065,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 6,
+      "name": "Hold through the warehouse shutter",
+      "start_tick": 134,
+      "destination": [
+        1.55,
+        0.48,
+        0.0
+      ],
+      "end_tick": 184,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          1.568,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            3.027,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 1,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.398,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 7,
+      "name": "Break the warehouse lamp",
+      "start_tick": 184,
+      "end_tick": 209,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          1.582,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            2.432,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.078,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 8,
+      "name": "Approach the low step",
+      "start_tick": 209,
+      "destination": [
+        2.4,
+        0.48,
+        0.0
+      ],
+      "end_tick": 226,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          2.394,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            3.499,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.865,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 9,
+      "name": "Jump onto the low step",
+      "start_tick": 226,
+      "end_tick": 259,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          3.22,
+          1.438,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          1.0,
+          -4.4,
+          0.0
+        ],
+        "real_velocity": [
+          1.0,
+          -4.4,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            4.185,
+            4.272,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.428,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 10,
+      "name": "Line up the catwalk jump",
+      "start_tick": 259,
+      "destination": [
+        3.91,
+        1.16,
+        0.0
+      ],
+      "end_tick": 273,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          3.909,
+          1.158,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            5.013,
+            4.209,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 11,
+      "name": "Jump onto the inspection catwalk",
+      "start_tick": 273,
+      "end_tick": 314,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          6.032,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            6.981,
+            4.397,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 12,
+      "name": "Break the far lamp from the catwalk",
+      "start_tick": 314,
+      "end_tick": 342,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          6.032,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            6.839,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 13,
+      "name": "Cross the catwalk toward the pump house",
+      "start_tick": 342,
+      "destination": [
+        16.85,
+        0.48,
+        0.0
+      ],
+      "end_tick": 502,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          16.854,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.075,
+            4.073,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.834,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 14,
+      "name": "Hold through the pump house shutter",
+      "start_tick": 502,
+      "destination": [
+        17.85,
+        0.48,
+        0.0
+      ],
+      "end_tick": 555,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.809,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            19.244,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0201315615957187,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.527,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 15,
+      "name": "Shoot the recessed lamp",
+      "start_tick": 555,
+      "end_tick": 580,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.671,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.694,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 16,
+      "name": "Wait for the Hound to clear the foreground lane",
+      "start_tick": 580,
+      "end_tick": 685,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.623,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.046,
+          0.001,
+          -1.045
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 17,
+      "name": "Quietly cross the pump house",
+      "start_tick": 685,
+      "destination": [
+        22.42,
+        0.48,
+        0.0
+      ],
+      "end_tick": 831,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          22.346,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.223,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.223,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            23.326,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 18,
+      "name": "Line up with the winch deck jump",
+      "start_tick": 831,
+      "destination": [
+        23.69,
+        0.48,
+        0.0
+      ],
+      "end_tick": 855,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          23.678,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            24.858,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 19,
+      "name": "Jump onto the winch deck",
+      "start_tick": 855,
+      "end_tick": 898,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          25.884,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            26.821,
+            4.26,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.468457026737929,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 20,
+      "name": "Approach the floodgate wheel",
+      "start_tick": 898,
+      "destination": [
+        26.64,
+        1.52,
+        0.0
+      ],
+      "end_tick": 913,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          26.627,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            27.736,
+            4.255,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.791902653714915,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 21,
+      "name": "Shoot the final lamp",
+      "start_tick": 913,
+      "end_tick": 937,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          26.641,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            27.468,
+            4.253,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "step": 22,
+      "name": "Raise the floodgate",
+      "start_tick": 937,
+      "end_tick": 960,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          26.641,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            27.443,
+            4.253,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "step": 23,
+      "name": "Continue beneath the floodgate",
+      "start_tick": 960,
+      "destination": [
+        31.7,
+        0.48,
+        0.0
+      ],
+      "end_tick": 1037,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          31.654,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            32.874,
+            4.083,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.819,
+          0.001,
+          -1.476
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "step": 24,
+      "name": "Reach the east quay",
+      "start_tick": 1037,
+      "destination": [
+        36.2,
+        0.48,
+        0.0
+      ],
+      "end_tick": 1165,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          35.626,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            35.498,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": true,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          23.281,
+          0.001,
+          -0.623
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "step": 25,
+      "name": "Restart the level after escape",
+      "start_tick": 1165,
+      "end_tick": 1193,
+      "observed": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -4.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -0.954,
+            4.013,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.425,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "caught",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "escaped",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Drydock/Warehouse Shutter:opened",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Drydock/Warehouse Shutter:opened",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Drydock/Warehouse West Lamp:collision_layer",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "caught",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "caught",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Guards/PumpWatch:guard_state",
+      "expected": 3.0,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "property": "caught",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "caught",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lever_pulled",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Drydock/Floodgate:opened",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "escaped",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "caught",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "escaped",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "caught",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lever_pulled",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Drydock/Warehouse Shutter:opened",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Drydock/Warehouse West Lamp:collision_layer",
+      "expected": 8.0,
+      "actual": 8,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -4.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -1.43,
+            3.838,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.598,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -3.953,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.4,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.4,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -0.954,
+            4.013,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.425,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -3.02,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -0.83,
+            4.059,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.225,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -1.97,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -0.524,
+            4.068,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.025,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -0.92,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            0.359,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.825,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.13,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            1.376,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.625,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.756,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.333,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.333,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            2.203,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": true,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.438,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.756,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            2.459,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.251,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.756,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            1.949,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": true,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.051,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.756,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            3.32,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": true,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.851,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          0.756,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            3.589,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": true,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.651,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          1.316,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            2.922,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.451,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          1.582,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            2.609,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.265,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          1.582,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            2.432,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.078,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          2.352,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            3.462,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.878,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          2.634,
+          1.692,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          2.0,
+          3.2,
+          0.0
+        ],
+        "real_velocity": [
+          2.0,
+          3.2,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            3.595,
+            4.186,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.678,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          3.144,
+          1.692,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          1.4,
+          -2.8,
+          0.0
+        ],
+        "real_velocity": [
+          1.4,
+          -2.8,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            4.133,
+            4.281,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.478,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          3.727,
+          1.158,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            4.804,
+            4.216,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          4.7,
+          2.259,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          4.2,
+          4.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          4.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            5.891,
+            4.29,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          5.745,
+          2.459,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          4.0,
+          -2.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.0,
+          -2.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            6.971,
+            4.403,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          6.032,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            6.965,
+            4.396,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          6.032,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            6.858,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          6.055,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.933,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.933,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            6.876,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 360,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          6.942,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            8.07,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 375,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          7.992,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            9.208,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.385,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 390,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          9.042,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            10.276,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.391,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 405,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          10.092,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            11.329,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.541,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 420,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          11.142,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            12.38,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.741,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 435,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          12.192,
+          2.298,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            13.43,
+            4.394,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          20.941,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 450,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          13.242,
+          2.002,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          4.2,
+          -3.2,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          -3.2,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            14.48,
+            4.374,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.141,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 465,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          14.292,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          -4.614,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            15.53,
+            4.212,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.341,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 480,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          15.342,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            16.58,
+            4.098,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.541,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 495,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          16.392,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            17.63,
+            4.076,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.741,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 510,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          16.927,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.932,
+            4.071,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": true,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          21.927,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 525,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          16.927,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            19.651,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": true,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.127,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 540,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          16.95,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.933,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.933,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            19.421,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.327,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 555,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.809,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            19.244,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0201315615957187,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          22.527,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 570,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.765,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.689,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 585,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.654,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.694,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 600,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.629,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.632,
+          0.001,
+          -0.076
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 615,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.625,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.529,
+          0.001,
+          -0.247
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 630,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.624,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.425,
+          0.001,
+          -0.418
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 645,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.623,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.322,
+          0.001,
+          -0.589
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 660,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.623,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.218,
+          0.001,
+          -0.76
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 675,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.623,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.115,
+          0.001,
+          -0.931
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 690,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          17.933,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            18.793,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.011,
+          0.001,
+          -1.102
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 705,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          18.405,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            19.375,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.908,
+          0.001,
+          -1.273
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 720,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          18.878,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            19.87,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.804,
+          0.001,
+          -1.445
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 735,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          19.35,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            20.346,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 750,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          19.823,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            20.82,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 765,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          20.295,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            21.292,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 780,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          20.768,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            21.765,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 795,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          21.24,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            22.237,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 810,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          21.713,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            22.71,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 825,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          22.185,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            23.182,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 840,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          22.656,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          3.957,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.957,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            23.688,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 855,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          23.678,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            24.858,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 870,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          24.679,
+          1.739,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          4.2,
+          2.8,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          2.8,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            25.898,
+            4.197,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 885,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          25.719,
+          1.639,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          3.9,
+          -3.2,
+          0.0
+        ],
+        "real_velocity": [
+          3.9,
+          -3.2,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            26.948,
+            4.281,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.408538986532751,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 900,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          25.908,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.933,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.933,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            26.832,
+            4.259,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.472251107107116,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 3,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 915,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          26.641,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            27.728,
+            4.255,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.809788411115219,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 930,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          26.641,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            27.498,
+            4.254,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 945,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          26.641,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            27.452,
+            4.253,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          26.641,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            27.443,
+            4.253,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 975,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          27.341,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            28.426,
+            4.253,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 4,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 990,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          28.391,
+          1.519,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            29.599,
+            4.253,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 1,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          29.442,
+          1.422,
+          0.0
+        ],
+        "floor": false,
+        "velocity": [
+          4.2,
+          -1.2,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          -1.2,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            30.674,
+            4.248,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 1,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1020,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          30.492,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            31.729,
+            4.154,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 1,
+        "Guards/PumpWatch:position": [
+          21.766,
+          0.001,
+          -1.524
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          31.542,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            32.78,
+            4.086,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.801,
+          0.001,
+          -1.49
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1050,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          32.035,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            33.093,
+            4.074,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          21.957,
+          0.001,
+          -1.396
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1065,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          32.507,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            33.517,
+            4.071,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 4,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.129,
+          0.001,
+          -1.295
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1080,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          32.98,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            33.979,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.302,
+          0.001,
+          -1.194
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1095,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          33.452,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            34.45,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.475,
+          0.001,
+          -1.093
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1110,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          33.925,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            34.922,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.648,
+          0.001,
+          -0.993
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1125,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          34.398,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            35.346,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.82,
+          0.001,
+          -0.892
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          34.87,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            35.47,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          22.993,
+          0.001,
+          -0.791
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1155,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          35.343,
+          0.479,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            35.494,
+            4.07,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": true,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": true,
+        "Drydock/Warehouse West Lamp:collision_layer": 0,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 3,
+        "Guards/PumpWatch:position": [
+          23.166,
+          0.001,
+          -0.69
+        ],
+        "Drydock/Floodgate:opened": true
+      }
+    },
+    {
+      "tick": 1170,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -4.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -2.662,
+            3.384,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.69,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    },
+    {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/TidewatchEditable.tscn",
+        "player": [
+          -4.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera",
+          "position": [
+            -1.167,
+            3.935,
+            14.0
+          ],
+          "rotation_degrees": [
+            -9.728,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 6.69999980926514,
+          "projection": 1
+        },
+        "caught": false,
+        "escaped": false,
+        "lever_pulled": false,
+        "Player:leaning": false,
+        "sensor.exposure": 0.0,
+        "Drydock/Warehouse Shutter:opened": false,
+        "Drydock/Warehouse West Lamp:collision_layer": 8,
+        "Guards/WarehouseWatch:guard_state": 0,
+        "Guards/PumpWatch:guard_state": 0,
+        "Guards/PumpWatch:position": [
+          23.532,
+          0.001,
+          0.0
+        ],
+        "Drydock/Floodgate:opened": false
+      }
+    }
+  ]
+}

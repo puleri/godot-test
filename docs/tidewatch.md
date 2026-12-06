@@ -8,6 +8,10 @@ launch it directly from the project directory.
 godot --path . res://Levels/Tidewatch.tscn
 ```
 
+The expanded chapter continues past the floodgate into the tidal works.
+Open `res://Levels/TidewatchEastQuay.tscn` for the two routes through the
+sluice and the ferry crossing. [East Quay playthroughs](tidewatch-east-quay/README.md)
+
 ## Build in the 3D editor
 
 Open `res://Levels/TidewatchEditable.tscn`. In the Scene tree, expand
@@ -19,7 +23,7 @@ Z = 0. Each platform's deck and collision move together.
 
 - Duplicate steps, catwalks, lamps, shutters, railings, and props from the
   Scene tree. A duplicated lamp can be shot, and a duplicated shutter still
-  opens when Rook leans into it. Keep shutter panels across the walking lane.
+  supports peeking and opens with the interact input. Keep shutter panels across the walking lane.
 - Move **Player** to change the starting point. Move the Hounds in **Guards**
   and their patrol markers in **Routes**. The two regions under **Guard
   Navigation** define where the Hounds can walk and investigate. Move or adjust
@@ -34,21 +38,35 @@ Z = 0. Each platform's deck and collision move together.
 ## Walkthrough
 
 Hold **Ctrl** while moving to sprint at 6.3 m/s. Hold **Shift** to move quietly
-near a Hound. Quiet walk takes priority if both keys are held.
+near a Hound. Quiet walk takes priority if both keys are held. Every fourth sprint footstep
+shows a fading sound ring. Hounds still hear each audible step. Rook's rim
+highlights when the exposure sensor reads deep shade.
 
 1. Walk right from the service dock and keep pressing **D** into the first
    shutter. Rook plants his feet and leans while the camera looks ahead.
-   Release movement to end the peek and let the shutter settle, or keep
-   pressing to lift it and walk through in one motion.
-2. Click the first amber lamp or press **F** to fire at the nearest clear lamp
-   in front of Rook. The shot needs a clear path and has a limited range.
+   Haze blurs the bay beyond a closed shutter and hides its Hounds. Leaning
+   gradually clears the haze while the shutter still blocks the Hounds' view.
+   Release movement for the haze to return, or press **E / Circle** to open
+   the shutter and leave the bay clear. The east quay stays hazy until the
+   floodgate is raised.
+2. Click the first amber lamp or press **F / Square** to fire at the nearest
+   clear target in front of Rook. The shot needs a clear path and has a limited range.
    Jump onto the low step, move to its right edge, then jump onto the
    inspection catwalk. If the far lamp is still on, take it out before
-   crossing. Drop down after the catwalk and continue to the pump house.
-3. Lean into the second shutter. From the doorway, shoot the recessed pump
-   house lamp. Wait until the Hound moves toward the back wall to inspect the
-   glass. Hold **Shift** to walk quietly past it along the foreground lane.
-   Rook is still recognizable at close range, even in darkness.
+   crossing. From the dock beside the low step, **Q / Triangle** grapples
+   up to the marked catwalk perch. Drop down after the catwalk and continue
+   to the pump house.
+3. Peek and open the second shutter. From the doorway, shoot the recessed pump
+   house lamp with the mouse. Wait until the Hound moves toward the back wall
+   to inspect the glass. Hold **Shift** to walk quietly past it along the foreground lane.
+   Rook is still recognizable at close range, even in darkness. The brass
+   bell is a separate slingshot target. The nearest Hound that hears it
+   investigates and a second idle listener holds its lane briefly.
+   At the drain, use **E / Circle** to peek, then press it again to emerge
+   through the far grate. **Q / Triangle** backs out of the peek.
+   At the alcove, use **E / Circle** to hide or leave cover. A Hound passing
+   the alcove while Rook hides earns **Undetected +100** once per Hound per
+   run. The top-left tracker resets on restart.
 4. Jump right onto the raised winch deck. The final lamp can be shot if it
    is still on. Stand by the brass wheel and press **E** to lift the gate.
    Pass through it and keep right to finish at the east quay. **R** restarts
@@ -68,8 +86,8 @@ Tidewatch uses an original floor plan, two Hound patrols, a service catwalk,
 and a winch escape. The shutter and Rook's lean timing are designed for this
 scene. The slingshot borrows the role of the bamboo dart. Each lamp's physical
 light also feeds the existing exposure sensor, so a break changes what guards
-can see and makes a sound at the lamp's location. Tidewatch uses Rook's normal
-jump for the vertical route and the existing layered Hound senses for patrol,
+can see and makes a sound at the lamp's location. Tidewatch offers Rook's normal
+jump and a marked grapple perch for the vertical route and the existing layered Hound senses for patrol,
 suspicion, investigation, and pursuit.
 
 ## Visual continuity
@@ -107,12 +125,17 @@ godot --headless --fixed-fps 60 --script res://tests/test_tidewatch.gd -- --edit
 ```
 
 The route test drives movement, jumps, leaning, keyboard and mouse firing, the
-winch, and restart through Godot input. It also checks shutter occlusion,
-Ctrl sprint, Shift priority, investigation routing, capture, and the escape state.
+winch, and restart through Godot input. Both scene variants also cover shutter
+occlusion, every-fourth-step sprint rings, grapple landing, drain entry and
+exit, drain cancellation, bell investigation and sentry behavior, and a Hound pass that awards points
+only once. The [score playtest](../review/tidewatch/monotone-score/21-undetected-score.png)
+shows the award during a real Hound pass.
 
-The native Forward+ reviews follow the same player-camera landmarks across
-passes, with a separate observer camera for the overview. The escape run
-covers both shutters, the catwalk, the dark pump crossing, and the winch
-through release and restart. A second run deliberately enters the lit patrol
-lane to verify capture and restart. [Escape and restart](../review/tidewatch/final/run.json)
-[Capture and recovery](../review/tidewatch/final/capture/run.json)
+The native Forward+ escape run uses both shutters, the grapple, the bell,
+and the drain before raising the floodgate and restarting.
+[Stealth escape and restart](../review/tidewatch/ink-fog-escape/run.json)
+The pump house views show the haze with the shutter
+[closed](../review/tidewatch/haze-review/pump-01-closed.png), [during the reveal](../review/tidewatch/haze-review/pump-03-early.png),
+and [fully cleared by the peek](../review/tidewatch/haze-review/pump-06-peek.png).
+The capture route deliberately enters the lit patrol lane and checks restart.
+[Earlier capture review](../review/tidewatch/final/capture/run.json)

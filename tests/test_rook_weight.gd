@@ -78,6 +78,8 @@ func _check_contacts(path: String) -> void:
 	await _frames(60)
 	var label := path.get_file()
 	_check(modifier.foot_placement.stride_length > 0.5 and modifier._cape.size() == 3 and modifier._head >= 0, label + " calibrates stride and resolves cape/head bones")
+	if label == "Player_v2.tscn":
+		await _check_stops_between_contacts(player, modifier)
 	# Verify the animation really samples our phase, not merely the counter.
 	player.set_physics_process(false)
 	modifier.active = false
@@ -229,6 +231,37 @@ func _check_contacts(path: String) -> void:
 	_check(not modifier.foot_placement._initialized and modifier.compression == 0, label + " relocation discards old contacts and impact")
 	world.free()
 	await process_frame
+
+func _check_stops_between_contacts(player: CharacterBody3D, modifier: SkeletonModifier3D) -> void:
+	var feet: RefCounted = modifier.foot_placement
+	for offset: int in [7, 19]:
+		player.position = Vector3(0.0, 0.7, 0.0)
+		player.reset_procedural_motion()
+		player._walk_cycle_phase = float(offset) / 24.0
+		await _frames(25)
+		Input.action_press("move_right")
+		await _frames(34)
+		Input.action_release("move_right")
+
+		var stopped_between_contacts := false
+		var worst_stop_step := 0.0
+		var worst_hip_drop := 0.0
+		for frame in 42:
+			var before_left: Vector3 = _pose["Bone.034"].origin
+			var before_right: Vector3 = _pose["Bone.035"].origin
+			var before_hip: Vector3 = _pose["Bone.027"].origin
+			var had_support: bool = feet.planted[0] or feet.planted[1]
+			await _frames(1)
+			if player.get_real_velocity().length() < 0.01:
+				stopped_between_contacts = stopped_between_contacts or not had_support
+				worst_stop_step = maxf(worst_stop_step, before_left.distance_to(_pose["Bone.034"].origin))
+				worst_stop_step = maxf(worst_stop_step, before_right.distance_to(_pose["Bone.035"].origin))
+				worst_hip_drop = maxf(worst_hip_drop, before_hip.y - _pose["Bone.027"].origin.y)
+		_check(stopped_between_contacts, "Release at stride offset %d exercises a stop with neither foot planted" % offset)
+		_check(worst_stop_step < 0.15 and worst_hip_drop < 0.07,
+			"Stride offset %d settles without a foot snap or a hip drop (%.3f / %.3f m)" % [offset, worst_stop_step, worst_hip_drop])
+		_check(feet.planted[0] and feet.planted[1], "Stride offset %d finishes on both feet" % offset)
+
 
 func _yaw_change(before: Basis, after: Basis) -> float:
 	var direction := after * before.inverse() * Vector3.RIGHT

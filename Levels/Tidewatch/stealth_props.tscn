@@ -1,0 +1,263 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+shading_mode = 0
+albedo_color = Color(0.064, 0.058, 0.048, 1)
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+shading_mode = 0
+albedo_color = Color(0.205, 0.183, 0.147, 1)
+
+[sub_resource type="StandardMaterial3D" id="GrateIron"]
+shading_mode = 0
+albedo_color = Color(0.322, 0.29, 0.245, 1)
+
+[sub_resource type="StandardMaterial3D" id="WornEdge"]
+shading_mode = 0
+albedo_color = Color(0.455, 0.406, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+shading_mode = 0
+albedo_color = Color(0.73, 0.58, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="Box"]
+
+[sub_resource type="TorusMesh" id="HookSocket"]
+inner_radius = 0.103
+outer_radius = 0.162
+rings = 12
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="NicheBack"]
+material = SubResource("Ink")
+size = Vector3(1.28, 1.55, 0.09)
+
+[sub_resource type="PrismMesh" id="Lintel"]
+material = SubResource("Iron")
+size = Vector3(1.53, 0.27, 0.44)
+
+[sub_resource type="BoxMesh" id="GratePlate"]
+material = SubResource("Ink")
+size = Vector3(0.92, 0.66, 0.16)
+
+[sub_resource type="BoxMesh" id="GrateBar"]
+material = SubResource("GrateIron")
+size = Vector3(0.063, 0.57, 0.065)
+
+[sub_resource type="BoxMesh" id="GrateRail"]
+material = SubResource("WornEdge")
+size = Vector3(0.98, 0.036, 0.17)
+
+[sub_resource type="CylinderMesh" id="BellShell"]
+material = SubResource("Brass")
+top_radius = 0.104
+bottom_radius = 0.245
+height = 0.39
+radial_segments = 10
+rings = 1
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="BellLip"]
+material = SubResource("WornEdge")
+top_radius = 0.25
+bottom_radius = 0.27
+height = 0.055
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="Clapper"]
+material = SubResource("Brass")
+radius = 0.059
+height = 0.118
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxShape3D" id="BellHitbox"]
+size = Vector3(0.56, 0.52, 0.56)
+
+[node name="StealthProps" type="Node3D"]
+
+[node name="GrappleAnchor" type="Marker3D" parent="."]
+position = Vector3(5.45, 2.31, 0)
+metadata/_edit_group_ = true
+
+[node name="TiePost" type="MeshInstance3D" parent="GrappleAnchor"]
+position = Vector3(0, -0.079, -0.95)
+scale = Vector3(0.15, 0.82, 0.18)
+material_override = SubResource("Iron")
+cast_shadow = 0
+mesh = SubResource("Box")
+
+[node name="MountingPlate" type="MeshInstance3D" parent="GrappleAnchor"]
+position = Vector3(0, 0.28, -0.91)
+scale = Vector3(0.2, 0.29, 0.095)
+material_override = SubResource("WornEdge")
+cast_shadow = 0
+mesh = SubResource("Box")
+
+[node name="Socket" type="MeshInstance3D" parent="GrappleAnchor"]
+position = Vector3(0, 0.45, -0.79)
+rotation = Vector3(1.570796, 0, 0)
+cast_shadow = 0
+material_override = SubResource("Brass")
+mesh = SubResource("HookSocket")
+
+[node name="HidingAlcove" type="Marker3D" parent="."]
+position = Vector3(21.05, 0.48, 0)
+metadata/_edit_group_ = true
+
+[node name="Recess" type="MeshInstance3D" parent="HidingAlcove"]
+position = Vector3(0, 0.29, -1.23)
+cast_shadow = 0
+mesh = SubResource("NicheBack")
+
+[node name="Lintel" type="MeshInstance3D" parent="HidingAlcove"]
+position = Vector3(0, 1.075, -1)
+cast_shadow = 0
+mesh = SubResource("Lintel")
+
+[node name="LeftJamb" type="MeshInstance3D" parent="HidingAlcove"]
+position = Vector3(-0.625, 0.24, -0.97)
+scale = Vector3(0.14, 1.44, 0.42)
+material_override = SubResource("Iron")
+cast_shadow = 0
+mesh = SubResource("Box")
+
+[node name="RightJamb" type="MeshInstance3D" parent="HidingAlcove"]
+position = Vector3(0.625, 0.24, -0.97)
+scale = Vector3(0.14, 1.44, 0.42)
+material_override = SubResource("Iron")
+cast_shadow = 0
+mesh = SubResource("Box")
+
+[node name="JambHighlight" type="MeshInstance3D" parent="HidingAlcove"]
+position = Vector3(-0.568, 0.42, -0.748)
+scale = Vector3(0.026, 1.025, 0.022)
+material_override = SubResource("WornEdge")
+cast_shadow = 0
+mesh = SubResource("Box")
+
+[node name="Threshold" type="MeshInstance3D" parent="HidingAlcove"]
+position = Vector3(0, -0.454, -0.93)
+scale = Vector3(1.23, 0.05, 0.48)
+material_override = SubResource("WornEdge")
+cast_shadow = 0
+mesh = SubResource("Box")
+
+[node name="DrainEntry" type="Marker3D" parent="."]
+position = Vector3(18.95, 0.48, 0)
+metadata/_edit_group_ = true
+
+[node name="Recess" type="MeshInstance3D" parent="DrainEntry"]
+position = Vector3(0, -0.13, -0.91)
+cast_shadow = 0
+mesh = SubResource("GratePlate")
+
+[node name="TopRail" type="MeshInstance3D" parent="DrainEntry"]
+position = Vector3(0, 0.203, -0.83)
+cast_shadow = 0
+mesh = SubResource("GrateRail")
+
+[node name="BottomRail" type="MeshInstance3D" parent="DrainEntry"]
+position = Vector3(0, -0.439, -0.83)
+material_override = SubResource("GrateIron")
+cast_shadow = 0
+mesh = SubResource("GrateRail")
+
+[node name="LeftBar" type="MeshInstance3D" parent="DrainEntry"]
+position = Vector3(-0.32, -0.118, -0.784)
+cast_shadow = 0
+mesh = SubResource("GrateBar")
+
+[node name="CenterBar" type="MeshInstance3D" parent="DrainEntry"]
+position = Vector3(0, -0.118, -0.784)
+cast_shadow = 0
+mesh = SubResource("GrateBar")
+
+[node name="RightBar" type="MeshInstance3D" parent="DrainEntry"]
+position = Vector3(0.32, -0.118, -0.784)
+cast_shadow = 0
+mesh = SubResource("GrateBar")
+
+[node name="DrainExit" type="Marker3D" parent="."]
+position = Vector3(22.9, 0.48, 0)
+metadata/_edit_group_ = true
+
+[node name="Recess" type="MeshInstance3D" parent="DrainExit"]
+position = Vector3(0, -0.13, -0.91)
+cast_shadow = 0
+mesh = SubResource("GratePlate")
+
+[node name="TopRail" type="MeshInstance3D" parent="DrainExit"]
+position = Vector3(0, 0.203, -0.83)
+cast_shadow = 0
+mesh = SubResource("GrateRail")
+
+[node name="BottomRail" type="MeshInstance3D" parent="DrainExit"]
+position = Vector3(0, -0.439, -0.83)
+material_override = SubResource("GrateIron")
+cast_shadow = 0
+mesh = SubResource("GrateRail")
+
+[node name="LeftBar" type="MeshInstance3D" parent="DrainExit"]
+position = Vector3(-0.32, -0.118, -0.784)
+cast_shadow = 0
+mesh = SubResource("GrateBar")
+
+[node name="CenterBar" type="MeshInstance3D" parent="DrainExit"]
+position = Vector3(0, -0.118, -0.784)
+cast_shadow = 0
+mesh = SubResource("GrateBar")
+
+[node name="RightBar" type="MeshInstance3D" parent="DrainExit"]
+position = Vector3(0.32, -0.118, -0.784)
+cast_shadow = 0
+mesh = SubResource("GrateBar")
+
+[node name="BrassBell" type="StaticBody3D" parent="."]
+position = Vector3(21.6, 1.65, -1.8)
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="ShotShape" type="CollisionShape3D" parent="BrassBell"]
+shape = SubResource("BellHitbox")
+
+[node name="BearingPost" type="MeshInstance3D" parent="BrassBell"]
+position = Vector3(0.43, 0.17, -0.57)
+scale = Vector3(0.17, 0.85, 0.12)
+cast_shadow = 0
+material_override = SubResource("Iron")
+mesh = SubResource("Box")
+
+[node name="Crossarm" type="MeshInstance3D" parent="BrassBell"]
+position = Vector3(0.22, 0.5, -0.28)
+scale = Vector3(0.49, 0.09, 0.69)
+cast_shadow = 0
+material_override = SubResource("Iron")
+mesh = SubResource("Box")
+
+[node name="Suspension" type="MeshInstance3D" parent="BrassBell"]
+position = Vector3(0, 0.366, 0)
+scale = Vector3(0.039, 0.23, 0.039)
+cast_shadow = 0
+material_override = SubResource("Iron")
+mesh = SubResource("Box")
+
+[node name="Swing" type="Node3D" parent="BrassBell"]
+position = Vector3(0, 0.26, 0)
+
+[node name="Shell" type="MeshInstance3D" parent="BrassBell/Swing"]
+position = Vector3(0, -0.243, 0)
+cast_shadow = 0
+mesh = SubResource("BellShell")
+
+[node name="Lip" type="MeshInstance3D" parent="BrassBell/Swing"]
+position = Vector3(0, -0.441, 0)
+cast_shadow = 0
+mesh = SubResource("BellLip")
+
+[node name="Clapper" type="MeshInstance3D" parent="BrassBell/Swing"]
+position = Vector3(0, -0.506, 0)
+cast_shadow = 0
+mesh = SubResource("Clapper")

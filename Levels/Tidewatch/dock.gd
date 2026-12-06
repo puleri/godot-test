@@ -221,7 +221,7 @@ func _beam(parent: Node3D, from: Vector3, to: Vector3, thickness: float,
 func _door(x: float, gate := false) -> Node3D:
 	var door := Door.new()
 	door.name = "Floodgate" if gate else "LeanDoor"
-	door.opens_on_lean = not gate
+	door.can_peek = not gate
 	door.position.x = x
 	for z in [-1.48, 1.48]:
 		var jamb_width := 0.25 if z > 0.0 else 0.55

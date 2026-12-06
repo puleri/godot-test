@@ -28,6 +28,7 @@ var _swing_start_cycle: Array[float] = [0.52, 0.52]
 var _settling := -1
 var _settle_time := 0.0
 var _settle_duration := 0.16
+var _regaining_support := false
 var _initialized := false
 var _was_moving := false
 var _was_holding := false
@@ -96,6 +97,7 @@ func reset() -> void:
 	_was_holding = false
 	_settling = -1
 	_settle_time = 0.0
+	_regaining_support = false
 	grounded = false
 	weight_shift = Vector3.ZERO
 	for i in 2:
@@ -116,6 +118,7 @@ func solve_targets(skeleton: Skeleton3D, authored: Array[Transform3D], delta: fl
 			feet[i] = skeleton.global_transform * authored[i]
 			anchors[i] = _on_ground(feet[i], i, true)
 			feet[i] = anchors[i]
+			planted[i] = _contact_valid[i]
 			_swing_from[i] = feet[i]
 		_initialized = true
 	for i in 2:
@@ -196,47 +199,7 @@ func solve_targets(skeleton: Skeleton3D, authored: Array[Transform3D], delta: fl
 			planted[i] = stance and _contact_valid[i]
 			_was_stance[i] = stance
 	else:
-		# Complete the swing, then recover the trailing foot. Also supplies small
-		# alternating pivot steps when turning in place, instead of twisting soles.
-		var desired: Array[Transform3D] = []
-		for i in 2:
-			desired.append(_on_ground(skeleton.global_transform * _idle[i], i))
-		if _was_moving:
-			for i in 2:
-				if not planted[i]:
-					_settling = i
-					_swing_from[i] = feet[i]
-					_settle_time = 0.0
-		if _settling < 0:
-			var worst := 0.0
-			for i in 2:
-				var error := feet[i].origin.distance_to(desired[i].origin) / _leg_length
-				error += feet[i].basis.orthonormalized().get_rotation_quaternion().angle_to(desired[i].basis.orthonormalized().get_rotation_quaternion()) * 0.16
-				if error > maxf(worst, 0.045):
-					worst = error
-					_settling = i
-			if _settling >= 0:
-				_swing_from[_settling] = feet[_settling]
-				_settle_time = 0.0
-		for i in 2:
-			planted[i] = i != _settling and _contact_valid[i]
-			_was_stance[i] = false
-			_early_swing[i] = false
-			if i != _settling:
-				feet[i] = anchors[i]
-		if _settling >= 0:
-			var i := _settling
-			_settle_time += delta
-			var progress := clampf(_settle_time / _settle_duration, 0.0, 1.0)
-			feet[i] = _swing_from[i].interpolate_with(desired[i], smoothstep(0.0, 1.0, progress))
-			feet[i].origin.y += sin(progress * PI) * _leg_length * 0.085
-			if toe_probe_distance > 0.0:
-				feet[i] = _on_ground(feet[i], i, false, true)
-			if progress >= 1.0:
-				anchors[i] = _on_ground(feet[i], i, true)
-				feet[i] = anchors[i]
-				planted[i] = _contact_valid[i]
-				_settling = -1
+		_recover_stance(skeleton, delta)
 	_was_moving = moving and not hold_contacts
 	_was_holding = hold_contacts
 	var support_center := Vector3.ZERO
@@ -255,6 +218,76 @@ func solve_targets(skeleton: Skeleton3D, authored: Array[Transform3D], delta: fl
 	for foot in feet:
 		result.append(skeleton.global_transform.affine_inverse() * foot)
 	return result
+
+
+func _recover_stance(skeleton: Skeleton3D, delta: float) -> void:
+	var desired: Array[Transform3D] = []
+	for i in 2:
+		desired.append(_on_ground(skeleton.global_transform * _idle[i], i))
+	if _was_moving and not planted[0] and not planted[1]:
+		# A stop can fall between contacts. Land the foot with the shorter
+		# recovery step first so support comes back without a lunge.
+		_begin_recovery(_first_recovery_foot(desired), true)
+	elif _settling < 0:
+		var worst := 0.045
+		var next := -1
+		for i in 2:
+			var error := feet[i].origin.distance_to(desired[i].origin) / _leg_length
+			error += feet[i].basis.orthonormalized().get_rotation_quaternion().angle_to(desired[i].basis.orthonormalized().get_rotation_quaternion()) * 0.16
+			if not planted[i] and _contact_valid[i]:
+				# Finish the unplanted foot before moving an existing support.
+				error += 1.0
+			if error > worst:
+				worst = error
+				next = i
+		if next >= 0:
+			_begin_recovery(next)
+
+	for i in 2:
+		_was_stance[i] = false
+		_early_swing[i] = false
+		if i == _settling:
+			planted[i] = false
+		elif planted[i]:
+			feet[i] = anchors[i]
+	if _settling < 0:
+		return
+
+	var index := _settling
+	var destination := desired[index]
+	_settle_time += delta
+	var duration := _settle_duration * 0.75 if _regaining_support else _settle_duration
+	var progress := clampf(_settle_time / duration, 0.0, 1.0)
+	feet[index] = _swing_from[index].interpolate_with(destination, smoothstep(0.0, 1.0, progress))
+	if not _regaining_support:
+		feet[index].origin.y += sin(progress * PI) * _leg_length * 0.085
+	if toe_probe_distance > 0.0:
+		feet[index] = _on_ground(feet[index], index, false, true)
+	if progress >= 1.0:
+		anchors[index] = _on_ground(feet[index], index, true)
+		feet[index] = anchors[index]
+		planted[index] = _contact_valid[index]
+		_settling = -1
+
+
+func _begin_recovery(index: int, regain_support := false) -> void:
+	_settling = index
+	_swing_from[index] = feet[index]
+	_settle_time = 0.0
+	_regaining_support = regain_support
+
+
+func _first_recovery_foot(desired: Array[Transform3D]) -> int:
+	var nearest := INF
+	var index := 0
+	for i in 2:
+		if _floor_below(desired[i].origin).is_empty():
+			continue
+		var distance := feet[i].origin.distance_squared_to(desired[i].origin)
+		if distance < nearest:
+			nearest = distance
+			index = i
+	return index
 
 
 func _on_ground(pose: Transform3D, index: int, bind_contact := false, lift_only := false) -> Transform3D:

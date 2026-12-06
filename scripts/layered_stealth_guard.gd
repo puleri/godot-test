@@ -150,7 +150,7 @@ func _update_awareness(delta: float) -> void:
 		_change_state(GuardState.SEARCH)
 
 
-func hear_sound(at: Vector3, audible_radius: float, kind := "SOUND") -> bool:
+func can_hear_sound(at: Vector3, audible_radius: float) -> bool:
 	if not active or not navigation_ready or player_visible or guard_state == GuardState.CHASE:
 		return false
 	var reach := minf(hearing_range, audible_radius)
@@ -158,7 +158,11 @@ func hear_sound(at: Vector3, audible_radius: float, kind := "SOUND") -> bool:
 	query.exclude = [get_rid()]
 	if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 		reach *= sound_wall_transmission
-	if global_position.distance_to(at) > reach:
+	return global_position.distance_to(at) <= reach
+
+
+func hear_sound(at: Vector3, audible_radius: float, kind := "SOUND") -> bool:
+	if not can_hear_sound(at, audible_radius):
 		return false
 	_suspicion_bubble.show_audio_alert()
 	# Repeat sounds remain visible, but do not redirect an ongoing investigation.

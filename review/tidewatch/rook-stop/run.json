@@ -1,0 +1,16 @@
+[
+  {
+    "both_feet_planted": true,
+    "peak_hip_drop_m": 0.00355923175811768,
+    "peak_stationary_ankle_delta_m": 0.0312558151781559,
+    "stop_between_contacts": true,
+    "stride_offset": 7
+  },
+  {
+    "both_feet_planted": true,
+    "peak_hip_drop_m": 0.00275337696075439,
+    "peak_stationary_ankle_delta_m": 0.0592015385627747,
+    "stop_between_contacts": true,
+    "stride_offset": 19
+  }
+]

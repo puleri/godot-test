@@ -31,7 +31,9 @@ holds its position and orientation during support, then lifts along a smooth
 swing toward its next placement. A foot approaching its reach limit can lift
 early, which avoids dragging a sole during abrupt starts or direction changes.
 On stopping, the current swing finishes and the trailing foot takes a short
-recovery step. Only one recovery/pivot step runs at a time.
+recovery step. If both feet were between contacts, the shorter recovery step
+lands first from the current pose. The other foot stays in place until its turn,
+then steps into idle. Only one recovery or pivot step runs at a time.
 
 Ground probes use the player's collision mask and exclude its own body. Ankle
 clearance is calibrated from the idle and capsule; probes adjust placement height

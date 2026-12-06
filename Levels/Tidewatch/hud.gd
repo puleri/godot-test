@@ -1,65 +1,38 @@
 extends CanvasLayer
 
+const STYLED_HUD := preload("res://UI/StyledHUD.tscn")
+const SCORE_FONT := preload("res://UI/Fonts/ROOK-BLOCK.otf")
 const INK := Color("171613")
 const CREAM := Color("f1e6cc")
 const MUTED := Color("c4b9a1")
 const GOLD := Color("e2c590")
+const SCORE_POSITION := Vector2(28, 24)
+const SHUTTER_APPROACH_HINT := "Lean to peek     E / Circle   Open shutter"
 
-var _objective: Label
-var _hint: Label
-var _visibility: Label
-var _danger: Label
-var _target: Label
+var score := 0
+var _eye: AlertEye
+var _score_value: Label
+var _score_award: VBoxContainer
+var _score_reason: Label
+var _score_delta: Label
+var _award_tween: Tween
+var _interaction_panel: PanelContainer
+var _interaction_hint: Label
 var _result: PanelContainer
 var _result_title: Label
 var _result_detail: Label
+var _result_restart: Label
 
 
 func _ready() -> void:
 	layer = 5
-	var panel := _panel()
-	panel.position = Vector2(25, 22)
-	add_child(panel)
-	var lines := VBoxContainer.new()
-	panel.add_child(lines)
-	lines.add_child(_label("Tidewatch", 15, GOLD))
-	_objective = _label("", 25, CREAM)
-	lines.add_child(_objective)
+	var styled_hud := STYLED_HUD.instantiate()
+	add_child(styled_hud)
+	_eye = styled_hud.get_node("Control/EyeAnchor/AlertEye")
+	_eye.texture_progress_bar.tint_under.a = 0.38
 
-	var status := _panel()
-	add_child(status)
-	status.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	status.offset_left = -225
-	status.offset_right = -25
-	status.offset_top = 22
-	var status_lines := VBoxContainer.new()
-	status.add_child(status_lines)
-	_visibility = _label("", 19, MUTED)
-	_danger = _label("", 15, GOLD)
-	status_lines.add_child(_visibility)
-	status_lines.add_child(_danger)
-
-	var help := _panel()
-	add_child(help)
-	help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	help.offset_top = -84
-	help.offset_bottom = -16
-	help.offset_left = 25
-	help.offset_right = -25
-	var help_lines := VBoxContainer.new()
-	help.add_child(help_lines)
-	_hint = _label("", 21, CREAM)
-	help_lines.add_child(_hint)
-	help_lines.add_child(_label("A / D  Move & lean     Space  Jump     Ctrl  Sprint     Shift  Quiet walk     Click / F  Slingshot     E  Winch     R  Restart", 15, MUTED))
-
-	_target = _label("◇", 42, CREAM)
-	_target.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_target.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_target.size = Vector2(56, 56)
-	_target.add_theme_color_override("font_outline_color", INK)
-	_target.add_theme_constant_override("outline_size", 7)
-	add_child(_target)
-	_target.hide()
+	_build_score()
+	_build_interaction_hint()
 
 	_result = _panel()
 	add_child(_result)
@@ -78,30 +51,111 @@ func _ready() -> void:
 	_result_detail = _label("", 20, MUTED)
 	_result_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	result_lines.add_child(_result_detail)
-	var restart := _label("R   RESTART", 16, GOLD)
-	restart.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	result_lines.add_child(restart)
+	_result_restart = _label("R   RESTART", 16, GOLD)
+	_result_restart.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	result_lines.add_child(_result_restart)
 	_result.hide()
 
 
-func update_display(objective: String, hint: String, exposure: float, danger: String) -> void:
-	_objective.text = objective
-	_hint.text = hint
-	_visibility.text = "IN SHADOW" if exposure <= 0.12 else ("IN DIM LIGHT" if exposure < 0.30 else "IN LIGHT")
-	_visibility.add_theme_color_override("font_color", MUTED.lerp(CREAM, minf(exposure * 2.5, 1.0)))
-	_danger.text = danger
-	_danger.visible = not danger.is_empty()
+func _build_score() -> void:
+	var lines := VBoxContainer.new()
+	lines.name = "ScoreTracker"
+	lines.position = SCORE_POSITION
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lines.add_theme_constant_override("separation", -2)
+	add_child(lines)
+	lines.add_child(_score_label("SCORE", 18))
+	_score_value = _score_label(str(score), 42)
+	lines.add_child(_score_value)
+
+	_score_award = VBoxContainer.new()
+	_score_award.name = "ScoreAward"
+	_score_award.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_score_award.add_theme_constant_override("separation", 1)
+	add_child(_score_award)
+	_score_reason = _score_label("", 20)
+	_score_delta = _score_label("", 31)
+	_score_award.add_child(_score_reason)
+	_score_award.add_child(_score_delta)
+	_score_award.hide()
 
 
-func set_target(at: Vector2) -> void:
-	_target.visible = at.is_finite()
-	if _target.visible:
-		_target.position = at - _target.size * 0.5
+func _score_label(content: String, pixels: int) -> Label:
+	# Rook Block embeds the eye and coin's paper tint in its color glyphs.
+	var label := _label(content, pixels, Color.WHITE)
+	label.add_theme_font_override("font", SCORE_FONT)
+	label.add_theme_color_override("font_outline_color", INK)
+	label.add_theme_constant_override("outline_size", 4)
+	return label
 
 
-func show_result(title: String, detail: String) -> void:
+func _build_interaction_hint() -> void:
+	var placement := CenterContainer.new()
+	placement.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(placement)
+	placement.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	placement.offset_top = -105
+	placement.offset_bottom = -31
+	_interaction_panel = _panel()
+	placement.add_child(_interaction_panel)
+	_interaction_hint = _label("", 21, CREAM)
+	_interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_interaction_panel.add_child(_interaction_hint)
+	_interaction_panel.hide()
+	_warm_shutter_hint()
+
+
+func _warm_shutter_hint() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	# Rook Block rasterizes its color glyphs on first draw at each viewport scale.
+	# Fill that cache during HUD setup using a canvas item that is never displayed.
+	var canvas := RenderingServer.canvas_item_create()
+	var font := _interaction_hint.get_theme_font("font")
+	font.draw_string(
+		canvas, Vector2.ZERO, SHUTTER_APPROACH_HINT, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		_interaction_hint.get_theme_font_size("font_size"), CREAM,
+		TextServer.JUSTIFICATION_KASHIDA | TextServer.JUSTIFICATION_WORD_BOUND,
+		TextServer.DIRECTION_AUTO, TextServer.ORIENTATION_HORIZONTAL, get_viewport().get_oversampling()
+	)
+	RenderingServer.free_rid(canvas)
+
+
+func add_score(points: int, reason: String) -> void:
+	score += points
+	_score_value.text = str(score)
+	_score_reason.text = reason
+	_score_delta.text = "+%d" % points
+	if _award_tween != null:
+		_award_tween.kill()
+	var start := SCORE_POSITION + Vector2(0, 86)
+	_score_award.position = start
+	_score_award.modulate.a = 1.0
+	_score_award.show()
+	_award_tween = create_tween()
+	_award_tween.tween_interval(0.65)
+	_award_tween.tween_property(_score_award, "position:y", start.y - 14, 0.55)
+	_award_tween.parallel().tween_property(_score_award, "modulate:a", 0.0, 0.55)
+	_award_tween.tween_callback(_score_award.hide)
+
+
+func set_interaction_hint(message: String) -> void:
+	_interaction_hint.text = message
+	_interaction_panel.visible = not message.is_empty() and not _result.visible
+
+
+func update_display(sensor: StealthExposureSensor, concealed := false) -> void:
+	_eye.location_hidden = concealed or sensor.exposure <= sensor.hidden_threshold
+
+
+func show_result(title: String, detail: String, restart_hint := "R   RESTART") -> void:
+	if _result.visible:
+		return
+	_eye.freeze()
+	_interaction_panel.hide()
 	_result_title.text = title
 	_result_detail.text = detail
+	_result_restart.text = restart_hint
 	_result.show()
 
 

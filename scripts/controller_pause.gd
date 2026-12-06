@@ -1,9 +1,18 @@
 extends CanvasLayer
 ## Options pauses gameplay; the opening cinematic retains its own skip input.
+const DEFAULT_CONTROL_LINES := [
+	"Left stick / D-pad  •  Move in any direction",
+	"Cross  •  Jump / dialogue     Circle  •  Interact",
+	"R1  •  Run     L1  •  Quiet walk",
+	"Triangle  •  Bell / peek     L3  •  Vision / HUD",
+	"Share  •  Map",
+]
+
 var active := false
 var _closing := false
 var _overlay: Control
 var _panel: VBoxContainer
+var _controls: VBoxContainer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -21,14 +30,16 @@ func _ready() -> void:
 	panel.position -= Vector2(280, 230)
 	panel.size = Vector2(560, 460)
 	panel.add_theme_constant_override("separation", 16)
-	for line in ["PAUSED", "Left stick / D-pad  •  Move in any direction", "Cross  •  Jump / dialogue     Circle  •  Interact", "R1  •  Run     L1  •  Quiet walk", "Triangle  •  Bell / peek     L3  •  Vision / HUD", "Share  •  Map"]:
-		var label := Label.new()
-		label.text = line
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override("font_size", 28 if line == "PAUSED" else 18)
-		panel.add_child(label)
+	var heading := Label.new()
+	heading.text = "PAUSED"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 28)
+	panel.add_child(heading)
+	_controls = VBoxContainer.new()
+	_controls.add_theme_constant_override("separation", 16)
+	panel.add_child(_controls)
 	var resume := Button.new()
-	resume.text = "Resume  —  Cross / Circle / Options"
+	resume.text = "Resume  —  Esc / Cross / Circle / Options"
 	resume.pressed.connect(_resume)
 	panel.add_child(resume)
 	var restart := Button.new()
@@ -50,9 +61,25 @@ func _update_layout() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_game") and not get_tree().paused:
 		get_viewport().set_input_as_handled()
+		_update_controls()
 		active = true
 		_overlay.show()
 		get_tree().paused = true
+
+func _update_controls() -> void:
+	for child in _controls.get_children():
+		_controls.remove_child(child)
+		child.queue_free()
+	var scene := get_tree().current_scene
+	var lines := PackedStringArray(DEFAULT_CONTROL_LINES)
+	if scene != null and scene.has_method("pause_control_lines"):
+		lines = scene.pause_control_lines()
+	for line in lines:
+		var label := Label.new()
+		label.text = line
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size", 18)
+		_controls.add_child(label)
 
 func _input(event: InputEvent) -> void:
 	if not active:

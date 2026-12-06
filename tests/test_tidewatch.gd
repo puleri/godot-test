@@ -66,18 +66,35 @@ func jump_to(to: float) -> void:
 
 func lean_open(index: int) -> void:
 	var door: Node3D = level.dock.doors[index]
+	var inside := door.global_position.x + 1.5
+	var next_door: Node3D = level.dock.doors[index + 1] if index == 0 else level.dock.escape_gate
+	var guard: LayeredStealthGuard = level.get_node("Guards").get_child(index)
+	check(not level.fog.can_see_x(inside), "closed shutter %d masks its bay" % index)
+	check(not guard.visible and guard.active, "haze hides the Hound while its patrol remains active")
 	Input.action_press("move_right")
 	for i in 30:
 		if player.leaning:
 			break
 		await tick(1)
 	var contact_x := player.position.x
-	await tick(10)
-	check(player.leaning and not door.opened and door.progress > 0, "walking into shutter %d starts a peek" % index)
+	await tick(5)
+	var density: float = level.fog._transition_density.y
+	check(density > 0.0 and density < 1.0, "peek starts an eased haze transition")
+	await tick(40)
+	check(player.leaning and not door.opened and door.get_node("Panel").collision_layer == 1, "walking into shutter %d starts a peek" % index)
 	check(absf(player.position.x - contact_x) < 0.1, "Rook plants his feet during the peek")
+	check(level.fog.can_see_x(inside), "peeking reveals the next bay")
+	check(guard.visible and is_equal_approx(level.fog.hound_visibility_at(guard.position.x), 1.0), "the Hound appears as the haze clears")
+	check(not level.fog.can_see_x(next_door.global_position.x + 1.0), "peeking keeps the farther door occluded")
 	Input.action_release("move_right")
-	await tick(18)
-	check(not player.leaning and not door.opened and is_zero_approx(door.progress), "releasing movement closes the cracked shutter")
+	await tick(5)
+	density = level.fog._transition_density.y
+	check(not guard.visible and density > 0.0 and density < 1.0, "release hides the Hound while the haze returns")
+	await tick(33)
+	check(not player.leaning and not door.opened, "releasing movement ends the peek")
+	check(not level.fog.can_see_x(inside), "ending the peek masks the bay again")
+	await key(KEY_E)
+	check(level.fog.can_see_x(inside), "open shutter leaves the bay visible")
 	Input.action_press("move_right")
 	for i in 60:
 		if player.position.x > door.position.x + 0.2:
@@ -85,7 +102,7 @@ func lean_open(index: int) -> void:
 		await tick(1)
 	Input.action_release("move_right")
 	await tick(2)
-	check(door.opened and player.position.x > door.position.x, "continued movement opens and crosses shutter %d" % index)
+	check(door.opened and player.position.x > door.position.x, "Interact opens shutter %d before crossing" % index)
 
 
 func click_lamp(index: int) -> void:
@@ -118,12 +135,12 @@ func run() -> void:
 	check(player.is_on_floor(), "Rook is grounded")
 	check(is_equal_approx(player.max_walk_speed, 4.2) and is_equal_approx(guards[0].run_speed, 4.6) and is_equal_approx(guards[0].walk_speed, 0.8), "shared movement values")
 	check(NavigationServer3D.map_get_path(guards[0]._agent.get_navigation_map(), Vector3(11, 0, 0), Vector3(6.35, 0, 0), true).size() > 1, "guard has connected navigation")
+	await key(KEY_E)
+	check(not level.lever_pulled, "cannot use winch remotely")
 	await go(0.64)
 	await click_lamp(0)
 	await tick(22)
 	check(level.dock.lamps[0].collision_layer == 8, "shutter occludes actual mouse shot")
-	await key(KEY_E)
-	check(not level.lever_pulled, "cannot use winch remotely")
 	await lean_open(0)
 	await key(KEY_F)
 	await tick(22)
@@ -157,8 +174,10 @@ func run() -> void:
 	await go(26.64)
 	await key(KEY_F)
 	await tick(20)
+	check(not level.fog.can_see_x(35.6), "closed floodgate masks the east quay")
 	await key(KEY_E)
 	check(level.lever_pulled and level.dock.escape_gate.opened, "winch raises floodgate")
+	check(level.fog.can_see_x(35.6), "raising the floodgate reveals the east quay")
 	await go(35.6)
 	check(level.escaped, "arrival at east quay clears scene")
 	await key(KEY_R)
@@ -190,6 +209,7 @@ func run() -> void:
 	await create_timer(0.2, true, false, true).timeout
 	unload_current_scene()
 	await tick(10)
+	await check_stealth_features(scene_path)
 	if editable:
 		await check_authored_edits(scene_path)
 	quit(int(failed))
@@ -218,12 +238,94 @@ func check_authored_edits(scene_path: String) -> void:
 	var ground_ray := PhysicsRayQueryParameters3D.create(Vector3(3.45, 1.4, 0), Vector3(3.45, 0.8, 0), 1)
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(ground_ray)
 	check(is_equal_approx(hit.get("position", Vector3.ZERO).y, 1.25), "moving a step also moves its collision")
+	check(is_equal_approx(level.fog.visibility_span.y, shutter.global_position.x), "fog uses the nearest authored shutter's actual transform")
 	await key(KEY_F)
 	await tick(24)
 	check(lamp.collision_layer == 0, "duplicating a lamp keeps it shootable")
 	Input.action_press("move_right")
-	await tick(100)
+	await tick(85)
+	await key(KEY_E)
+	await tick(20)
 	Input.action_release("move_right")
 	check(shutter.opened and player.position.x > shutter.position.x, "duplicating a shutter keeps it playable")
+	unload_current_scene()
+	await tick(10)
+
+
+func check_stealth_features(scene_path: String) -> void:
+	change_scene_to_file(scene_path)
+	await scene_changed
+	level = current_scene
+	player = level.player
+	await tick(25)
+	var sprint_rings := []
+	level.child_entered_tree.connect(func(child: Node) -> void:
+		if child.name == "SoundRing":
+			sprint_rings.append(level._sprint_steps)
+	)
+	set_key(KEY_D, true)
+	set_key(KEY_CTRL, true)
+	await tick(50)
+	set_key(KEY_D, false)
+	set_key(KEY_CTRL, false)
+	await tick(5)
+	check(sprint_rings == [4], "a fading sound ring appears only on the fourth sprint step")
+	var guards := level.get_node("Guards").get_children()
+	var warehouse: LayeredStealthGuard = guards[0]
+	var pump: LayeredStealthGuard = guards[1]
+	player.position = Vector3(2.4, 0.49, 0)
+	level.dock.doors[0].open()
+	await tick(3)
+	await key(KEY_Q)
+	await tick(52)
+	check(player.position.distance_to(level.grapple_anchor.global_position) < 0.2 and player.is_on_floor(), "grapple reaches the catwalk deck")
+	check(not player.interaction_locked, "grapple releases movement at the perch")
+
+	level.dock.doors[1].open()
+	player.position = level.drain_entry.global_position
+	await tick(5)
+	await key(KEY_E)
+	check(player.concealed and player.drain_exit == level.drain_exit, "drain peek conceals Rook at the entry")
+	await key(KEY_Q)
+	check(not player.concealed and player.position.distance_to(level.drain_entry.global_position) < 0.15, "cancel restores movement at the drain entry")
+	await tick(3)
+	await key(KEY_E)
+	await key(KEY_E)
+	check(not player.concealed and player.position.distance_to(level.drain_exit.global_position) < 0.2, "confirmed drain exit crosses the pump house")
+	check(level.hud.score == 0, "drain traversal does not award a hiding pass")
+
+	# Start from a known patrol layout, then let the Hound walk under its own controller.
+	player.position = level.alcove.global_position - Vector3.RIGHT * 0.25
+	pump.position = Vector3(23.6, 0, 0)
+	pump._change_state(StealthGuard.GuardState.PATROL)
+	await tick(5)
+	await key(KEY_E)
+	check(player.concealed and player.interaction_locked, "Interact takes cover at the alcove")
+	for i in 610:
+		if level.hud.score > 0:
+			break
+		await tick(1)
+	check(level.hud.score == 100 and not level.caught, "a Hound passing while Rook hides awards Undetected +100")
+	await tick(610)
+	check(level.hud.score == 100, "repeat passes by that Hound do not farm score")
+	await key(KEY_E)
+	check(not player.concealed and not player.interaction_locked, "Interact leaves the alcove")
+
+	# Put both patrols within earshot and fire from the open shutter.
+	pump.position = Vector3(23.6, 0, 0)
+	pump._change_state(StealthGuard.GuardState.PATROL)
+	warehouse.position = Vector3(11.2, 0, 0)
+	warehouse._change_state(StealthGuard.GuardState.PATROL)
+	player.position = Vector3(17.82, 0.49, 0)
+	await tick(5)
+	await key(KEY_F)
+	await tick(25)
+	check(pump.investigation_reason == "BELL", "the slingshot rings the bell and redirects the pump Hound")
+	check(warehouse.watch_remaining > 0 and warehouse.guard_state != StealthGuard.GuardState.SEARCH, "the second audible Hound holds its lane")
+	var sentry_x := warehouse.position.x
+	await tick(45)
+	check(absf(warehouse.position.x - sentry_x) < 0.15, "sentry stops patrolling while holding the lane")
+	await key(KEY_R)
+	check(current_scene != level and current_scene.hud.score == 0, "restart resets run score")
 	unload_current_scene()
 	await tick(10)

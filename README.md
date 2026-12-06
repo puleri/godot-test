@@ -18,6 +18,10 @@ Advance past the final comic panel with Space or Cross, or open `Levels/Midnight
 
 The earlier Dead Letter Lift experiment remains available as a standalone scene under Levels.
 
+## Tidewatch · East Quay
+
+Open `Levels/TidewatchEastQuay.tscn` and press **F6**. Raise the floodgate, then pick the watched tidewalk or the gantry over the sluice. Take the chain ferry to the far quay. [Routes and playthroughs](docs/tidewatch-east-quay/README.md)
+
 ## PlayStation controller
 
 Connect a DualShock/DualSense through macOS Bluetooth or USB, then run the game.

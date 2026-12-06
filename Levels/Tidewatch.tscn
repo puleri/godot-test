@@ -5,23 +5,20 @@
 [ext_resource type="Script" path="res://Levels/Tidewatch/rook.gd" id="player"]
 [ext_resource type="Script" path="res://scripts/stealth_exposure_sensor.gd" id="sensor"]
 [ext_resource type="PackedScene" path="res://Characters/Hound/hound_npc.tscn" id="hound"]
-[ext_resource type="Script" path="res://scripts/layered_stealth_guard.gd" id="guard"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/guard.gd" id="guard"]
 [ext_resource type="PackedScene" path="res://scenes/BlockPrintLighting.tscn" id="print"]
 [ext_resource type="Shader" path="res://Materials/block_print_lighting.gdshader" id="print_shader"]
+[ext_resource type="PackedScene" path="res://Levels/Tidewatch/stealth_props.tscn" id="stealth_props"]
 
 [sub_resource type="Environment" id="HarborNight"]
 background_mode = 1
 background_color = Color(0.28, 0.27, 0.25, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.72, 0.68, 0.60, 1)
-ambient_light_energy = 0.063
+ambient_light_source = 1
 reflected_light_source = 1
 
 [sub_resource type="ShaderMaterial" id="TidewatchPrint"]
 shader = ExtResource("print_shader")
-shader_parameter/preserve_black = true
-shader_parameter/middle_threshold = 0.124
-shader_parameter/middle_strength = 0.24
+shader_parameter/middle_threshold = 0.23
 
 [node name="Tidewatch" type="Node3D"]
 script = ExtResource("level")
@@ -30,9 +27,9 @@ script = ExtResource("level")
 environment = SubResource("HarborNight")
 
 [node name="MoonFill" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.698132, -0.418879, -0.174533)
-light_color = Color(0.82, 0.78, 0.72, 1)
-light_energy = 0.115
+rotation_degrees = Vector3(-49, -32, 0)
+light_color = Color(0.6156863, 0.6784314, 0.827451, 1)
+light_energy = 0.045
 
 [node name="BlockPrintLighting" parent="." instance=ExtResource("print")]
 
@@ -54,6 +51,8 @@ overview_camera_path = NodePath("../Camera")
 
 [node name="ExposureSensor" type="Node3D" parent="Player"]
 script = ExtResource("sensor")
+
+[node name="StealthProps" parent="." instance=ExtResource("stealth_props")]
 
 [node name="Routes" type="Node3D" parent="."]
 
@@ -82,6 +81,7 @@ script = ExtResource("guard")
 player_path = NodePath("../../Player")
 route_path = NodePath("../../Routes/Warehouse")
 has_lamp = false
+hearing_range = 16.0
 show_vision = false
 sight_range = 7.5
 navigation_height_offset = 0.0
