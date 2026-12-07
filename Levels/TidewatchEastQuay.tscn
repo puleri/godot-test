@@ -1,40 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cpewxar6c1uem"]
 
-[ext_resource type="PackedScene" path="res://Levels/TidewatchEditable.tscn" id="1"]
-[ext_resource type="Script" path="res://Levels/Tidewatch/east_quay.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://by4borl1voyy1" path="res://Levels/TidewatchEditable.tscn" id="1"]
+[ext_resource type="Script" uid="uid://cquc64khcawxv" path="res://Levels/Tidewatch/east_quay.gd" id="2"]
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/EastQuay.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/EastQuayEnvironment.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/EastQuayWatch.tscn" id="5"]
-[ext_resource type="Script" path="res://Levels/Tidewatch/opening_iris.gd" id="6"]
-[ext_resource type="Shader" path="res://Levels/Tidewatch/opening_iris.gdshader" id="7"]
+[ext_resource type="Script" uid="uid://dxta82me44cp7" path="res://Levels/Tidewatch/opening_iris.gd" id="6"]
+[ext_resource type="Shader" uid="uid://cfm4pmjejo1lg" path="res://Levels/Tidewatch/opening_iris.gdshader" id="7"]
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/QuayFacades.tscn" id="8"]
-[ext_resource type="Script" path="res://Levels/Tidewatch/facade_reveal.gd" id="9"]
+[ext_resource type="Script" uid="uid://bgvfilm7xpu5h" path="res://Levels/Tidewatch/facade_reveal.gd" id="9"]
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/QuayWorkLantern.tscn" id="10"]
 
-[sub_resource type="ShaderMaterial" id="OpeningIris"]
-resource_local_to_scene = true
-shader = ExtResource("7")
-
 [sub_resource type="NavigationMesh" id="SluiceNav"]
-vertices = PackedVector3Array(42.9, -1.15, -2.2, 52.8, -1.15, -2.2, 52.8, -1.15, -0.60, 42.9, -1.15, -0.60)
+vertices = PackedVector3Array(42.9, -1.15, -2.2, 52.8, -1.15, -2.2, 52.8, -1.15, -0.6, 42.9, -1.15, -0.6)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
 
-[sub_resource type="BoxShape3D" id="SluiceBaffleShape"]
-size = Vector3(0.30, 1.65, 1.96)
-
-[sub_resource type="StandardMaterial3D" id="SluiceBaffleIron"]
-albedo_color = Color(0.16, 0.15, 0.13, 1)
-roughness = 0.93
-emission_enabled = true
-emission = Color(0.23, 0.21, 0.18, 1)
-emission_energy_multiplier = 0.40
-
-[sub_resource type="BoxMesh" id="SluiceBaffle"]
-material = SubResource("SluiceBaffleIron")
-size = Vector3(0.30, 1.65, 1.96)
-
 [sub_resource type="SphereShape3D" id="LampShape"]
-radius = 0.20
+radius = 0.2
 
 [sub_resource type="StandardMaterial3D" id="LampGlass"]
 shading_mode = 0
@@ -50,7 +32,7 @@ roughness = 0.89
 
 [sub_resource type="BoxMesh" id="LampHood"]
 material = SubResource("LampIron")
-size = Vector3(0.40, 0.08, 0.37)
+size = Vector3(0.4, 0.08, 0.37)
 
 [sub_resource type="BoxMesh" id="LampRib"]
 material = SubResource("LampIron")
@@ -60,150 +42,190 @@ size = Vector3(0.029, 0.31, 0.031)
 material = SubResource("LampIron")
 size = Vector3(0.065, 0.065, 0.54)
 
-[node name="TidewatchEastQuay" instance=ExtResource("1")]
+[sub_resource type="BoxShape3D" id="SluiceBaffleShape"]
+size = Vector3(0.3, 1.65, 1.96)
+
+[sub_resource type="StandardMaterial3D" id="SluiceBaffleIron"]
+albedo_color = Color(0.16, 0.15, 0.13, 1)
+roughness = 0.93
+emission_enabled = true
+emission = Color(0.23, 0.21, 0.18, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="BoxMesh" id="SluiceBaffle"]
+material = SubResource("SluiceBaffleIron")
+size = Vector3(0.3, 1.65, 1.96)
+
+[sub_resource type="ShaderMaterial" id="OpeningIris"]
+resource_local_to_scene = true
+shader = ExtResource("7")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/progress = 0.0
+
+[node name="TidewatchEastQuay" unique_id=698064013 instance=ExtResource("1")]
 script = ExtResource("2")
 escape_marker = NodePath("EastQuay/Finish")
 
-[node name="Player" parent="." index="4"]
+[node name="MoonFill" parent="." index="1" unique_id=888967568]
+transform = Transform3D(0.8480481, 0.39993513, -0.3476583, 0, 0.656059, 0.75470954, 0.52991927, -0.64002997, 0.5563696, 0, 0, 0)
+
+[node name="Player" parent="." index="4" unique_id=807285594]
 camera_x_limits = Vector2(-0.8, 85.7)
 camera_downward_follow = 0.56
 
-[node name="MeshInstance 1" parent="Drydock/Harbor Backdrop" index="0"]
-transform = Transform3D(0.60454545, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, -0.94, -29)
+[node name="SluiceWatch" type="Node3D" parent="Routes" parent_id_path=PackedInt32Array(456537604) index="2" unique_id=992909330]
 
-[node name="MeshInstance 63" parent="Drydock/Harbor Backdrop" index="62"]
+[node name="West" type="Marker3D" parent="Routes/SluiceWatch" index="0" unique_id=1273692035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.3, -1.15, -0.95)
+
+[node name="East" type="Marker3D" parent="Routes/SluiceWatch" index="1" unique_id=1301923234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.5, -1.15, -0.95)
+
+[node name="EastWatch" parent="Guards" parent_id_path=PackedInt32Array(352302855) index="2" unique_id=1657667769 instance=ExtResource("5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 51.8, -1.15, -0.95)
+suspicion_cap = 0.35
+suspicion_per_second = 0.25
+uncertain_investigation_delay = 0.8
+alerted_detection_multiplier = 0.3
+field_of_view_degrees = 80.0
+eye_height = 0.75
+player_sight_offset = Vector3(0, 0.5, 0)
+sight_blocker_mask = 1
+seconds_to_forget = 2.0
+lose_sight_delay = 0.65
+pursuit_response = 30.0
+pursuit_repath_seconds = 0.05
+weighted_motion_enabled = true
+guard_motion_strength = 1.0
+sight_light_path = NodePath("SightLight")
+
+[node name="MeshInstance 1" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="0" unique_id=955945741]
+transform = Transform3D(0.6045455, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, -0.94, -29)
+
+[node name="MeshInstance 63" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="62" unique_id=881273421]
 visible = false
 
-[node name="MeshInstance 64" parent="Drydock/Harbor Backdrop" index="63"]
+[node name="MeshInstance 64" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="63" unique_id=1133495085]
 visible = false
 
-[node name="MeshInstance 65" parent="Drydock/Harbor Backdrop" index="64"]
+[node name="MeshInstance 65" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="64" unique_id=1023549357]
 visible = false
 
-[node name="MeshInstance 66" parent="Drydock/Harbor Backdrop" index="65"]
+[node name="MeshInstance 66" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="65" unique_id=167412877]
 visible = false
 
-[node name="MeshInstance 67" parent="Drydock/Harbor Backdrop" index="66"]
+[node name="MeshInstance 67" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="66" unique_id=172166243]
 visible = false
 
-[node name="MeshInstance 83" parent="Drydock/Harbor Backdrop" index="82"]
+[node name="MeshInstance 83" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="82" unique_id=1168525485]
 visible = false
 
-[node name="MeshInstance 84" parent="Drydock/Harbor Backdrop" index="83"]
+[node name="MeshInstance 84" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="83" unique_id=657469500]
 visible = false
 
-[node name="MeshInstance 85" parent="Drydock/Harbor Backdrop" index="84"]
+[node name="MeshInstance 85" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="84" unique_id=1993739894]
 visible = false
 
-[node name="MeshInstance 86" parent="Drydock/Harbor Backdrop" index="85"]
+[node name="MeshInstance 86" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="85" unique_id=1094114158]
 visible = false
 
-[node name="MeshInstance 87" parent="Drydock/Harbor Backdrop" index="86"]
+[node name="MeshInstance 87" parent="Drydock/Harbor Backdrop" parent_id_path=PackedInt32Array(1558257330) index="86" unique_id=549768128]
 visible = false
 
-[node name="East Boundary" parent="Drydock" index="5"]
+[node name="East Boundary" parent="Drydock" parent_id_path=PackedInt32Array(1967986654) index="5" unique_id=1237962860]
+visible = false
 collision_layer = 0
-visible = false
 
-[node name="SluiceWatch" type="Node3D" parent="Routes" index="2"]
-
-[node name="West" type="Marker3D" parent="Routes/SluiceWatch"]
-position = Vector3(44.3, -1.15, -0.95)
-
-[node name="East" type="Marker3D" parent="Routes/SluiceWatch"]
-position = Vector3(52.5, -1.15, -0.95)
-
-[node name="EastWatch" parent="Guards" index="2" instance=ExtResource("5")]
-
-[node name="SluiceFloor" type="NavigationRegion3D" parent="Guard Navigation" index="2"]
+[node name="SluiceFloor" type="NavigationRegion3D" parent="Guard Navigation" parent_id_path=PackedInt32Array(852972743) index="2" unique_id=1435290359]
 navigation_mesh = SubResource("SluiceNav")
 
-[node name="EastQuay" parent="." index="11" instance=ExtResource("3")]
+[node name="EastQuay" parent="." index="11" unique_id=784537311 instance=ExtResource("3")]
 
-[node name="EastQuayEnvironment" parent="." index="12" instance=ExtResource("4")]
+[node name="EastQuayEnvironment" parent="." index="12" unique_id=434553928 instance=ExtResource("4")]
 
-[node name="SluiceLamp" type="StaticBody3D" parent="." index="13"]
-position = Vector3(46.5, 0.10, -2.0)
+[node name="SluiceLamp" type="StaticBody3D" parent="." index="13" unique_id=1851350866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, 0.1, -2)
 collision_layer = 8
 collision_mask = 0
 metadata/noise_floor = -1.15
 
-[node name="Target" type="CollisionShape3D" parent="SluiceLamp"]
+[node name="Target" type="CollisionShape3D" parent="SluiceLamp" index="0" unique_id=175997529]
 shape = SubResource("LampShape")
 
-[node name="Bulb" type="MeshInstance3D" parent="SluiceLamp"]
+[node name="Bulb" type="MeshInstance3D" parent="SluiceLamp" index="1" unique_id=1424483591]
+cast_shadow = 0
 mesh = SubResource("LampBulb")
-cast_shadow = 0
 
-[node name="Hood" type="MeshInstance3D" parent="SluiceLamp"]
-position = Vector3(0, 0.18, 0)
+[node name="Hood" type="MeshInstance3D" parent="SluiceLamp" index="2" unique_id=262310180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
 mesh = SubResource("LampHood")
 
-[node name="Base" type="MeshInstance3D" parent="SluiceLamp"]
-position = Vector3(0, -0.16, 0)
+[node name="Base" type="MeshInstance3D" parent="SluiceLamp" index="3" unique_id=198374309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+cast_shadow = 0
 mesh = SubResource("LampHood")
-cast_shadow = 0
 
-[node name="West Rib" type="MeshInstance3D" parent="SluiceLamp"]
-position = Vector3(-0.141, 0, 0.141)
+[node name="West Rib" type="MeshInstance3D" parent="SluiceLamp" index="4" unique_id=821237808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.141, 0, 0.141)
+cast_shadow = 0
 mesh = SubResource("LampRib")
-cast_shadow = 0
 
-[node name="East Rib" type="MeshInstance3D" parent="SluiceLamp"]
-position = Vector3(0.141, 0, 0.141)
+[node name="East Rib" type="MeshInstance3D" parent="SluiceLamp" index="5" unique_id=1659372595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.141, 0, 0.141)
+cast_shadow = 0
 mesh = SubResource("LampRib")
-cast_shadow = 0
 
-[node name="Bracket" type="MeshInstance3D" parent="SluiceLamp"]
-position = Vector3(0, 0.18, -0.23)
+[node name="Bracket" type="MeshInstance3D" parent="SluiceLamp" index="6" unique_id=639489403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -0.23)
 mesh = SubResource("LampBracket")
 
-[node name="Light" type="OmniLight3D" parent="SluiceLamp" groups=["stealth_lights"]]
-position = Vector3(0, -0.1, 0)
+[node name="Light" type="OmniLight3D" parent="SluiceLamp" index="7" unique_id=1395480096 groups=["stealth_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 light_color = Color(0.945098, 0.901961, 0.8, 1)
 light_energy = 1.3
-omni_range = 5.0
-omni_attenuation = 1.08
 shadow_enabled = true
+omni_attenuation = 1.08
 
-[node name="SluiceBaffle" type="StaticBody3D" parent="." index="14"]
-position = Vector3(53.16, -0.325, -1.32)
+[node name="SluiceBaffle" type="StaticBody3D" parent="." index="14" unique_id=1713194452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.16, -0.325, -1.32)
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape3D" parent="SluiceBaffle"]
+[node name="Collision" type="CollisionShape3D" parent="SluiceBaffle" index="0" unique_id=221412272]
 shape = SubResource("SluiceBaffleShape")
 
-[node name="Baffle" type="MeshInstance3D" parent="SluiceBaffle"]
+[node name="Baffle" type="MeshInstance3D" parent="SluiceBaffle" index="1" unique_id=2088493901]
 mesh = SubResource("SluiceBaffle")
 
-[node name="OpeningIris" type="CanvasLayer" parent="." index="15"]
+[node name="OpeningIris" type="CanvasLayer" parent="." index="15" unique_id=1565899320]
 layer = 10
 script = ExtResource("6")
 
-[node name="Mask" type="ColorRect" parent="OpeningIris"]
+[node name="Mask" type="ColorRect" parent="OpeningIris" index="0" unique_id=67386622]
 material = SubResource("OpeningIris")
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="QuayFacades" parent="." index="16" instance=ExtResource("8")]
+[node name="QuayFacades" parent="." index="16" unique_id=443200128 instance=ExtResource("8")]
 
-[node name="FacadeReveal" type="CanvasLayer" parent="." index="17"]
-layer = 1
+[node name="FacadeReveal" type="CanvasLayer" parent="." index="17" unique_id=244630232]
 script = ExtResource("9")
 
-[node name="East Quay Work Lights" type="Node3D" parent="." index="18"]
+[node name="East Quay Work Lights" type="Node3D" parent="." index="18" unique_id=1206780842]
 
-[node name="Fork Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
-position = Vector3(37.55, 0, -0.92)
+[node name="Fork Lantern" parent="East Quay Work Lights" index="0" unique_id=1375096250 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.55, 0, -0.92)
 
-[node name="Headworks Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
-position = Vector3(54.28, 2.28, -0.93)
+[node name="Headworks Lantern" parent="East Quay Work Lights" index="1" unique_id=1689636004 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.28, 2.28, -0.93)
 
-[node name="Ferry Workshop Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
-position = Vector3(67.58, 1.55, -1.24)
+[node name="Ferry Workshop Lantern" parent="East Quay Work Lights" index="2" unique_id=600252878 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.58, 1.55, -1.24)
 
-[node name="Outer Quay Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
-position = Vector3(83.65, 1.55, -1.3)
+[node name="Outer Quay Lantern" parent="East Quay Work Lights" index="3" unique_id=373932315 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.65, 1.55, -1.3)
+
+[editable path="BlockPrintLighting"]
