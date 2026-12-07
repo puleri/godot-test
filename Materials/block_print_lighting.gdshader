@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode unshaded, blend_disabled;
+render_mode unshaded;
 
 uniform sampler2D world_color : hint_screen_texture, repeat_disable, filter_nearest;
 uniform sampler2D dither_matrix : repeat_enable, filter_nearest;
@@ -7,12 +7,13 @@ uniform bool use_dot_dither = false;
 uniform vec4 ink : source_color = vec4(0.12941177, 0.12156863, 0.11372549, 1.0);
 uniform vec4 paper : source_color = vec4(0.94509804, 0.90196078, 0.8, 1.0);
 uniform bool preserve_black = false;
+uniform bool grade_canvas_texture = false;
 uniform float middle_threshold : hint_range(0.0, 0.33, 0.001) = 0.105;
 
 uniform float middle_strength : hint_range(0.0, 0.95, 0.01) = 0.34;
 
 void fragment() {
-	vec3 world = texture(world_color, SCREEN_UV).rgb;
+	vec3 world = grade_canvas_texture ? texture(TEXTURE, UV).rgb : texture(world_color, SCREEN_UV).rgb;
 	float luminance = dot(world, vec3(0.2126, 0.7152, 0.0722));
 	float dither;
 	if (use_dot_dither) {
@@ -34,5 +35,5 @@ void fragment() {
 	if (preserve_black) {
 		print_color *= smoothstep(0.0, 0.045, luminance);
 	}
-	COLOR = vec4(print_color, 1.0);
+	COLOR = vec4(print_color, grade_canvas_texture ? COLOR.a : 1.0);
 }

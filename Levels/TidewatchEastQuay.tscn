@@ -5,6 +5,15 @@
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/EastQuay.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/EastQuayEnvironment.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://Levels/Tidewatch/EastQuayWatch.tscn" id="5"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/opening_iris.gd" id="6"]
+[ext_resource type="Shader" path="res://Levels/Tidewatch/opening_iris.gdshader" id="7"]
+[ext_resource type="PackedScene" path="res://Levels/Tidewatch/QuayFacades.tscn" id="8"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/facade_reveal.gd" id="9"]
+[ext_resource type="PackedScene" path="res://Levels/Tidewatch/QuayWorkLantern.tscn" id="10"]
+
+[sub_resource type="ShaderMaterial" id="OpeningIris"]
+resource_local_to_scene = true
+shader = ExtResource("7")
 
 [sub_resource type="NavigationMesh" id="SluiceNav"]
 vertices = PackedVector3Array(42.9, -1.15, -2.2, 52.8, -1.15, -2.2, 52.8, -1.15, -0.60, 42.9, -1.15, -0.60)
@@ -14,8 +23,11 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 size = Vector3(0.30, 1.65, 1.96)
 
 [sub_resource type="StandardMaterial3D" id="SluiceBaffleIron"]
-shading_mode = 0
 albedo_color = Color(0.16, 0.15, 0.13, 1)
+roughness = 0.93
+emission_enabled = true
+emission = Color(0.23, 0.21, 0.18, 1)
+emission_energy_multiplier = 0.40
 
 [sub_resource type="BoxMesh" id="SluiceBaffle"]
 material = SubResource("SluiceBaffleIron")
@@ -26,25 +38,27 @@ radius = 0.20
 
 [sub_resource type="StandardMaterial3D" id="LampGlass"]
 shading_mode = 0
-albedo_color = Color(1, 0.78, 0.4, 1)
+albedo_color = Color(0.945098, 0.901961, 0.8, 1)
 
-[sub_resource type="SphereMesh" id="LampBulb"]
+[sub_resource type="BoxMesh" id="LampBulb"]
 material = SubResource("LampGlass")
-radius = 0.16
-height = 0.29
-radial_segments = 10
-rings = 5
+size = Vector3(0.29, 0.27, 0.27)
 
 [sub_resource type="StandardMaterial3D" id="LampIron"]
-shading_mode = 0
-albedo_color = Color(0.13, 0.12, 0.10, 1)
+albedo_color = Color(0.23, 0.21, 0.18, 1)
+roughness = 0.89
 
-[sub_resource type="CylinderMesh" id="LampHood"]
+[sub_resource type="BoxMesh" id="LampHood"]
 material = SubResource("LampIron")
-top_radius = 0.11
-bottom_radius = 0.24
-height = 0.13
-radial_segments = 8
+size = Vector3(0.40, 0.08, 0.37)
+
+[sub_resource type="BoxMesh" id="LampRib"]
+material = SubResource("LampIron")
+size = Vector3(0.029, 0.31, 0.031)
+
+[sub_resource type="BoxMesh" id="LampBracket"]
+material = SubResource("LampIron")
+size = Vector3(0.065, 0.065, 0.54)
 
 [node name="TidewatchEastQuay" instance=ExtResource("1")]
 script = ExtResource("2")
@@ -119,14 +133,34 @@ shape = SubResource("LampShape")
 
 [node name="Bulb" type="MeshInstance3D" parent="SluiceLamp"]
 mesh = SubResource("LampBulb")
+cast_shadow = 0
 
 [node name="Hood" type="MeshInstance3D" parent="SluiceLamp"]
 position = Vector3(0, 0.18, 0)
 mesh = SubResource("LampHood")
 
+[node name="Base" type="MeshInstance3D" parent="SluiceLamp"]
+position = Vector3(0, -0.16, 0)
+mesh = SubResource("LampHood")
+cast_shadow = 0
+
+[node name="West Rib" type="MeshInstance3D" parent="SluiceLamp"]
+position = Vector3(-0.141, 0, 0.141)
+mesh = SubResource("LampRib")
+cast_shadow = 0
+
+[node name="East Rib" type="MeshInstance3D" parent="SluiceLamp"]
+position = Vector3(0.141, 0, 0.141)
+mesh = SubResource("LampRib")
+cast_shadow = 0
+
+[node name="Bracket" type="MeshInstance3D" parent="SluiceLamp"]
+position = Vector3(0, 0.18, -0.23)
+mesh = SubResource("LampBracket")
+
 [node name="Light" type="OmniLight3D" parent="SluiceLamp" groups=["stealth_lights"]]
 position = Vector3(0, -0.1, 0)
-light_color = Color(1, 0.77, 0.47, 1)
+light_color = Color(0.945098, 0.901961, 0.8, 1)
 light_energy = 1.3
 omni_range = 5.0
 omni_attenuation = 1.08
@@ -141,3 +175,35 @@ shape = SubResource("SluiceBaffleShape")
 
 [node name="Baffle" type="MeshInstance3D" parent="SluiceBaffle"]
 mesh = SubResource("SluiceBaffle")
+
+[node name="OpeningIris" type="CanvasLayer" parent="." index="15"]
+layer = 10
+script = ExtResource("6")
+
+[node name="Mask" type="ColorRect" parent="OpeningIris"]
+material = SubResource("OpeningIris")
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="QuayFacades" parent="." index="16" instance=ExtResource("8")]
+
+[node name="FacadeReveal" type="CanvasLayer" parent="." index="17"]
+layer = 1
+script = ExtResource("9")
+
+[node name="East Quay Work Lights" type="Node3D" parent="." index="18"]
+
+[node name="Fork Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
+position = Vector3(37.55, 0, -0.92)
+
+[node name="Headworks Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
+position = Vector3(54.28, 2.28, -0.93)
+
+[node name="Ferry Workshop Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
+position = Vector3(67.58, 1.55, -1.24)
+
+[node name="Outer Quay Lantern" parent="East Quay Work Lights" instance=ExtResource("10")]
+position = Vector3(83.65, 1.55, -1.3)

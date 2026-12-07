@@ -3,7 +3,7 @@
   "watch": ["caught", "escaped", "lever_pulled", "Player:leaning", "Player:concealed", "Guards/PumpWatch:investigation_reason", "sensor.exposure", "Drydock/Warehouse Shutter:opened", "Drydock/Warehouse West Lamp:collision_layer", "Guards/WarehouseWatch:guard_state", "Guards/PumpWatch:guard_state", "Guards/PumpWatch:position", "Drydock/Floodgate:opened", "checkpoint_reached", "surge_phase", "brake_set", "ferry_state", "retry_count", "SluiceLamp:collision_layer", "Guards/EastWatch:investigation_reason", "Guards/EastWatch:guard_state", "Guards/EastWatch:position"],
   "steps": [
     {"name": "Settle at the service dock", "wait": 25, "expect": {"caught": false, "escaped": false}, "capture": "01-service-dock"},
-    {"name": "Observer overview of the entire expanded quay", "overview": {"eye": [42, 28, 100], "look": [42, 0, 0], "size": 61, "name": "00-whole-quay", "hide": ["InkFog"]}},
+    {"name": "Observer overview of the entire expanded quay", "overview": {"eye": [42, 28, 100], "look": [42, 0, 0], "size": 61, "name": "00-whole-quay", "hide": ["InkFog", "OpeningIris", "FacadeReveal"]}},
     {"name": "Approach the warehouse shutter", "keys": ["D"], "frames": 68},
     {"name": "Peek through the warehouse shutter", "keys": ["D"], "frames": 18, "expect": {"Drydock/Warehouse Shutter:opened": false}, "capture": "03-warehouse-peek"},
     {"name": "Release the peek", "wait": 18},

@@ -27,6 +27,7 @@ var _result_restart: Label
 func _ready() -> void:
 	layer = 5
 	var styled_hud := STYLED_HUD.instantiate()
+	styled_hud.layer = layer
 	add_child(styled_hud)
 	_eye = styled_hud.get_node("Control/EyeAnchor/AlertEye")
 	_eye.texture_progress_bar.tint_under.a = 0.38

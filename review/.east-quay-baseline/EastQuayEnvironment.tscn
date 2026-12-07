@@ -1,0 +1,2287 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="InkIron"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.17, 0.161, 0.145, 1)
+
+[sub_resource type="StandardMaterial3D" id="CastIron"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.256, 0.244, 0.221, 1)
+
+[sub_resource type="StandardMaterial3D" id="WeatheredSteel"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.364, 0.337, 0.294, 1)
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.313, 0.285, 0.233, 1)
+
+[sub_resource type="StandardMaterial3D" id="RustLight"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.405, 0.354, 0.265, 1)
+
+[sub_resource type="StandardMaterial3D" id="AshBrick"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.324, 0.31, 0.282, 1)
+
+[sub_resource type="StandardMaterial3D" id="StoneRim"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.347, 0.331, 0.294, 1)
+
+[sub_resource type="StandardMaterial3D" id="FogSilhouette"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.29, 0.281, 0.258, 1)
+
+[sub_resource type="StandardMaterial3D" id="PierSilhouette"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.201, 0.192, 0.175, 1)
+
+[sub_resource type="StandardMaterial3D" id="FarSilhouette"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.352, 0.339, 0.309, 1)
+
+[sub_resource type="StandardMaterial3D" id="DarkShore"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.285, 0.268, 0.238, 1)
+
+[sub_resource type="StandardMaterial3D" id="Parchment"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.7, 0.664, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="PaperGlint"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.72, 0.69, 0.625, 1)
+
+[sub_resource type="StandardMaterial3D" id="Waterline"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.552, 0.537, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="Block"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="FacetedDrum"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="WheelRim"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 20
+rings = 0
+
+[sub_resource type="QuadMesh" id="BackdropQuad"]
+size = Vector2(1, 1)
+
+[sub_resource type="Shader" id="HarborWashShader"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+
+varying vec3 harbor_position;
+
+void vertex() {
+    harbor_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+    float east = smoothstep(35.5, 49.0, harbor_position.x);
+    float shore = smoothstep(63.0, 73.0, harbor_position.x);
+    float high_sky = smoothstep(-2.35 - shore, 0.25 - shore * 1.68, harbor_position.y);
+    vec3 horizon = vec3(0.136, 0.126, 0.108);
+    vec3 sky = vec3(0.081, 0.077, 0.066);
+    ALBEDO = mix(vec3(0.041, 0.038, 0.034), mix(horizon, sky, high_sky), east);
+}"
+
+[sub_resource type="ShaderMaterial" id="HarborWash"]
+shader = SubResource("HarborWashShader")
+
+[sub_resource type="Shader" id="WaterShader"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+
+varying vec3 harbor_position;
+
+void vertex() {
+    harbor_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+    float dusk = smoothstep(38.9, 46.0, harbor_position.x);
+    float basin = step(0.0, harbor_position.y);
+    float offshore = 1.0 - smoothstep(-22.0 + basin * 6.5, -4.0 + basin * 4.0, harbor_position.z);
+    float band = floor(harbor_position.z * 5.4);
+    float seed = fract(sin(band * 113.1) * 45847.44);
+    float tide = sin(harbor_position.x * (1.3 + seed * 1.2) + seed * 25.0 + TIME * (0.45 + seed * 0.5)) * 0.5 + 0.5;
+    float seam = smoothstep(0.89, 0.98, tide) * step(0.73, seed) * step(0.80, fract(harbor_position.z * 5.4));
+    float moonlight = max(1.0 - abs(harbor_position.x - 77.6) * 0.195, 0.0);
+    vec3 ink = vec3(0.036, 0.033, 0.028);
+    vec3 wash = vec3(0.096, 0.090, 0.077);
+    float light = dusk * offshore;
+    ALBEDO = mix(ink, wash, light) + vec3(0.046, 0.042, 0.033) * seam * dusk * (1.0 + basin * moonlight * 0.65);
+}"
+
+[sub_resource type="ShaderMaterial" id="Water"]
+shader = SubResource("WaterShader")
+
+[sub_resource type="ArrayMesh" id="PrintCut1"]
+_surfaces = [{"aabb": AABB(50.3, -0.9914, -31.0, 5.4, 0.4114, 0.01), "format": 34359742465, "index_count": 9, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0), "primitive": 3, "vertex_count": 5, "vertex_data": PackedByteArray(51, 51, 73, 66, 31, 133, 107, 191, 0, 0, 248, 193, 20, 174, 79, 66, 225, 122, 20, 191, 0, 0, 248, 193, 27, 47, 89, 66, 113, 61, 42, 191, 0, 0, 248, 193, 205, 204, 94, 66, 195, 245, 104, 191, 0, 0, 248, 193, 141, 151, 86, 66, 100, 204, 125, 191, 0, 0, 248, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut2"]
+_surfaces = [{"aabb": AABB(57.5, -0.652, -31.0, 3.8, 0.242, 0.01), "format": 34359742465, "index_count": 9, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0), "primitive": 3, "vertex_count": 5, "vertex_data": PackedByteArray(0, 0, 102, 66, 246, 40, 28, 191, 0, 0, 248, 193, 92, 143, 106, 66, 133, 235, 209, 190, 0, 0, 248, 193, 125, 63, 113, 66, 31, 133, 235, 190, 0, 0, 248, 193, 51, 51, 117, 66, 154, 153, 25, 191, 0, 0, 248, 193, 139, 108, 111, 66, 121, 233, 38, 191, 0, 0, 248, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut3"]
+_surfaces = [{"aabb": AABB(67.25, -1.5915, -31.0, 5.1, 0.1815, 0.01), "format": 34359742465, "index_count": 9, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0), "primitive": 3, "vertex_count": 5, "vertex_data": PackedByteArray(0, 128, 134, 66, 20, 174, 199, 191, 0, 0, 248, 193, 92, 143, 137, 66, 225, 122, 180, 191, 0, 0, 248, 193, 74, 12, 142, 66, 174, 71, 185, 191, 0, 0, 248, 193, 51, 179, 144, 66, 102, 102, 198, 191, 0, 0, 248, 193, 242, 210, 140, 66, 70, 182, 203, 191, 0, 0, 248, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut4"]
+_surfaces = [{"aabb": AABB(81.25, -0.9488, -31.0, 7.5, 0.3388, 0.01), "format": 34359742465, "index_count": 9, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0), "primitive": 3, "vertex_count": 5, "vertex_data": PackedByteArray(0, 128, 162, 66, 10, 215, 99, 191, 0, 0, 248, 193, 0, 0, 167, 66, 246, 40, 28, 191, 0, 0, 248, 193, 154, 153, 173, 66, 123, 20, 46, 191, 0, 0, 248, 193, 0, 128, 177, 66, 174, 71, 97, 191, 0, 0, 248, 193, 205, 204, 171, 66, 143, 228, 114, 191, 0, 0, 248, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut5"]
+_surfaces = [{"aabb": AABB(89.7, -1.8583, -31.0, 4.6, 0.2783, 0.01), "format": 34359742465, "index_count": 9, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0), "primitive": 3, "vertex_count": 5, "vertex_data": PackedByteArray(102, 102, 179, 66, 20, 174, 231, 191, 0, 0, 248, 193, 246, 40, 182, 66, 113, 61, 202, 191, 0, 0, 248, 193, 63, 53, 186, 66, 154, 153, 209, 191, 0, 0, 248, 193, 154, 153, 188, 66, 102, 102, 230, 191, 0, 0, 248, 193, 160, 26, 185, 66, 198, 220, 237, 191, 0, 0, 248, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut6"]
+_surfaces = [{"aabb": AABB(62, -2.08, -33.6, 37, 1.03, 0.01), "format": 34359742465, "index_count": 15, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0, 0, 0, 4, 0, 5, 0, 0, 0, 5, 0, 6, 0), "primitive": 3, "vertex_count": 7, "vertex_data": PackedByteArray(0, 0, 120, 66, 184, 30, 5, 192, 102, 102, 6, 194, 0, 0, 120, 66, 41, 92, 207, 191, 102, 102, 6, 194, 0, 0, 148, 66, 0, 0, 192, 191, 102, 102, 6, 194, 0, 0, 158, 66, 0, 0, 224, 191, 102, 102, 6, 194, 0, 0, 179, 66, 215, 163, 144, 191, 102, 102, 6, 194, 0, 0, 198, 66, 102, 102, 134, 191, 102, 102, 6, 194, 0, 0, 198, 66, 184, 30, 5, 192, 102, 102, 6, 194)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut7"]
+_surfaces = [{"aabb": AABB(67.8, -2.06, -26.95, 22.2, 0.75, 0.01), "format": 34359742465, "index_count": 18, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0, 0, 0, 4, 0, 5, 0, 0, 0, 5, 0, 6, 0, 0, 0, 6, 0, 7, 0), "primitive": 3, "vertex_count": 8, "vertex_data": PackedByteArray(154, 153, 135, 66, 10, 215, 3, 192, 154, 153, 215, 193, 154, 153, 135, 66, 102, 102, 198, 191, 154, 153, 215, 193, 51, 51, 148, 66, 154, 153, 185, 191, 154, 153, 215, 193, 102, 230, 155, 66, 61, 10, 215, 191, 154, 153, 215, 193, 205, 76, 161, 66, 133, 235, 209, 191, 154, 153, 215, 193, 0, 0, 170, 66, 20, 174, 167, 191, 154, 153, 215, 193, 0, 0, 180, 66, 20, 174, 167, 191, 154, 153, 215, 193, 0, 0, 180, 66, 10, 215, 3, 192, 154, 153, 215, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut8"]
+_surfaces = [{"aabb": AABB(39.52, -0.35, -19.17, 3.03, 0.37, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(123, 20, 30, 66, 51, 51, 179, 190, 41, 92, 153, 193, 203, 161, 36, 66, 10, 215, 163, 60, 41, 92, 153, 193, 51, 51, 42, 66, 51, 51, 179, 190, 41, 92, 153, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut9"]
+_surfaces = [{"aabb": AABB(42.32, -0.13, -20.17, 4.43, 0.49, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(174, 71, 41, 66, 184, 30, 5, 190, 41, 92, 161, 193, 35, 219, 50, 66, 236, 81, 184, 62, 41, 92, 161, 193, 0, 0, 59, 66, 184, 30, 5, 190, 41, 92, 161, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut10"]
+_surfaces = [{"aabb": AABB(46.12, -0.56, -18.87, 4.13, 0.41, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(225, 122, 56, 66, 41, 92, 15, 191, 195, 245, 150, 193, 115, 104, 65, 66, 154, 153, 25, 190, 195, 245, 150, 193, 0, 0, 73, 66, 41, 92, 15, 191, 195, 245, 150, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut11"]
+_surfaces = [{"aabb": AABB(51.42, 0.39, -20.57, 4.03, 0.73, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(20, 174, 77, 66, 20, 174, 199, 62, 92, 143, 164, 193, 90, 100, 86, 66, 41, 92, 143, 63, 92, 143, 164, 193, 205, 204, 93, 66, 20, 174, 199, 62, 92, 143, 164, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut12"]
+_surfaces = [{"aabb": AABB(54.62, 0.89, -19.07, 2.83, 0.56, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(225, 122, 90, 66, 10, 215, 99, 63, 92, 143, 152, 193, 154, 153, 96, 66, 154, 153, 185, 63, 92, 143, 152, 193, 205, 204, 101, 66, 10, 215, 99, 63, 92, 143, 152, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut13"]
+_surfaces = [{"aabb": AABB(57.02, -0.23, -17.87, 4.03, 0.44, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(123, 20, 100, 66, 31, 133, 107, 190, 195, 245, 142, 193, 193, 202, 108, 66, 61, 10, 87, 62, 195, 245, 142, 193, 51, 51, 116, 66, 31, 133, 107, 190, 195, 245, 142, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut14"]
+_surfaces = [{"aabb": AABB(61.62, 0.31, -19.27, 2.43, 0.49, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(225, 122, 118, 66, 82, 184, 158, 62, 246, 40, 154, 193, 106, 188, 123, 66, 205, 204, 76, 63, 246, 40, 154, 193, 154, 25, 128, 66, 82, 184, 158, 62, 246, 40, 154, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut15"]
+_surfaces = [{"aabb": AABB(63.62, -0.47, -21.17, 3.83, 0.64, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(225, 122, 126, 66, 215, 163, 240, 190, 41, 92, 169, 193, 72, 97, 131, 66, 123, 20, 46, 62, 41, 92, 169, 193, 102, 230, 134, 66, 215, 163, 240, 190, 41, 92, 169, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut16"]
+_surfaces = [{"aabb": AABB(80.72, 0.39, -20.97, 4.93, 0.58, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(164, 112, 161, 66, 20, 174, 199, 62, 143, 194, 167, 193, 156, 196, 166, 66, 236, 81, 120, 63, 143, 194, 167, 193, 205, 76, 171, 66, 20, 174, 199, 62, 143, 194, 167, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut17"]
+_surfaces = [{"aabb": AABB(83.92, 1.02, -19.17, 3.83, 0.68, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(10, 215, 167, 66, 92, 143, 130, 63, 41, 92, 153, 193, 225, 250, 171, 66, 154, 153, 217, 63, 41, 92, 153, 193, 0, 128, 175, 66, 92, 143, 130, 63, 41, 92, 153, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut18"]
+_surfaces = [{"aabb": AABB(87.42, 1.69, -19.67, 2.73, 0.46, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(10, 215, 174, 66, 236, 81, 216, 63, 41, 92, 157, 193, 193, 202, 177, 66, 154, 153, 9, 64, 41, 92, 157, 193, 205, 76, 180, 66, 236, 81, 216, 63, 41, 92, 157, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut19"]
+_surfaces = [{"aabb": AABB(89.62, 1.25, -20.47, 4.43, 0.48, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(113, 61, 179, 66, 0, 0, 160, 63, 143, 194, 163, 193, 43, 7, 184, 66, 164, 112, 221, 63, 143, 194, 163, 193, 154, 25, 188, 66, 0, 0, 160, 63, 143, 194, 163, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut20"]
+_surfaces = [{"aabb": AABB(93.22, 1.13, -18.87, 4.63, 0.71, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(164, 112, 186, 66, 215, 163, 144, 63, 195, 245, 150, 193, 170, 113, 191, 66, 31, 133, 235, 63, 195, 245, 150, 193, 51, 179, 195, 66, 215, 163, 144, 63, 195, 245, 150, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut21"]
+_surfaces = [{"aabb": AABB(97.12, 1.33, -20.37, 5.48, 0.43, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(113, 61, 194, 66, 113, 61, 170, 63, 195, 245, 162, 193, 121, 41, 200, 66, 174, 71, 225, 63, 195, 245, 162, 193, 51, 51, 205, 66, 113, 61, 170, 63, 195, 245, 162, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut22"]
+_surfaces = [{"aabb": AABB(57.69674, 4.02, -4.0, 0.32326, 0.56, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(123, 20, 104, 66, 215, 163, 128, 64, 0, 0, 128, 192, 212, 122, 103, 66, 92, 143, 146, 64, 0, 0, 128, 192, 118, 201, 102, 66, 41, 92, 143, 64, 0, 0, 128, 192, 174, 71, 103, 66, 215, 163, 128, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut23"]
+_surfaces = [{"aabb": AABB(57.36, 4.48, -4.0, 0.50995, 0.50995, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(212, 122, 103, 66, 92, 143, 146, 64, 0, 0, 128, 192, 10, 215, 101, 66, 172, 173, 159, 64, 0, 0, 128, 192, 164, 112, 101, 66, 188, 34, 154, 64, 0, 0, 128, 192, 118, 201, 102, 66, 41, 92, 143, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut24"]
+_surfaces = [{"aabb": AABB(56.9, 4.81674, -4.0, 0.56, 0.32326, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(10, 215, 101, 66, 172, 173, 159, 64, 0, 0, 128, 192, 154, 153, 99, 66, 225, 122, 164, 64, 0, 0, 128, 192, 154, 153, 99, 66, 123, 20, 158, 64, 0, 0, 128, 192, 164, 112, 101, 66, 188, 34, 154, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut25"]
+_surfaces = [{"aabb": AABB(56.34, 4.81674, -4.0, 0.56, 0.32326, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(154, 153, 99, 66, 225, 122, 164, 64, 0, 0, 128, 192, 41, 92, 97, 66, 172, 173, 159, 64, 0, 0, 128, 192, 143, 194, 97, 66, 188, 34, 154, 64, 0, 0, 128, 192, 154, 153, 99, 66, 123, 20, 158, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut26"]
+_surfaces = [{"aabb": AABB(55.93005, 4.48, -4.0, 0.50995, 0.50995, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(41, 92, 97, 66, 172, 173, 159, 64, 0, 0, 128, 192, 95, 184, 95, 66, 92, 143, 146, 64, 0, 0, 128, 192, 189, 105, 96, 66, 41, 92, 143, 64, 0, 0, 128, 192, 143, 194, 97, 66, 188, 34, 154, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut27"]
+_surfaces = [{"aabb": AABB(55.78, 4.02, -4.0, 0.32326, 0.56, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(95, 184, 95, 66, 92, 143, 146, 64, 0, 0, 128, 192, 184, 30, 95, 66, 215, 163, 128, 64, 0, 0, 128, 192, 133, 235, 95, 66, 215, 163, 128, 64, 0, 0, 128, 192, 189, 105, 96, 66, 41, 92, 143, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut28"]
+_surfaces = [{"aabb": AABB(55.78, 3.46, -4.0, 0.32326, 0.56, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(184, 30, 95, 66, 215, 163, 128, 64, 0, 0, 128, 192, 95, 184, 95, 66, 164, 112, 93, 64, 0, 0, 128, 192, 189, 105, 96, 66, 10, 215, 99, 64, 0, 0, 128, 192, 133, 235, 95, 66, 215, 163, 128, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut29"]
+_surfaces = [{"aabb": AABB(55.93005, 3.05005, -4.0, 0.50995, 0.50995, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(95, 184, 95, 66, 164, 112, 93, 64, 0, 0, 128, 192, 41, 92, 97, 66, 5, 52, 67, 64, 0, 0, 128, 192, 143, 194, 97, 66, 228, 73, 78, 64, 0, 0, 128, 192, 189, 105, 96, 66, 10, 215, 99, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut30"]
+_surfaces = [{"aabb": AABB(56.34, 2.9, -4.0, 0.56, 0.32326, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(41, 92, 97, 66, 5, 52, 67, 64, 0, 0, 128, 192, 154, 153, 99, 66, 154, 153, 57, 64, 0, 0, 128, 192, 154, 153, 99, 66, 102, 102, 70, 64, 0, 0, 128, 192, 143, 194, 97, 66, 228, 73, 78, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut31"]
+_surfaces = [{"aabb": AABB(56.9, 2.9, -4.0, 0.56, 0.32326, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(154, 153, 99, 66, 154, 153, 57, 64, 0, 0, 128, 192, 10, 215, 101, 66, 5, 52, 67, 64, 0, 0, 128, 192, 164, 112, 101, 66, 228, 73, 78, 64, 0, 0, 128, 192, 154, 153, 99, 66, 102, 102, 70, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut32"]
+_surfaces = [{"aabb": AABB(57.36, 3.05005, -4.0, 0.50995, 0.50995, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(10, 215, 101, 66, 5, 52, 67, 64, 0, 0, 128, 192, 212, 122, 103, 66, 164, 112, 93, 64, 0, 0, 128, 192, 118, 201, 102, 66, 10, 215, 99, 64, 0, 0, 128, 192, 164, 112, 101, 66, 228, 73, 78, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut33"]
+_surfaces = [{"aabb": AABB(57.69674, 3.46, -4.0, 0.32326, 0.56, 0.01), "format": 34359742465, "index_count": 6, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0), "primitive": 3, "vertex_count": 4, "vertex_data": PackedByteArray(212, 122, 103, 66, 164, 112, 93, 64, 0, 0, 128, 192, 123, 20, 104, 66, 215, 163, 128, 64, 0, 0, 128, 192, 174, 71, 103, 66, 215, 163, 128, 64, 0, 0, 128, 192, 118, 201, 102, 66, 10, 215, 99, 64, 0, 0, 128, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut34"]
+_surfaces = [{"aabb": AABB(64.39, 4.07, -3.79, 5.61, 1.51, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(174, 199, 128, 66, 113, 61, 130, 64, 92, 143, 114, 192, 20, 46, 133, 66, 92, 143, 178, 64, 92, 143, 114, 192, 0, 0, 140, 66, 113, 61, 130, 64, 92, 143, 114, 192)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut35"]
+_surfaces = [{"aabb": AABB(64.5, 0.84, -13.0, 9.1, 0.51, 0.01), "format": 34359742465, "index_count": 15, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0, 0, 0, 4, 0, 5, 0, 0, 0, 5, 0, 6, 0), "primitive": 3, "vertex_count": 7, "vertex_data": PackedByteArray(0, 0, 129, 66, 61, 10, 87, 63, 0, 0, 80, 193, 0, 0, 129, 66, 20, 174, 167, 63, 0, 0, 80, 193, 154, 153, 135, 66, 205, 204, 172, 63, 0, 0, 80, 193, 113, 61, 140, 66, 92, 143, 162, 63, 0, 0, 80, 193, 154, 153, 145, 66, 133, 235, 145, 63, 0, 0, 80, 193, 51, 51, 147, 66, 31, 133, 107, 63, 0, 0, 80, 193, 51, 51, 147, 66, 61, 10, 87, 63, 0, 0, 80, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut36"]
+_surfaces = [{"aabb": AABB(77.9, 0.86, -14.7, 18.1, 0.84, 0.01), "format": 34359742465, "index_count": 12, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 4, 0, 0, 0, 4, 0, 5, 0), "primitive": 3, "vertex_count": 6, "vertex_data": PackedByteArray(205, 204, 155, 66, 246, 40, 92, 63, 51, 51, 107, 193, 154, 153, 158, 66, 61, 10, 151, 63, 51, 51, 107, 193, 82, 184, 166, 66, 92, 143, 162, 63, 51, 51, 107, 193, 0, 0, 173, 66, 82, 184, 190, 63, 51, 51, 107, 193, 0, 0, 192, 66, 154, 153, 217, 63, 51, 51, 107, 193, 0, 0, 192, 66, 246, 40, 92, 63, 51, 51, 107, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut37"]
+_surfaces = [{"aabb": AABB(81.1, 1.66, -14.42, 1.83, 0.46, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(51, 51, 162, 66, 225, 122, 212, 63, 82, 184, 102, 193, 41, 220, 163, 66, 20, 174, 7, 64, 82, 184, 102, 193, 41, 220, 165, 66, 225, 122, 212, 63, 82, 184, 102, 193)}]
+
+[sub_resource type="ArrayMesh" id="PrintCut38"]
+_surfaces = [{"aabb": AABB(83.62, 4.89, -2.4, 3.68, 1.07, 0.01), "format": 34359742465, "index_count": 3, "index_data": PackedByteArray(0, 0, 1, 0, 2, 0), "primitive": 3, "vertex_count": 3, "vertex_data": PackedByteArray(113, 61, 167, 66, 225, 122, 156, 64, 154, 153, 25, 192, 164, 112, 170, 66, 82, 184, 190, 64, 154, 153, 25, 192, 154, 153, 174, 66, 225, 122, 156, 64, 154, 153, 25, 192)}]
+
+[node name="EastQuayEnvironment" type="Node3D"]
+
+[node name="Open water and dawn" type="Node3D" parent="."]
+
+[node name="Dawn wash" type="MeshInstance3D" parent="Open water and dawn"]
+position = Vector3(71, 3.0, -37)
+scale = Vector3(76, 22.0, 1)
+cast_shadow = 0
+material_override = SubResource("HarborWash")
+mesh = SubResource("BackdropQuad")
+
+[node name="Tide below the gallery" type="MeshInstance3D" parent="Open water and dawn"]
+position = Vector3(70.5, -2.05, -10)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(63.2, 54, 1)
+cast_shadow = 0
+material_override = SubResource("Water")
+mesh = SubResource("BackdropQuad")
+
+[node name="Ferry basin water" type="MeshInstance3D" parent="Open water and dawn"]
+position = Vector3(83.25, 0.945, 0.1)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(34.4, 25.3, 1)
+cast_shadow = 0
+material_override = SubResource("Water")
+mesh = SubResource("BackdropQuad")
+
+[node name="Last moon over the ferry cut" type="MeshInstance3D" parent="Open water and dawn"]
+position = Vector3(77.6, -0.94, -30)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.53, 0.095, 0.53)
+cast_shadow = 0
+material_override = SubResource("Parchment")
+mesh = SubResource("WheelRim")
+
+[node name="Paper cloud 1" type="MeshInstance3D" parent="Open water and dawn"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut1")
+
+[node name="Paper cloud 2" type="MeshInstance3D" parent="Open water and dawn"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut2")
+
+[node name="Paper cloud 3" type="MeshInstance3D" parent="Open water and dawn"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut3")
+
+[node name="Paper cloud 4" type="MeshInstance3D" parent="Open water and dawn"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut4")
+
+[node name="Paper cloud 5" type="MeshInstance3D" parent="Open water and dawn"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut5")
+
+[node name="Across the harbor" type="Node3D" parent="."]
+
+[node name="Distant harbor breakwater" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("PrintCut6")
+
+[node name="Inner shore of the ferry cut" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut7")
+
+[node name="Far mast 71.52" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(71.53, -1.11, -27.5)
+rotation = Vector3(0, 0, 1.557284)
+scale = Vector3(1.480135, 0.067, 0.038)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far spar 71.52" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(71.56, -0.765, -27.485)
+rotation = Vector3(0, 0, 0.183622)
+scale = Vector3(0.711969, 0.035, 0.035)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far mast 72.55" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(72.505, -1.26, -27.5)
+rotation = Vector3(0, 0, 1.64692)
+scale = Vector3(1.183427, 0.067, 0.038)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far spar 72.55" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(72.59, -1.065, -27.485)
+rotation = Vector3(0, 0, 0.183622)
+scale = Vector3(0.711969, 0.035, 0.035)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far mast 82.2" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(82.175, -1.135, -27.5)
+rotation = Vector3(0, 0, 1.605747)
+scale = Vector3(1.430874, 0.067, 0.038)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far spar 82.2" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(82.24, -0.815, -27.485)
+rotation = Vector3(0, 0, 0.183622)
+scale = Vector3(0.711969, 0.035, 0.035)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far quay house 1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(41.05, -1.0, -19.1)
+scale = Vector3(2.7, 1.3, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 1" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut8")
+
+[node name="Far quay house 2" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(44.55, -0.89, -20.1)
+scale = Vector3(4.1, 1.52, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 2" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut9")
+
+[node name="Far chimney 2" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(45.083, 0.4134, -20.1)
+scale = Vector3(0.16, 0.69, 0.25)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay house 3" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(48.2, -1.105, -18.8)
+scale = Vector3(3.8, 1.09, 0.6)
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 3" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("PrintCut10")
+
+[node name="Far quay house 4" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(53.45, -0.63, -20.5)
+scale = Vector3(3.7, 2.04, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 4" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut11")
+
+[node name="Far quay house 5" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(56.05, -0.38, -19)
+scale = Vector3(2.5, 2.54, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 5" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut12")
+
+[node name="Far chimney 5" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(56.375, 1.4796, -19)
+scale = Vector3(0.16, 0.69, 0.25)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay house 6" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(59.05, -0.94, -17.8)
+scale = Vector3(3.7, 1.42, 0.6)
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 6" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("PrintCut13")
+
+[node name="Far quay house 7" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(62.85, -0.67, -19.2)
+scale = Vector3(2.1, 1.96, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 7" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut14")
+
+[node name="Far quay house 8" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(65.55, -1.06, -21.1)
+scale = Vector3(3.5, 1.18, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 8" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut15")
+
+[node name="Far chimney 8" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(66.005, 0.1724, -21.1)
+scale = Vector3(0.16, 0.69, 0.25)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay house 9" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(83.2, -0.63, -20.9)
+scale = Vector3(4.6, 2.04, 0.6)
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 9" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("PrintCut16")
+
+[node name="Far chimney 9" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(83.798, 0.9928, -20.9)
+scale = Vector3(0.16, 0.69, 0.25)
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay house 10" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(85.85, -0.315, -19.1)
+scale = Vector3(3.5, 2.67, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 10" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut17")
+
+[node name="Far quay house 11" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(88.8, 0.02, -19.6)
+scale = Vector3(2.4, 3.34, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 11" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut18")
+
+[node name="Far chimney 11" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(89.112, 2.2136, -19.6)
+scale = Vector3(0.16, 0.69, 0.25)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay house 12" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(91.85, -0.2, -20.4)
+scale = Vector3(4.1, 2.9, 0.6)
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 12" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("PrintCut19")
+
+[node name="Far quay house 13" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(95.55, -0.26, -18.8)
+scale = Vector3(4.3, 2.78, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 13" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut20")
+
+[node name="Far chimney 13" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(96.109, 1.8186, -18.8)
+scale = Vector3(0.16, 0.69, 0.25)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay house 14" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(99.875, -0.16, -20.3)
+scale = Vector3(5.15, 2.98, 0.6)
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("Block")
+
+[node name="Far quay roof 14" type="MeshInstance3D" parent="Across the harbor"]
+cast_shadow = 0
+material_override = SubResource("FarSilhouette")
+mesh = SubResource("PrintCut21")
+
+[node name="Far pier 1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(41.0, -1.34, -12)
+scale = Vector3(4.8, 0.3, 0.55)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 1 -1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(39.32, -1.72, -12)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 1 1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(42.68, -1.72, -12)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier 2" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(50.5, -1.34, -12.6)
+scale = Vector3(4.1, 0.3, 0.55)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 2 -1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(49.065, -1.72, -12.6)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 2 1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(51.935, -1.72, -12.6)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier 3" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(61.0, -1.34, -11.6)
+scale = Vector3(4.6, 0.3, 0.55)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 3 -1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(59.39, -1.72, -11.6)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 3 1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(62.61, -1.72, -11.6)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier 4" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(83.2, -1.34, -13.0)
+scale = Vector3(6.2, 0.3, 0.55)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 4 -1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(81.03, -1.72, -13.0)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 4 1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(85.37, -1.72, -13.0)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier 5" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(91.3, -1.34, -13.6)
+scale = Vector3(6.6, 0.3, 0.55)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 5 -1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(88.99, -1.72, -13.6)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Far pier leg 5 1" type="MeshInstance3D" parent="Across the harbor"]
+position = Vector3(93.61, -1.72, -13.6)
+scale = Vector3(0.15, 0.68, 0.3)
+cast_shadow = 0
+material_override = SubResource("DarkShore")
+mesh = SubResource("Block")
+
+[node name="Gallery entrance" type="Node3D" parent="."]
+
+[node name="Old retaining pier 1" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(36.36, 1.715, -3.57)
+scale = Vector3(0.91, 3.85, 0.7)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Pier quoins 1" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(36.7604, 1.715, -3.19)
+scale = Vector3(0.12, 3.85, 0.09)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Pier foot 1" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(36.36, -0.32, -3.57)
+scale = Vector3(1.09, 0.36, 0.89)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Old retaining pier 2" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(39.04, 1.395, -3.57)
+scale = Vector3(0.67, 3.21, 0.7)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Pier quoins 2" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(39.3348, 1.395, -3.19)
+scale = Vector3(0.12, 3.21, 0.09)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Pier foot 2" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(39.04, -0.32, -3.57)
+scale = Vector3(0.85, 0.36, 0.89)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dry dock header extension" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(38.15, 3.41, -3.44)
+rotation = Vector3(0, 0, -0.111641)
+scale = Vector3(4.487939, 0.36, 0.56)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Dry dock brace to first stage" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(39.68, 2.88, -3.15)
+rotation = Vector3(0, 0, 0.517488)
+scale = Vector3(1.495861, 0.16, 0.27)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Old high-water scar" type="MeshInstance3D" parent="Gallery entrance"]
+position = Vector3(39.0, -0.13, -3.16)
+scale = Vector3(0.74, 0.031, 0.018)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Lower outfall trestles" type="Node3D" parent="."]
+
+[node name="Trestle footing 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.4, -1.71, -3.25)
+scale = Vector3(0.7, 0.67, 0.82)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Trestle main 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.284, 0.56, -3.25)
+rotation = Vector3(0, 0, 1.520185)
+scale = Vector3(4.585872, 0.2, 0.31)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Trestle raking leg 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.8, 0.65, -3.35)
+rotation = Vector3(0, 0, 1.75065)
+scale = Vector3(4.472136, 0.11, 0.2)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Trestle cap 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.3, 2.8, -3.25)
+scale = Vector3(1.14, 0.18, 0.51)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Trestle rivet strap 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.35, 0.77, -3.058)
+scale = Vector3(0.21, 0.25, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Trestle corroded flange 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.465, 1.47, -3.081)
+rotation = Vector3(0, 0, -0.056)
+scale = Vector3(0.035, 1.03, 0.025)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Trestle rivet upper 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.35, 0.84, -3.03)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.028, 0.017, 0.028)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Trestle rivet lower 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(42.35, 0.7, -3.03)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.025, 0.017, 0.025)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Trestle footing 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(47.55, -1.71, -3.25)
+scale = Vector3(0.7, 0.67, 0.82)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Trestle main 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(47.4166, 0.805, -3.25)
+rotation = Vector3(0, 0, 1.518222)
+scale = Vector3(5.077015, 0.2, 0.31)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Trestle raking leg 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(48.01, 0.895, -3.35)
+rotation = Vector3(0, 0, 1.756762)
+scale = Vector3(4.975791, 0.11, 0.2)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Trestle cap 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(47.45, 3.29, -3.25)
+scale = Vector3(1.14, 0.18, 0.51)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Trestle rivet strap 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(47.5, 0.77, -3.058)
+scale = Vector3(0.21, 0.25, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Trestle corroded flange 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(47.615, 1.47, -3.081)
+rotation = Vector3(0, 0, -0.062)
+scale = Vector3(0.035, 1.03, 0.025)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Trestle rivet upper 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(47.5, 0.84, -3.03)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.028, 0.017, 0.028)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Trestle rivet lower 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(47.5, 0.7, -3.03)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.025, 0.017, 0.025)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Trestle footing 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.72, -1.71, -3.25)
+scale = Vector3(0.7, 0.67, 0.82)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Trestle main 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.5953, 0.92, -3.25)
+rotation = Vector3(0, 0, 1.523774)
+scale = Vector3(5.305865, 0.2, 0.31)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Trestle raking leg 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(52.15, 1.01, -3.35)
+rotation = Vector3(0, 0, 1.737212)
+scale = Vector3(5.191724, 0.11, 0.2)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Trestle cap 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.62, 3.52, -3.25)
+scale = Vector3(1.14, 0.18, 0.51)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Trestle rivet strap 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.67, 0.77, -3.058)
+scale = Vector3(0.21, 0.25, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Trestle corroded flange 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.785, 1.47, -3.081)
+rotation = Vector3(0, 0, -0.068)
+scale = Vector3(0.035, 1.03, 0.025)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Trestle rivet upper 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.67, 0.84, -3.03)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.028, 0.017, 0.028)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Trestle rivet lower 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.67, 0.7, -3.03)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.025, 0.017, 0.025)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Overhead outfall header" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(46.8, 3.685, -3.48)
+rotation = Vector3(0, 0, 0.040886)
+scale = Vector3(11.009201, 0.24, 0.42)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Header lit edge" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(46.8, 3.82, -3.25)
+rotation = Vector3(0, 0, 0.040886)
+scale = Vector3(11.009201, 0.045, 0.025)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Hanging chain 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(43.25, 3.31085, -3.21)
+rotation = Vector3(0, 0, -1.411313)
+scale = Vector3(0.629691, 0.032, 0.037)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Hanging chain 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(46.1, 3.372125, -3.21)
+rotation = Vector3(0, 0, -1.437233)
+scale = Vector3(0.750938, 0.032, 0.037)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Hanging chain 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(48.7, 3.428025, -3.21)
+rotation = Vector3(0, 0, -1.454508)
+scale = Vector3(0.861871, 0.032, 0.037)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Hanging chain 4" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(51.15, 3.4807, -3.21)
+rotation = Vector3(0, 0, -1.467154)
+scale = Vector3(0.966587, 0.032, 0.037)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Weathered outfall plank 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(44.19, 0.48, -2.56)
+rotation = Vector3(0, 0, 0.0)
+scale = Vector3(0.09, 0.94, 0.085)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Cross-pin timber 1" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(44.19, 0.95, -2.51)
+scale = Vector3(0.22, 0.028, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Weathered outfall plank 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(44.39, 0.42, -2.56)
+rotation = Vector3(0, 0, 0.045)
+scale = Vector3(0.08, 0.94, 0.085)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Cross-pin timber 2" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(44.39, 0.89, -2.51)
+scale = Vector3(0.22, 0.028, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Weathered outfall plank 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(48.7, 1.15, -2.56)
+rotation = Vector3(0, 0, -0.045)
+scale = Vector3(0.1, 0.94, 0.085)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Cross-pin timber 3" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(48.7, 1.62, -2.51)
+scale = Vector3(0.22, 0.028, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Weathered outfall plank 4" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(48.93, 1.06, -2.56)
+rotation = Vector3(0, 0, 0.0)
+scale = Vector3(0.13, 0.94, 0.085)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Cross-pin timber 4" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(48.93, 1.53, -2.51)
+scale = Vector3(0.22, 0.028, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Weathered outfall plank 5" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(49.12, 1.22, -2.56)
+rotation = Vector3(0, 0, 0.045)
+scale = Vector3(0.1, 0.94, 0.085)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Cross-pin timber 5" type="MeshInstance3D" parent="Lower outfall trestles"]
+position = Vector3(49.12, 1.69, -2.51)
+scale = Vector3(0.22, 0.028, 0.04)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Headworks" type="Node3D" parent="."]
+
+[node name="Headworks masonry pier 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(53.0, -0.83, -4.15)
+scale = Vector3(0.94, 2.95, 1.35)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Pier coping 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(53.0, 0.69, -4.12)
+scale = Vector3(1.17, 0.19, 1.59)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Headworks column 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(53.0, 3.01, -4.18)
+scale = Vector3(0.29, 4.58, 0.54)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Column rim 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(52.83, 3.01, -3.87)
+scale = Vector3(0.034, 4.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Column knee brace 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(53.575, 4.68, -3.91)
+rotation = Vector3(0, 0, 0.823037)
+scale = Vector3(1.691183, 0.15, 0.2)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Headworks masonry pier 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(60.65, -0.83, -4.15)
+scale = Vector3(0.94, 2.95, 1.35)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Pier coping 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(60.65, 0.69, -4.12)
+scale = Vector3(1.17, 0.19, 1.59)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Headworks column 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(60.65, 3.185, -4.18)
+scale = Vector3(0.29, 4.93, 0.54)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Column rim 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(60.48, 3.185, -3.87)
+scale = Vector3(0.034, 4.93, 0.026)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Column knee brace 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(60.075, 4.855, -3.91)
+rotation = Vector3(0, 0, 2.19697)
+scale = Vector3(1.962295, 0.15, 0.2)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Headworks bent" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.885, 5.415, -4.12)
+rotation = Vector3(0, 0, 0.043349)
+scale = Vector3(8.538021, 0.34, 0.61)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Headworks cap edge" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.885, 5.595, -3.8)
+rotation = Vector3(0, 0, 0.043349)
+scale = Vector3(8.538021, 0.041, 0.036)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Axle crosshead" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.8, 3.98, -4.22)
+rotation = Vector3(0, 0, 0.0)
+scale = Vector3(7.5, 0.17, 0.24)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Left bearing brace" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(55.55, 3.085, -4.45)
+rotation = Vector3(0, 0, 0.623516)
+scale = Vector3(3.20264, 0.15, 0.19)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Right bearing brace" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(58.075, 3.085, -4.45)
+rotation = Vector3(0, 0, 2.489656)
+scale = Vector3(3.08211, 0.15, 0.19)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Brake wheel rim 1" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut22")
+
+[node name="Brake wheel spoke 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(57.36, 4.02, -4.0)
+rotation = Vector3(0, 0, 0.0)
+scale = Vector3(0.92, 0.075, 0.13)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Brake wheel rim 2" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut23")
+
+[node name="Brake wheel rim 3" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut24")
+
+[node name="Brake wheel spoke 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(57.13, 4.418372, -4.0)
+rotation = Vector3(0, 0, 1.047198)
+scale = Vector3(0.92, 0.075, 0.13)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Brake wheel rim 4" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut25")
+
+[node name="Brake wheel rim 5" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut26")
+
+[node name="Brake wheel spoke 3" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.67, 4.418372, -4.0)
+rotation = Vector3(0, 0, 2.094395)
+scale = Vector3(0.92, 0.075, 0.13)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Brake wheel rim 6" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut27")
+
+[node name="Brake wheel rim 7" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut28")
+
+[node name="Brake wheel spoke 4" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.44, 4.02, -4.0)
+rotation = Vector3(0, 0, 3.141593)
+scale = Vector3(0.92, 0.075, 0.13)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Brake wheel rim 8" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut29")
+
+[node name="Brake wheel rim 9" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut30")
+
+[node name="Brake wheel spoke 5" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.67, 3.621628, -4.0)
+rotation = Vector3(0, 0, -2.094395)
+scale = Vector3(0.92, 0.075, 0.13)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Brake wheel rim 10" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut31")
+
+[node name="Brake wheel rim 11" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut32")
+
+[node name="Brake wheel spoke 6" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(57.13, 3.621628, -4.0)
+rotation = Vector3(0, 0, -1.047198)
+scale = Vector3(0.92, 0.075, 0.13)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Brake wheel rim 12" type="MeshInstance3D" parent="Headworks"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut33")
+
+[node name="Axle hub" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.9, 4.02, -3.9)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.205, 0.32, 0.205)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Axle key plate" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.9, 4.02, -3.708)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.071, 0.074, 0.071)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("FacetedDrum")
+
+[node name="Weight rope 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(55.77, 2.075, -4.03)
+rotation = Vector3(0, 0, -1.570796)
+scale = Vector3(3.95, 0.032, 0.045)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Weight rope 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(57.99, 2.415, -4.03)
+rotation = Vector3(0, 0, -1.570796)
+scale = Vector3(3.27, 0.032, 0.045)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Counterweight jacket" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(55.77, -0.29, -4.03)
+scale = Vector3(0.48, 0.82, 0.33)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Counterweight bound edge" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(55.54, -0.29, -3.85)
+scale = Vector3(0.057, 0.82, 0.037)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Tailrope weight" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(57.99, 0.55, -4.03)
+scale = Vector3(0.28, 0.43, 0.27)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Outfall lintel stone 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(54.8, -0.88, -4.56)
+scale = Vector3(1.13, 0.18, 0.37)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Sluice grille bar 1" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(54.675, -1.48, -4.43)
+rotation = Vector3(0, 0, 1.330437)
+scale = Vector3(1.05019, 0.076, 0.095)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Outfall lintel stone 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(56.0, -0.88, -4.56)
+scale = Vector3(1.13, 0.18, 0.37)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Sluice grille bar 2" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(55.875, -1.48, -4.43)
+rotation = Vector3(0, 0, 1.330437)
+scale = Vector3(1.05019, 0.076, 0.095)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Outfall lintel stone 3" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(57.2, -0.88, -4.56)
+scale = Vector3(1.13, 0.18, 0.37)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Sluice grille bar 3" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(57.075, -1.48, -4.43)
+rotation = Vector3(0, 0, 1.330437)
+scale = Vector3(1.05019, 0.076, 0.095)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Outfall lintel stone 4" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(58.4, -0.88, -4.56)
+scale = Vector3(1.13, 0.18, 0.37)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Sluice grille bar 4" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(58.275, -1.48, -4.43)
+rotation = Vector3(0, 0, 1.330437)
+scale = Vector3(1.05019, 0.076, 0.095)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Outfall lintel stone 5" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(59.5, -0.88, -4.56)
+scale = Vector3(1.13, 0.18, 0.37)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Sluice grille bar 5" type="MeshInstance3D" parent="Headworks"]
+position = Vector3(59.375, -1.48, -4.43)
+rotation = Vector3(0, 0, 1.330437)
+scale = Vector3(1.05019, 0.076, 0.095)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Ferry house" type="Node3D" parent="."]
+
+[node name="Workshop back wall" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.24, 2.55, -3.9)
+scale = Vector3(5.2, 3.3, 0.4)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Workshop salt-scored joint 1" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(64.8, 2.4, -3.688)
+scale = Vector3(0.32, 0.017, 0.017)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop salt-scored joint 2" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.87, 2.4, -3.688)
+scale = Vector3(1.06, 0.017, 0.017)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop salt-scored joint 3" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.17, 2.4, -3.688)
+scale = Vector3(1.98, 0.017, 0.017)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop salt-scored joint 4" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(66.28, 2.87, -3.688)
+scale = Vector3(0.54, 0.017, 0.017)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop salt-scored joint 5" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(69.26, 2.87, -3.688)
+scale = Vector3(0.87, 0.017, 0.017)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop salt-scored joint 6" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.87, 3.56, -3.688)
+scale = Vector3(1.1, 0.017, 0.017)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop salt-scored joint 7" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.19, 3.77, -3.688)
+scale = Vector3(0.63, 0.017, 0.017)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop wall sole" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.24, 1.65, -3.65)
+scale = Vector3(5.2, 0.082, 0.1)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Workshop stone apron" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.24, 0.5, -3.9)
+scale = Vector3(5.2, 0.81, 0.48)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop roof end" type="MeshInstance3D" parent="Ferry house"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut34")
+
+[node name="Left roof edge" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.41, 4.91, -3.68)
+rotation = Vector3(0, 0, 0.595785)
+scale = Vector3(2.851245, 0.14, 0.34)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Right roof edge" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.33, 4.91, -3.68)
+rotation = Vector3(0, 0, -0.430949)
+scale = Vector3(3.830196, 0.14, 0.34)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Roof lip" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.17, 4.17, -3.5)
+rotation = Vector3(0, 0, 0.0)
+scale = Vector3(5.86, 0.19, 0.48)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Roof lip light" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.17, 4.266, -3.25)
+rotation = Vector3(0, 0, 0.0)
+scale = Vector3(5.86, 0.036, 0.032)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Brick chimney" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.44, 5.06, -4.41)
+scale = Vector3(0.4, 1.32, 0.48)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Brick chimney crown" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.44, 5.73, -4.41)
+scale = Vector3(0.52, 0.12, 0.6)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Workshop post 1" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(64.62, 2.64, -3.57)
+scale = Vector3(0.19, 2.91, 0.27)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop eaves brace 1" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(64.895, 3.66, -3.41)
+rotation = Vector3(0, 0, 0.968509)
+scale = Vector3(0.970824, 0.12, 0.16)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Workshop post 2" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.1, 2.64, -3.57)
+scale = Vector3(0.19, 2.91, 0.27)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop eaves brace 2" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(67.375, 3.66, -3.41)
+rotation = Vector3(0, 0, 0.968509)
+scale = Vector3(0.970824, 0.12, 0.16)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Workshop post 3" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(69.76, 2.64, -3.57)
+scale = Vector3(0.19, 2.91, 0.27)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Workshop eaves brace 3" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(69.485, 3.66, -3.41)
+rotation = Vector3(0, 0, 2.173084)
+scale = Vector3(0.970824, 0.12, 0.16)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Shuttered work window" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.63, 3.22, -3.66)
+scale = Vector3(1.0, 0.76, 0.11)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Workshop window glass" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.63, 3.22, -3.59)
+scale = Vector3(0.79, 0.55, 0.032)
+cast_shadow = 0
+material_override = SubResource("Parchment")
+mesh = SubResource("Block")
+
+[node name="Window horizontal mullion" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.63, 3.22, -3.55)
+scale = Vector3(0.8, 0.043, 0.031)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Window vertical mullion" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(65.63, 3.22, -3.55)
+scale = Vector3(0.043, 0.57, 0.031)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Hanging ferry ropes" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.46, 3.24, -3.58)
+scale = Vector3(0.76, 0.083, 0.075)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Coil rim 1" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.21, 3.04, -3.52)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.132, 0.081, 0.132)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Coil center 1" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.21, 3.04, -3.47)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.081, 0.02, 0.081)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("FacetedDrum")
+
+[node name="Coil rim 2" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.44, 3.04, -3.52)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.138, 0.081, 0.138)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Coil center 2" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.44, 3.04, -3.47)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.083, 0.02, 0.083)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("FacetedDrum")
+
+[node name="Coil rim 3" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.67, 3.04, -3.52)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.144, 0.081, 0.144)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Coil center 3" type="MeshInstance3D" parent="Ferry house"]
+position = Vector3(68.67, 3.04, -3.47)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.085, 0.02, 0.085)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("FacetedDrum")
+
+[node name="Ferry cut" type="Node3D" parent="."]
+
+[node name="Left silhouette at the harbor mouth" type="MeshInstance3D" parent="Ferry cut"]
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("PrintCut35")
+
+[node name="Right silhouette at the harbor mouth" type="MeshInstance3D" parent="Ferry cut"]
+cast_shadow = 0
+material_override = SubResource("FogSilhouette")
+mesh = SubResource("PrintCut36")
+
+[node name="Distant ferry shed" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(82.0, 1.38, -14.65)
+scale = Vector3(1.56, 0.64, 0.34)
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("Block")
+
+[node name="Distant ferry shed roof" type="MeshInstance3D" parent="Ferry cut"]
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("PrintCut37")
+
+[node name="Distant ferry shed light" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(82.23, 1.52, -14.45)
+scale = Vector3(0.12, 0.14, 0.023)
+cast_shadow = 0
+material_override = SubResource("Parchment")
+mesh = SubResource("Block")
+
+[node name="Distant landing wall" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(79.79, 1.072, -14.49)
+scale = Vector3(2.11, 0.17, 0.52)
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("Block")
+
+[node name="Distant left pier end" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(72.36, 0.99, -12.61)
+scale = Vector3(1.48, 0.17, 0.49)
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("Block")
+
+[node name="Small far piling 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(72.23, 1.065, -12.4)
+scale = Vector3(0.075, 0.65, 0.093)
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("Block")
+
+[node name="Small far piling 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(72.67, 1.025, -12.41)
+scale = Vector3(0.075, 0.57, 0.093)
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("Block")
+
+[node name="Small far piling 3" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(79.12, 1.05, -14.4)
+scale = Vector3(0.075, 0.62, 0.093)
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("Block")
+
+[node name="Small far piling 4" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(79.58, 1.075, -14.38)
+scale = Vector3(0.075, 0.67, 0.093)
+cast_shadow = 0
+material_override = SubResource("PierSilhouette")
+mesh = SubResource("Block")
+
+[node name="Workshop basin foundation" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(67.35, 0.58, 1.31)
+scale = Vector3(5.28, 1.17, 0.37)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Workshop basin foundation ink" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(67.35, 0.79, 1.512)
+scale = Vector3(5.28, 0.48, 0.05)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Opposite berth foundation" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(83.86, 0.58, 1.31)
+scale = Vector3(8.05, 1.17, 0.37)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Opposite berth foundation ink" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(83.86, 0.79, 1.512)
+scale = Vector3(8.05, 0.48, 0.05)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(65.14, 0.78, 1.53)
+scale = Vector3(0.19, 0.83, 0.22)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile lit edge 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(65.063, 0.92, 1.648)
+scale = Vector3(0.031, 0.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(67.31, 0.75, 1.53)
+scale = Vector3(0.19, 0.83, 0.22)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile lit edge 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(67.233, 0.89, 1.648)
+scale = Vector3(0.031, 0.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile 3" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(69.5, 0.74, 1.53)
+scale = Vector3(0.19, 0.83, 0.22)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile lit edge 3" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(69.423, 0.88, 1.648)
+scale = Vector3(0.031, 0.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile 4" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(80.35, 0.77, 1.53)
+scale = Vector3(0.19, 0.83, 0.22)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile lit edge 4" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(80.273, 0.91, 1.648)
+scale = Vector3(0.031, 0.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile 5" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(82.86, 0.76, 1.53)
+scale = Vector3(0.19, 0.83, 0.22)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile lit edge 5" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(82.783, 0.9, 1.648)
+scale = Vector3(0.031, 0.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile 6" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(85.27, 0.8, 1.53)
+scale = Vector3(0.19, 0.83, 0.22)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile lit edge 6" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(85.193, 0.94, 1.648)
+scale = Vector3(0.031, 0.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile 7" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(87.53, 0.75, 1.53)
+scale = Vector3(0.19, 0.83, 0.22)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Berth rubbing pile lit edge 7" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(87.453, 0.89, 1.648)
+scale = Vector3(0.031, 0.58, 0.026)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Guide cable bollard 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(69.43, 0.65, -2.35)
+scale = Vector3(0.24, 1.94, 0.25)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Guide cable bollard cap 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(69.43, 1.64, -2.35)
+scale = Vector3(0.36, 0.12, 0.31)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Bollard rub mark 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(69.43, 1.37, -2.214)
+scale = Vector3(0.25, 0.06, 0.02)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Guide cable bollard 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(80.21, 0.65, -2.35)
+scale = Vector3(0.24, 1.94, 0.25)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Guide cable bollard cap 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(80.21, 1.64, -2.35)
+scale = Vector3(0.36, 0.12, 0.31)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Bollard rub mark 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(80.21, 1.37, -2.214)
+scale = Vector3(0.25, 0.06, 0.02)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Catenary strand 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(70.715, 1.265, -2.35)
+rotation = Vector3(0, 0, -0.104674)
+scale = Vector3(2.584144, 0.032, 0.048)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Catenary strand 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(73.5, 1.075, -2.35)
+rotation = Vector3(0, 0, -0.03665)
+scale = Vector3(3.002016, 0.032, 0.048)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Catenary strand 3" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(76.4, 1.095, -2.35)
+rotation = Vector3(0, 0, 0.05352)
+scale = Vector3(2.804015, 0.032, 0.048)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Catenary strand 4" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(79.005, 1.28, -2.35)
+rotation = Vector3(0, 0, 0.091034)
+scale = Vector3(2.420021, 0.032, 0.048)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Broken ferry-cut glint 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(72.2, 0.958, -8.1)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.31, 0.014, 0.055)
+cast_shadow = 0
+material_override = SubResource("PaperGlint")
+mesh = SubResource("Block")
+
+[node name="Broken ferry-cut glint 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(76.16, 0.958, -7.45)
+rotation = Vector3(0, 0.05, 0)
+scale = Vector3(0.74, 0.014, 0.055)
+cast_shadow = 0
+material_override = SubResource("PaperGlint")
+mesh = SubResource("Block")
+
+[node name="Broken ferry-cut glint 3" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(77.36, 0.958, -10.05)
+rotation = Vector3(0, -0.05, 0)
+scale = Vector3(0.65, 0.014, 0.055)
+cast_shadow = 0
+material_override = SubResource("PaperGlint")
+mesh = SubResource("Block")
+
+[node name="Broken ferry-cut glint 4" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(77.68, 0.958, -6.88)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(1.02, 0.014, 0.055)
+cast_shadow = 0
+material_override = SubResource("PaperGlint")
+mesh = SubResource("Block")
+
+[node name="Broken ferry-cut glint 5" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(77.27, 0.958, -3.9)
+rotation = Vector3(0, 0.05, 0)
+scale = Vector3(0.72, 0.014, 0.055)
+cast_shadow = 0
+material_override = SubResource("PaperGlint")
+mesh = SubResource("Block")
+
+[node name="Broken ferry-cut glint 6" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(78.71, 0.958, -4.62)
+rotation = Vector3(0, -0.05, 0)
+scale = Vector3(0.59, 0.014, 0.055)
+cast_shadow = 0
+material_override = SubResource("PaperGlint")
+mesh = SubResource("Block")
+
+[node name="Broken ferry-cut glint 7" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(77.73, 0.958, -2.63)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(1.04, 0.014, 0.055)
+cast_shadow = 0
+material_override = SubResource("PaperGlint")
+mesh = SubResource("Block")
+
+[node name="Opposite shore landing wall" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(85.87, 0.15, -3.0)
+scale = Vector3(7.85, 2.15, 0.9)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Landing seawall chamfer" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(81.35, 0.73, -3.01)
+rotation = Vector3(0, 0, 0.643501)
+scale = Vector3(1.7, 0.25, 0.86)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Landing stone seam 1" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(83.26, -0.15, -2.538)
+scale = Vector3(1.47, 0.023, 0.024)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Landing stone seam 2" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(85.04, 0.19, -2.538)
+scale = Vector3(2.23, 0.023, 0.024)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Landing stone seam 3" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(87.14, 0.56, -2.538)
+scale = Vector3(0.98, 0.023, 0.024)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Landing stone seam 4" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(86.12, 0.85, -2.538)
+scale = Vector3(0.73, 0.023, 0.024)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Opposite shore coping" type="MeshInstance3D" parent="Ferry cut"]
+position = Vector3(85.87, 1.28, -2.98)
+scale = Vector3(7.85, 0.21, 1.06)
+cast_shadow = 0
+material_override = SubResource("StoneRim")
+mesh = SubResource("Block")
+
+[node name="Signal landing" type="Node3D" parent="."]
+
+[node name="Signal roof upright 1" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(83.78, 3.26, -2.48)
+scale = Vector3(0.2, 3.47, 0.26)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Signal post heel 1" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(83.78, 1.62, -2.48)
+scale = Vector3(0.44, 0.26, 0.43)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Signal roof brace 1" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(84.09, 4.32, -2.35)
+rotation = Vector3(0, 0, 1.02463)
+scale = Vector3(1.19365, 0.14, 0.17)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Signal roof upright 2" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(87.06, 3.26, -2.48)
+scale = Vector3(0.2, 3.47, 0.26)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Signal post heel 2" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(87.06, 1.62, -2.48)
+scale = Vector3(0.44, 0.26, 0.43)
+cast_shadow = 0
+material_override = SubResource("AshBrick")
+mesh = SubResource("Block")
+
+[node name="Signal roof brace 2" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(86.75, 4.32, -2.35)
+rotation = Vector3(0, 0, 2.116963)
+scale = Vector3(1.19365, 0.14, 0.17)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Signal hood" type="MeshInstance3D" parent="Signal landing"]
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("PrintCut38")
+
+[node name="Hood cap edge" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(84.415, 5.445, -2.37)
+rotation = Vector3(0, 0, 0.583795)
+scale = Vector3(1.977524, 0.065, 0.16)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Hood lower edge" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(85.415, 4.88, -2.31)
+rotation = Vector3(0, 0, 0.0)
+scale = Vector3(4.09, 0.14, 0.23)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("Block")
+
+[node name="Signal pulley beam" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(85.35, 4.56, -2.54)
+scale = Vector3(1.7, 0.11, 0.19)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Signal rope pulley" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(85.35, 4.38, -2.39)
+rotation = Vector3(1.570796, 0, 0)
+scale = Vector3(0.145, 0.13, 0.145)
+cast_shadow = 0
+material_override = SubResource("InkIron")
+mesh = SubResource("FacetedDrum")
+
+[node name="Signal slack line" type="MeshInstance3D" parent="Signal landing"]
+position = Vector3(85.515, 3.76, -2.37)
+rotation = Vector3(0, 0, -1.498343)
+scale = Vector3(1.243262, 0.031, 0.036)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Bollards and piles" type="Node3D" parent="."]
+
+[node name="Dock pile 1" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(39.2, -0.71, -1.95)
+rotation = Vector3(0, 0, 0.015)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 1" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(39.2, -0.19, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 2" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(41.55, -1.78, -1.95)
+rotation = Vector3(0, 0, -0.024)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 2" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(41.55, -1.26, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 3" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(45.35, -1.78, -1.95)
+rotation = Vector3(0, 0, 0.015)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 3" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(45.35, -1.26, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 4" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(49.5, -1.78, -1.95)
+rotation = Vector3(0, 0, -0.024)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 4" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(49.5, -1.26, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 5" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(53.1, -1.78, -1.95)
+rotation = Vector3(0, 0, 0.015)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 5" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(53.1, -1.26, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 6" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(61.02, -1.78, -1.95)
+rotation = Vector3(0, 0, -0.024)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 6" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(61.02, -1.26, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 7" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(64.48, -0.67, -1.95)
+rotation = Vector3(0, 0, 0.015)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 7" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(64.48, -0.15, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 8" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(67.63, -0.49, -1.95)
+rotation = Vector3(0, 0, -0.024)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 8" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(67.63, 0.03, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 9" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(82.0, -0.63, -1.95)
+rotation = Vector3(0, 0, 0.015)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 9" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(82.0, -0.11, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")
+
+[node name="Dock pile 10" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(86.86, -0.46, -1.95)
+rotation = Vector3(0, 0, -0.024)
+scale = Vector3(0.21, 1.57, 0.3)
+cast_shadow = 0
+material_override = SubResource("CastIron")
+mesh = SubResource("Block")
+
+[node name="Dock pile tie 10" type="MeshInstance3D" parent="Bollards and piles"]
+position = Vector3(86.86, 0.06, -1.785)
+scale = Vector3(0.24, 0.07, 0.03)
+cast_shadow = 0
+material_override = SubResource("WeatheredSteel")
+mesh = SubResource("Block")

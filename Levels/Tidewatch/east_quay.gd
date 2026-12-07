@@ -2,6 +2,7 @@ extends "res://Levels/Tidewatch/level.gd"
 
 const EAST_WATCH := preload("res://Levels/Tidewatch/EastQuayWatch.tscn")
 const RUNOFF := preload("res://Levels/Tidewatch/runoff.gdshader")
+const FacadeReveal := preload("res://Levels/Tidewatch/facade_reveal.gd")
 const LOW_SECONDS := 4.0
 const WARNING_SECONDS := 1.4
 const SURGE_SECONDS := 2.6
@@ -20,6 +21,7 @@ const FEET_OFFSET := 0.48
 @onready var _west_berth: Marker3D = $EastQuay/WestBerth
 @onready var _east_berth: Marker3D = $EastQuay/EastBerth
 @onready var _sluice_lamp: StaticBody3D = $SluiceLamp
+@onready var _facades: FacadeReveal = $FacadeReveal
 
 var checkpoint_reached := false
 var surge_phase := "LOW"
@@ -38,6 +40,8 @@ var _brake_lens: StandardMaterial3D
 
 func _ready() -> void:
 	escape_marker = $EastQuay/Finish
+	_facades.setup(camera, [$"Drydock/Warehouse Shutter", $"Drydock/Pump House Shutter"],
+		[$QuayFacades/Warehouse, $QuayFacades/PumpHouse], $BlockPrintLighting/WorldGrade.material)
 	super._ready()
 	dock.lamps.append(_sluice_lamp)
 	_make_runoff()
@@ -47,6 +51,11 @@ func _ready() -> void:
 	_brake_lens = lens.material_override.duplicate()
 	lens.material_override = _brake_lens
 	_update_brake()
+
+
+func _update_haze(delta: float) -> void:
+	fog.exterior_holds = _facades.update_view(player.lean_door, delta)
+	super._update_haze(delta)
 
 
 func _physics_process(delta: float) -> void:

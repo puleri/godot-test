@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.18, 0.17, 0.15, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+shading_mode = 0
+albedo_color = Color(0.945098, 0.901961, 0.8, 1)
+
+[sub_resource type="BoxMesh" id="Post"]
+material = SubResource("Iron")
+size = Vector3(0.16, 1.93, 0.17)
+
+[sub_resource type="BoxMesh" id="Arm"]
+material = SubResource("Iron")
+size = Vector3(0.09, 0.08, 0.54)
+
+[sub_resource type="BoxMesh" id="GlassBox"]
+material = SubResource("Glass")
+size = Vector3(0.205, 0.25, 0.16)
+
+[sub_resource type="BoxMesh" id="Cap"]
+material = SubResource("Iron")
+size = Vector3(0.295, 0.065, 0.24)
+
+[sub_resource type="BoxMesh" id="Rib"]
+material = SubResource("Iron")
+size = Vector3(0.026, 0.255, 0.023)
+
+[node name="QuayWorkLantern" type="Node3D"]
+
+[node name="Lamp Post" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.94, 0)
+mesh = SubResource("Post")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.87, 0.235)
+mesh = SubResource("Arm")
+
+[node name="Lantern" type="Node3D" parent="."]
+position = Vector3(0, 1.66, 0.43)
+
+[node name="Glass" type="MeshInstance3D" parent="Lantern"]
+cast_shadow = 0
+mesh = SubResource("GlassBox")
+
+[node name="Hood" type="MeshInstance3D" parent="Lantern"]
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("Cap")
+
+[node name="Base" type="MeshInstance3D" parent="Lantern"]
+position = Vector3(0, -0.152, 0)
+mesh = SubResource("Cap")
+
+[node name="West Rib" type="MeshInstance3D" parent="Lantern"]
+position = Vector3(-0.109, 0, 0.081)
+mesh = SubResource("Rib")
+
+[node name="East Rib" type="MeshInstance3D" parent="Lantern"]
+position = Vector3(0.109, 0, 0.081)
+mesh = SubResource("Rib")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.65, 1.0)
+light_color = Color(0.945098, 0.901961, 0.8, 1)
+light_energy = 3.2
+light_specular = 0.12
+omni_range = 4.45
+omni_attenuation = 1.05
+shadow_enabled = true

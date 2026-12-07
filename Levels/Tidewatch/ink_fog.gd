@@ -9,9 +9,11 @@ const PEEK_SECONDS := 0.30
 const RECOVER_SECONDS := 0.22
 
 var visibility_span := NO_EDGES
+var exterior_holds: Array[Node3D] = []
 var _camera: Camera3D
 var _shutters: Array[Node3D] = []
 var _amounts := PackedFloat32Array()
+var _obscured_sides := PackedInt32Array()
 var _transition_edges := NO_EDGES
 var _transition_density := Vector2.ZERO
 var _capture := BackBufferCopy.new()
@@ -23,6 +25,7 @@ func setup(camera: Camera3D, shutters: Array[Node3D]) -> void:
 	_camera = camera
 	_shutters.assign(shutters)
 	_amounts.resize(_shutters.size())
+	_obscured_sides.resize(_shutters.size())
 	for i in _shutters.size():
 		_amounts[i] = 0.0 if _shutters[i].opened else 1.0
 
@@ -45,12 +48,16 @@ func update_view(rook_x: float, peeked_shutter: Node3D, delta := 0.0) -> void:
 	for i in _shutters.size():
 		var shutter := _shutters[i]
 		var shutter_x := shutter.global_position.x
-		var side := 0 if shutter_x < rook_x else 1
 		var hidden: bool = not shutter.opened and shutter != peeked_shutter
 		if hidden:
+			_obscured_sides[i] = 0 if shutter_x < rook_x else 1
+		# Keep the remaining haze in the room when Rook crosses a rising shutter.
+		var side := _obscured_sides[i]
+		if hidden:
 			visibility_span[side] = _near_edge(visibility_span[side], shutter_x, side)
-		var duration := RECOVER_SECONDS if hidden else PEEK_SECONDS
-		_amounts[i] = move_toward(_amounts[i], 1.0 if hidden else 0.0, delta / duration)
+		if not exterior_holds.has(shutter):
+			var duration := RECOVER_SECONDS if hidden else PEEK_SECONDS
+			_amounts[i] = move_toward(_amounts[i], 1.0 if hidden else 0.0, delta / duration)
 
 		if _amounts[i] >= 1.0:
 			closed_edges[side] = _near_edge(closed_edges[side], shutter_x, side)

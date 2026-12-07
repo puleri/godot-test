@@ -1,0 +1,2102 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://UI/Fonts/QuayBlockPrint-Regular.ttf" id="1_font"]
+[ext_resource type="Shader" path="res://Materials/TheLastBarrel/deck_flame.gdshader" id="2_flame"]
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+albedo_color = Color(0.15686, 0.1451, 0.12941, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.26667, 0.22745, 0.18431, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.34, 0.32, 0.29, 1)
+emission_energy_multiplier = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Plank"]
+albedo_color = Color(0.36471, 0.30588, 0.23922, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.39, 0.36, 0.32, 1)
+emission_energy_multiplier = 0.42
+
+[sub_resource type="StandardMaterial3D" id="OldStone"]
+albedo_color = Color(0.31765, 0.30196, 0.26275, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.35, 0.34, 0.31, 1)
+emission_energy_multiplier = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StoneFace"]
+albedo_color = Color(0.43529, 0.4, 0.33725, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.39, 0.37, 0.33, 1)
+emission_energy_multiplier = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Edge"]
+albedo_color = Color(0.60392, 0.53725, 0.43137, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.43, 0.40, 0.35, 1)
+emission_energy_multiplier = 0.52
+
+[sub_resource type="BoxMesh" id="Block"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="Pipe"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="TorchCup"]
+top_radius = 0.131
+bottom_radius = 0.059
+height = 0.16
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="TorchRim"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.026
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="BlackenedIron"]
+albedo_color = Color(0.11, 0.103, 0.092, 1)
+roughness = 0.94
+
+[sub_resource type="CapsuleMesh" id="TorchWindGuard"]
+radius = 0.098
+height = 0.385
+radial_segments = 10
+rings = 5
+
+[sub_resource type="ShaderMaterial" id="TorchFire"]
+shader = ExtResource("2_flame")
+
+[sub_resource type="PrismMesh" id="TorchFlame"]
+material = SubResource("TorchFire")
+center_offset = 0.39
+size = Vector3(0.53, 0.89, 0.25)
+
+[node name="QuayFacades" type="Node3D"]
+
+[node name="Warehouse" type="Node3D" parent="."]
+
+[node name="Stone Plinth" type="Node3D" parent="Warehouse"]
+
+[node name="Foot" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(7.2, 0.16, 1.53)
+scale = Vector3(11.56, 0.32, 0.34)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone course" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(7.2, 0.43, 1.53)
+scale = Vector3(11.56, 0.42, 0.28)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Timber sill" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(7.2, 0.69, 1.6)
+scale = Vector3(11.56, 0.13, 0.25)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 1" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(1.99, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 2" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(2.88, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 3" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(4.72, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 4" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(6, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 5" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(7.24, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 6" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(8.74, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 7" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(10.1, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 8" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(11.3, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Stone joint 9" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(12.58, 0.43, 1.679)
+scale = Vector3(0.029, 0.42, 0.022)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Worn lip" type="MeshInstance3D" parent="Warehouse/Stone Plinth"]
+position = Vector3(2.87, 0.63, 1.689)
+scale = Vector3(2.18, 0.036, 0.022)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Oak Frame" type="Node3D" parent="Warehouse"]
+
+[node name="Infill" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 2.6, 1.53)
+scale = Vector3(11.54, 3.98, 0.22)
+cast_shadow = 0
+material_override = SubResource("Plank")
+mesh = SubResource("Block")
+
+[node name="Ground floor" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 1.41, 1.65)
+scale = Vector3(11.5, 1.46, 0.045)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Loft band" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 2.3, 1.68)
+scale = Vector3(11.54, 0.33, 0.17)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Loft beam worn top" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(6.22, 2.445, 1.77)
+scale = Vector3(8.8, 0.027, 0.025)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Main post 1" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(1.54, 2.66, 1.686)
+scale = Vector3(0.19, 4.09, 0.24)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Knee brace 1" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(1.83, 4.145, 1.7)
+rotation = Vector3(0, 0, -0.69322)
+scale = Vector3(0.12, 0.84504, 0.14)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Main post 2" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(4.48, 2.66, 1.686)
+scale = Vector3(0.19, 4.09, 0.24)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Knee brace 2" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(4.77, 4.145, 1.7)
+rotation = Vector3(0, 0, -0.69322)
+scale = Vector3(0.12, 0.84504, 0.14)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Main post 3" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(8.54, 2.66, 1.686)
+scale = Vector3(0.19, 4.09, 0.24)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Knee brace 3" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(8.83, 4.145, 1.7)
+rotation = Vector3(0, 0, -0.69322)
+scale = Vector3(0.12, 0.84504, 0.14)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Main post 4" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(12.82, 2.66, 1.686)
+scale = Vector3(0.19, 4.09, 0.24)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 1" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 2.59, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 2" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 2.84, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 3" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 3.1, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 4" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 3.35, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 5" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 3.58, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 6" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 3.85, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 7" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 4.1, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Clapboard joint 8" type="MeshInstance3D" parent="Warehouse/Oak Frame"]
+position = Vector3(7.2, 4.36, 1.648)
+scale = Vector3(11.46, 0.027, 0.024)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Quay Loading Doors" type="Node3D" parent="Warehouse"]
+
+[node name="Bay 1" type="Node3D" parent="Warehouse/Quay Loading Doors"]
+
+[node name="Door frame" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.03, 1.23, 1.71)
+scale = Vector3(2.22, 1.95, 0.13)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Door bed" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.03, 1.23, 1.787)
+scale = Vector3(2, 1.76, 0.058)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Plank seam 1" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(2.3157, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 2" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(2.6014, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 3" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(2.8871, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 4" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.1729, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 5" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.4586, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 6" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.7443, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Meet" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.03, 1.23, 1.83)
+scale = Vector3(0.061, 1.76, 0.033)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Strap 1" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.03, 0.62, 1.85)
+scale = Vector3(2, 0.083, 0.062)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Strap 2" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.03, 1.63, 1.85)
+scale = Vector3(2, 0.083, 0.062)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Handle" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.18, 1.12, 1.878)
+scale = Vector3(0.068, 0.155, 0.045)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="South brace" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(2.525, 1.11, 1.855)
+rotation = Vector3(0, 0, -0.51374)
+scale = Vector3(0.075, 1.6075, 0.04)
+cast_shadow = 0
+material_override = SubResource("Plank")
+mesh = SubResource("Block")
+
+[node name="North brace" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 1"]
+position = Vector3(3.535, 1.11, 1.855)
+rotation = Vector3(0, 0, 0.51374)
+scale = Vector3(0.075, 1.6075, 0.04)
+cast_shadow = 0
+material_override = SubResource("Plank")
+mesh = SubResource("Block")
+
+[node name="Bay 2" type="Node3D" parent="Warehouse/Quay Loading Doors"]
+
+[node name="Door frame" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.55, 1.23, 1.71)
+scale = Vector3(2.46, 1.95, 0.13)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Door bed" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.55, 1.23, 1.787)
+scale = Vector3(2.24, 1.76, 0.058)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Plank seam 1" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(5.75, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 2" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.07, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 3" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.39, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 4" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.71, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 5" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(7.03, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 6" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(7.35, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Meet" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.55, 1.23, 1.83)
+scale = Vector3(0.061, 1.76, 0.033)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Strap 1" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.55, 0.62, 1.85)
+scale = Vector3(2.24, 0.083, 0.062)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Strap 2" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.55, 1.63, 1.85)
+scale = Vector3(2.24, 0.083, 0.062)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Handle" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 2"]
+position = Vector3(6.7, 1.12, 1.878)
+scale = Vector3(0.068, 0.155, 0.045)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Bay 3" type="Node3D" parent="Warehouse/Quay Loading Doors"]
+
+[node name="Door frame" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.49, 1.23, 1.71)
+scale = Vector3(2.46, 1.95, 0.13)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Door bed" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.49, 1.23, 1.787)
+scale = Vector3(2.24, 1.76, 0.058)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Plank seam 1" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(9.69, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 2" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.01, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 3" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.33, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 4" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.65, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 5" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.97, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Plank seam 6" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(11.29, 1.23, 1.821)
+scale = Vector3(0.018, 1.76, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Meet" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.49, 1.23, 1.83)
+scale = Vector3(0.061, 1.76, 0.033)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Strap 1" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.49, 0.62, 1.85)
+scale = Vector3(2.24, 0.083, 0.062)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Strap 2" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.49, 1.63, 1.85)
+scale = Vector3(2.24, 0.083, 0.062)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Handle" type="MeshInstance3D" parent="Warehouse/Quay Loading Doors/Bay 3"]
+position = Vector3(10.64, 1.12, 1.878)
+scale = Vector3(0.068, 0.155, 0.045)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Loft and Hoist" type="Node3D" parent="Warehouse"]
+
+[node name="Loft opening 1" type="Node3D" parent="Warehouse/Loft and Hoist"]
+
+[node name="Recess" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 1"]
+position = Vector3(2.98, 3.55, 1.687)
+scale = Vector3(0.84, 1.02, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Sill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 1"]
+position = Vector3(2.98, 3.06, 1.767)
+scale = Vector3(1, 0.079, 0.16)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Infill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 1"]
+position = Vector3(2.98, 3.55, 1.751)
+scale = Vector3(0.655, 0.83, 0.055)
+cast_shadow = 0
+material_override = SubResource("Plank")
+mesh = SubResource("Block")
+
+[node name="Center stile" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 1"]
+position = Vector3(2.98, 3.55, 1.789)
+scale = Vector3(0.077, 0.85, 0.055)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Transom" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 1"]
+position = Vector3(2.98, 3.65, 1.784)
+scale = Vector3(0.68, 0.073, 0.052)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Latch" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 1"]
+position = Vector3(2.85, 3.42, 1.827)
+scale = Vector3(0.09, 0.038, 0.042)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Loft opening 2" type="Node3D" parent="Warehouse/Loft and Hoist"]
+
+[node name="Recess" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 2"]
+position = Vector3(5.5, 3.55, 1.687)
+scale = Vector3(0.84, 1.02, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Sill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 2"]
+position = Vector3(5.5, 3.06, 1.767)
+scale = Vector3(1, 0.079, 0.16)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Infill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 2"]
+position = Vector3(5.5, 3.55, 1.751)
+scale = Vector3(0.655, 0.83, 0.055)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Center stile" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 2"]
+position = Vector3(5.5, 3.55, 1.789)
+scale = Vector3(0.077, 0.85, 0.055)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Transom" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 2"]
+position = Vector3(5.5, 3.65, 1.784)
+scale = Vector3(0.68, 0.073, 0.052)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Loft opening 3" type="Node3D" parent="Warehouse/Loft and Hoist"]
+
+[node name="Recess" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 3"]
+position = Vector3(9.98, 3.55, 1.687)
+scale = Vector3(0.84, 1.02, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Sill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 3"]
+position = Vector3(9.98, 3.06, 1.767)
+scale = Vector3(1, 0.079, 0.16)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Infill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 3"]
+position = Vector3(9.98, 3.55, 1.751)
+scale = Vector3(0.655, 0.83, 0.055)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Center stile" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 3"]
+position = Vector3(9.98, 3.55, 1.789)
+scale = Vector3(0.077, 0.85, 0.055)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Transom" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 3"]
+position = Vector3(9.98, 3.65, 1.784)
+scale = Vector3(0.68, 0.073, 0.052)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Loft opening 4" type="Node3D" parent="Warehouse/Loft and Hoist"]
+
+[node name="Recess" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 4"]
+position = Vector3(11.3, 3.55, 1.687)
+scale = Vector3(0.84, 1.02, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Sill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 4"]
+position = Vector3(11.3, 3.06, 1.767)
+scale = Vector3(1, 0.079, 0.16)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Infill" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 4"]
+position = Vector3(11.3, 3.55, 1.751)
+scale = Vector3(0.655, 0.83, 0.055)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Center stile" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 4"]
+position = Vector3(11.3, 3.55, 1.789)
+scale = Vector3(0.077, 0.85, 0.055)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Transom" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Loft opening 4"]
+position = Vector3(11.3, 3.65, 1.784)
+scale = Vector3(0.68, 0.073, 0.052)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Projecting hoist beam" type="MeshInstance3D" parent="Warehouse/Loft and Hoist"]
+position = Vector3(3, 4.13, 1.83)
+scale = Vector3(0.22, 0.23, 0.6)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Hoist cheek" type="MeshInstance3D" parent="Warehouse/Loft and Hoist"]
+position = Vector3(3, 4.13, 2.146)
+scale = Vector3(0.28, 0.25, 0.071)
+cast_shadow = 0
+material_override = SubResource("Plank")
+mesh = SubResource("Block")
+
+[node name="Hoist end wear" type="MeshInstance3D" parent="Warehouse/Loft and Hoist"]
+position = Vector3(3, 4.19, 2.188)
+scale = Vector3(0.23, 0.04, 0.02)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Wheel" type="MeshInstance3D" parent="Warehouse/Loft and Hoist"]
+position = Vector3(3, 3.96, 2.055)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.2, 0.12, 0.2)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Pipe")
+
+[node name="Hoist rope" type="MeshInstance3D" parent="Warehouse/Loft and Hoist"]
+position = Vector3(3.06, 3.45, 2.056)
+scale = Vector3(0.03, 0.96, 0.028)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Hook" type="MeshInstance3D" parent="Warehouse/Loft and Hoist"]
+position = Vector3(3.077, 2.96, 2.056)
+scale = Vector3(0.106, 0.091, 0.05)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Hoist hook glint" type="MeshInstance3D" parent="Warehouse/Loft and Hoist"]
+position = Vector3(3.12, 2.994, 2.086)
+scale = Vector3(0.036, 0.022, 0.018)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Store Plaque" type="Node3D" parent="Warehouse/Loft and Hoist"]
+
+[node name="Board" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Store Plaque"]
+position = Vector3(2.92, 2.66, 1.78)
+scale = Vector3(1.96, 0.36, 0.09)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Lower painted edge" type="MeshInstance3D" parent="Warehouse/Loft and Hoist/Store Plaque"]
+position = Vector3(2.92, 2.505, 1.829)
+scale = Vector3(1.84, 0.025, 0.012)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Lettering" type="Label3D" parent="Warehouse/Loft and Hoist/Store Plaque"]
+position = Vector3(2.92, 2.66, 1.837)
+pixel_size = 0.0064
+font = ExtResource("1_font")
+font_size = 32
+outline_size = 0
+modulate = Color(0.85882, 0.78431, 0.62745, 1)
+text = "QUAY STORE"
+
+[node name="Overhanging Roof" type="Node3D" parent="Warehouse"]
+
+[node name="Eave" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(7.18, 4.59, 1.59)
+scale = Vector3(11.65, 0.24, 0.56)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Slate course" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(7.18, 4.755, 1.37)
+rotation = Vector3(-0.13, 0, 0)
+scale = Vector3(11.67, 0.11, 0.84)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Flashing" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(7.18, 4.686, 1.792)
+scale = Vector3(11.66, 0.054, 0.078)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 1" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(1.6, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 2" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(2.17, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 3" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(2.76, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 4" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(3.43, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 5" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(4.07, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 6" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(4.57, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 7" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(5.12, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 8" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(5.75, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 9" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(6.4, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 10" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(7.09, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 11" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(7.65, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 12" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(8.37, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 13" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(9.02, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 14" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(9.63, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 15" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(10.19, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 16" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(10.81, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 17" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(11.42, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 18" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(12.02, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Rafter tail 19" type="MeshInstance3D" parent="Warehouse/Overhanging Roof"]
+position = Vector3(12.63, 4.5, 1.835)
+scale = Vector3(0.12, 0.23, 0.18)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="PumpHouse" type="Node3D" parent="."]
+
+[node name="Masonry Shell" type="Node3D" parent="PumpHouse"]
+
+[node name="Front wall" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 2.45, 1.55)
+scale = Vector3(6.91, 4.92, 0.27)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Damp courses" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 0.45, 1.69)
+scale = Vector3(6.91, 0.96, 0.076)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Plinth" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 0.15, 1.75)
+scale = Vector3(6.96, 0.31, 0.19)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Waterline sill" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 0.79, 1.745)
+scale = Vector3(6.91, 0.09, 0.135)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Cornice" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 4.79, 1.72)
+scale = Vector3(6.98, 0.27, 0.28)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Flashing" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 4.934, 1.74)
+scale = Vector3(6.98, 0.056, 0.225)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Parapet" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 5.04, 1.6)
+scale = Vector3(6.9, 0.27, 0.23)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Parapet coping" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 5.2, 1.643)
+scale = Vector3(6.99, 0.1, 0.3)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 0.55, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 1-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.52, 0.75, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 1-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.92, 0.75, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 1-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.33, 0.75, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 0.98, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 2-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.22, 1.18, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 2-2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.5, 1.18, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 2-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(22.88, 1.18, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 2-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.94, 1.18, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 1.37, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 3-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.52, 1.57, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 3-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.92, 1.57, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 3-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.33, 1.57, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 1.83, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 4-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.22, 2.03, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 4-2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.5, 2.03, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 4-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(22.88, 2.03, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 4-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.94, 2.03, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 5" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 2.27, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 5-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.52, 2.47, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 5-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.92, 2.47, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 5-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.33, 2.47, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 6" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 2.71, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 6-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.22, 2.91, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 6-2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.5, 2.91, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 6-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(22.88, 2.91, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 6-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.94, 2.91, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 7" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 3.16, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 7-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.52, 3.36, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 7-2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(19.42, 3.36, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 7-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.92, 3.36, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 7-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.33, 3.36, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 8" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 3.59, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 8-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.22, 3.79, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 8-2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.5, 3.79, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 8-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(22.88, 3.79, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 8-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.94, 3.79, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 9" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 4.01, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 9-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.52, 4.21, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 9-2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(19.42, 4.21, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 9-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.92, 4.21, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 9-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.33, 4.21, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar bed 10" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.035, 4.43, 1.696)
+scale = Vector3(6.9, 0.023, 0.026)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 10-1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(18.22, 4.63, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 10-2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(21.5, 4.63, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 10-3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(22.88, 4.63, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Mortar seam 10-4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell"]
+position = Vector3(23.94, 4.63, 1.693)
+scale = Vector3(0.027, 0.39, 0.028)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="West pier" type="Node3D" parent="PumpHouse/Masonry Shell"]
+
+[node name="Pier" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 2.49, 1.692)
+scale = Vector3(0.31, 4.69, 0.28)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Cut block 1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 0.91, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 1.37, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Cut block 3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 1.83, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 2.27, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 5" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 2.71, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 6" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 3.16, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 7" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 3.59, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Cut block 8" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 4.01, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 9" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/West pier"]
+position = Vector3(17.74, 4.43, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="East pier" type="Node3D" parent="PumpHouse/Masonry Shell"]
+
+[node name="Pier" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 2.49, 1.692)
+scale = Vector3(0.31, 4.69, 0.28)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Cut block 1" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 0.91, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 2" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 1.37, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Cut block 3" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 1.83, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 4" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 2.27, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 5" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 2.71, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 6" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 3.16, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 7" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 3.59, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Cut block 8" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 4.01, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Cut block 9" type="MeshInstance3D" parent="PumpHouse/Masonry Shell/East pier"]
+position = Vector3(24.34, 4.43, 1.824)
+scale = Vector3(0.29, 0.052, 0.037)
+cast_shadow = 0
+material_override = SubResource("StoneFace")
+mesh = SubResource("Block")
+
+[node name="Arched Intake" type="Node3D" parent="PumpHouse"]
+
+[node name="Deep lower opening" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 0.98, 1.749)
+scale = Vector3(1.88, 1.48, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Vault infill 1" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 1.7746, 1.749)
+scale = Vector3(1.9069, 0.14, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Vault infill 2" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 1.9046, 1.749)
+scale = Vector3(1.874, 0.14, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Vault infill 3" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 2.0346, 1.749)
+scale = Vector3(1.8034, 0.14, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Vault infill 4" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 2.1646, 1.749)
+scale = Vector3(1.6904, 0.14, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Vault infill 5" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 2.2946, 1.749)
+scale = Vector3(1.5256, 0.14, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Vault infill 6" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 2.4246, 1.749)
+scale = Vector3(1.2893, 0.14, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Vault infill 7" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 2.5546, 1.749)
+scale = Vector3(0.92837, 0.14, 0.095)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="West jamb" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(19.392, 0.99, 1.803)
+scale = Vector3(0.25, 1.49, 0.15)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="West impost" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(19.388, 1.72, 1.816)
+scale = Vector3(0.37, 0.13, 0.16)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="East jamb" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(21.448, 0.99, 1.803)
+scale = Vector3(0.25, 1.49, 0.15)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="East impost" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(21.452, 1.72, 1.816)
+scale = Vector3(0.37, 0.13, 0.16)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Voussoir 1" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(21.434, 1.8989, 1.824)
+rotation = Vector3(0, 0, 0.17453)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Voussoir 2" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(21.312, 2.235, 1.824)
+rotation = Vector3(0, 0, 0.5236)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Voussoir 3" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(21.082, 2.509, 1.824)
+rotation = Vector3(0, 0, 0.87266)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Voussoir 4" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.772, 2.6879, 1.824)
+rotation = Vector3(0, 0, 1.2217)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Voussoir 5" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 2.75, 1.824)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Voussoir 6" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.068, 2.6879, 1.824)
+rotation = Vector3(0, 0, 1.9199)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Voussoir 7" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(19.758, 2.509, 1.824)
+rotation = Vector3(0, 0, 2.2689)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Voussoir 8" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(19.528, 2.235, 1.824)
+rotation = Vector3(0, 0, 2.618)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Voussoir 9" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(19.406, 1.8989, 1.824)
+rotation = Vector3(0, 0, 2.9671)
+scale = Vector3(0.26, 0.34, 0.13)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Intake grille" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 0.74, 1.828)
+scale = Vector3(1.67, 0.1, 0.13)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Grille bar 1" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(19.77, 0.8, 1.828)
+scale = Vector3(0.065, 1.16, 0.09)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Grille bar 2" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.03, 0.8, 1.828)
+scale = Vector3(0.065, 1.16, 0.09)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Grille bar 3" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.29, 0.8, 1.828)
+scale = Vector3(0.065, 1.16, 0.09)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Grille bar 4" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.55, 0.8, 1.828)
+scale = Vector3(0.065, 1.16, 0.09)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Grille bar 5" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.81, 0.8, 1.828)
+scale = Vector3(0.065, 1.16, 0.09)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Grille bar 6" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(21.07, 0.8, 1.828)
+scale = Vector3(0.065, 1.16, 0.09)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Stone intake sill" type="MeshInstance3D" parent="PumpHouse/Arched Intake"]
+position = Vector3(20.42, 0.25, 1.855)
+scale = Vector3(2.39, 0.13, 0.22)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Pump Plaque" type="Node3D" parent="PumpHouse"]
+
+[node name="Board" type="MeshInstance3D" parent="PumpHouse/Pump Plaque"]
+position = Vector3(19.33, 3.39, 1.78)
+scale = Vector3(2.14, 0.36, 0.09)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Lower painted edge" type="MeshInstance3D" parent="PumpHouse/Pump Plaque"]
+position = Vector3(19.33, 3.235, 1.829)
+scale = Vector3(2.02, 0.025, 0.012)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Lettering" type="Label3D" parent="PumpHouse/Pump Plaque"]
+position = Vector3(19.33, 3.39, 1.837)
+pixel_size = 0.0064
+font = ExtResource("1_font")
+font_size = 32
+outline_size = 0
+modulate = Color(0.85882, 0.78431, 0.62745, 1)
+text = "PUMP HOUSE"
+
+[node name="Iron Riser" type="Node3D" parent="PumpHouse"]
+
+[node name="Lower feed" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(22.57, 1.2, 1.855)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.28, 1.72, 0.28)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Lower elbow" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.43, 1.34, 1.855)
+rotation = Vector3(0, 0, -0.69)
+scale = Vector3(0.34, 0.47, 0.34)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Riser" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.52, 3.44, 1.855)
+scale = Vector3(0.33, 4.16, 0.33)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Riser lit edge" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.414, 3.42, 2.005)
+scale = Vector3(0.048, 4.13, 0.019)
+cast_shadow = 0
+material_override = SubResource("Oak")
+mesh = SubResource("Block")
+
+[node name="Riser flange 1" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.52, 1.55, 1.856)
+scale = Vector3(0.47, 0.13, 0.47)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Flange bright rim 1" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.45, 1.592, 2.062)
+scale = Vector3(0.26, 0.023, 0.02)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Riser flange 2" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.52, 2.26, 1.856)
+scale = Vector3(0.47, 0.13, 0.47)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Flange bright rim 2" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.45, 2.302, 2.062)
+scale = Vector3(0.26, 0.023, 0.02)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Riser flange 3" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.52, 3.55, 1.856)
+scale = Vector3(0.47, 0.13, 0.47)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Flange bright rim 3" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.45, 3.592, 2.062)
+scale = Vector3(0.26, 0.023, 0.02)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Riser flange 4" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.52, 4.72, 1.856)
+scale = Vector3(0.47, 0.13, 0.47)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Flange bright rim 4" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.45, 4.762, 2.062)
+scale = Vector3(0.26, 0.023, 0.02)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Riser flange 5" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.52, 5.4, 1.856)
+scale = Vector3(0.47, 0.13, 0.47)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Pipe")
+
+[node name="Flange bright rim 5" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.45, 5.442, 2.062)
+scale = Vector3(0.26, 0.023, 0.02)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Vent lip" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(23.52, 5.56, 1.855)
+scale = Vector3(0.44, 0.1, 0.44)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Pipe")
+
+[node name="Inspection grille recess" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(22.19, 3.74, 1.74)
+scale = Vector3(0.91, 0.72, 0.13)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Inspection grille edge" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(22.19, 3.416, 1.809)
+scale = Vector3(0.99, 0.055, 0.12)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("Block")
+
+[node name="Grille rib 1" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(21.91, 3.74, 1.819)
+scale = Vector3(0.07, 0.6, 0.07)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Grille rib 2" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(22.09, 3.74, 1.819)
+scale = Vector3(0.07, 0.6, 0.07)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Grille rib 3" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(22.27, 3.74, 1.819)
+scale = Vector3(0.07, 0.6, 0.07)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Grille rib 4" type="MeshInstance3D" parent="PumpHouse/Iron Riser"]
+position = Vector3(22.45, 3.74, 1.819)
+scale = Vector3(0.07, 0.6, 0.07)
+cast_shadow = 0
+material_override = SubResource("OldStone")
+mesh = SubResource("Block")
+
+[node name="Loading Door Torch" type="Node3D" parent="Warehouse"]
+position = Vector3(3.97, 1.75, 1.75)
+
+[node name="Backplate" type="MeshInstance3D" parent="Warehouse/Loading Door Torch"]
+position = Vector3(0, 0, 0.048)
+scale = Vector3(0.138, 0.34, 0.075)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Support" type="MeshInstance3D" parent="Warehouse/Loading Door Torch"]
+position = Vector3(0, 0.046, 0.218)
+rotation = Vector3(0.77, 0, 0)
+scale = Vector3(0.052, 0.398, 0.063)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Iron Cup" type="MeshInstance3D" parent="Warehouse/Loading Door Torch"]
+position = Vector3(0, 0.217, 0.322)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("TorchCup")
+
+[node name="Worn Lip" type="MeshInstance3D" parent="Warehouse/Loading Door Torch"]
+position = Vector3(0, 0.285, 0.322)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("TorchRim")
+
+[node name="Fire" type="MeshInstance3D" parent="Warehouse/Loading Door Torch"]
+position = Vector3(0.01, 0.445, 0.322)
+rotation = Vector3(0, 0, -0.12)
+scale = Vector3(0.39, 0.39, 0.39)
+cast_shadow = 0
+mesh = SubResource("TorchFlame")
+
+[node name="Torchlight" type="OmniLight3D" parent="Warehouse/Loading Door Torch"]
+position = Vector3(0.01, 0.42, 0.54)
+light_color = Color(1, 0.74, 0.43, 1)
+light_energy = 4.4
+light_specular = 0.12
+omni_range = 3.7
+omni_attenuation = 1.08
+
+[node name="Cargo Bay Torch" type="Node3D" parent="Warehouse"]
+position = Vector3(7.74, 1.82, 1.75)
+
+[node name="Backplate" type="MeshInstance3D" parent="Warehouse/Cargo Bay Torch"]
+position = Vector3(0, 0, 0.048)
+scale = Vector3(0.138, 0.34, 0.075)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Support" type="MeshInstance3D" parent="Warehouse/Cargo Bay Torch"]
+position = Vector3(0, 0.046, 0.218)
+rotation = Vector3(0.77, 0, 0)
+scale = Vector3(0.052, 0.398, 0.063)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Iron Cup" type="MeshInstance3D" parent="Warehouse/Cargo Bay Torch"]
+position = Vector3(0, 0.217, 0.322)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("TorchCup")
+
+[node name="Worn Lip" type="MeshInstance3D" parent="Warehouse/Cargo Bay Torch"]
+position = Vector3(0, 0.285, 0.322)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("TorchRim")
+
+[node name="Fire" type="MeshInstance3D" parent="Warehouse/Cargo Bay Torch"]
+position = Vector3(0.01, 0.445, 0.322)
+rotation = Vector3(0, 0, -0.12)
+scale = Vector3(0.39, 0.39, 0.39)
+cast_shadow = 0
+mesh = SubResource("TorchFlame")
+
+[node name="Torchlight" type="OmniLight3D" parent="Warehouse/Cargo Bay Torch"]
+position = Vector3(0.01, 0.42, 0.54)
+light_color = Color(1, 0.74, 0.43, 1)
+light_energy = 3.75
+light_specular = 0.12
+omni_range = 3.3
+omni_attenuation = 1.08
+
+[node name="Shutter Torch" type="Node3D" parent="PumpHouse"]
+position = Vector3(18.16, 2.17, 1.785)
+
+[node name="Backplate" type="MeshInstance3D" parent="PumpHouse/Shutter Torch"]
+position = Vector3(0, 0, 0.048)
+scale = Vector3(0.138, 0.34, 0.075)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Support" type="MeshInstance3D" parent="PumpHouse/Shutter Torch"]
+position = Vector3(0, 0.046, 0.218)
+rotation = Vector3(0.77, 0, 0)
+scale = Vector3(0.052, 0.398, 0.063)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Iron Cup" type="MeshInstance3D" parent="PumpHouse/Shutter Torch"]
+position = Vector3(0, 0.217, 0.322)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("TorchCup")
+
+[node name="Worn Lip" type="MeshInstance3D" parent="PumpHouse/Shutter Torch"]
+position = Vector3(0, 0.285, 0.322)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("TorchRim")
+
+[node name="Wind Guard" type="MeshInstance3D" parent="PumpHouse/Shutter Torch"]
+position = Vector3(0.031, 0.434, 0.224)
+rotation = Vector3(0, 0, -0.15)
+scale = Vector3(1, 1, 0.20)
+cast_shadow = 0
+material_override = SubResource("BlackenedIron")
+mesh = SubResource("TorchWindGuard")
+
+[node name="Fire" type="MeshInstance3D" parent="PumpHouse/Shutter Torch"]
+position = Vector3(0.01, 0.445, 0.322)
+rotation = Vector3(0, 0, -0.12)
+scale = Vector3(0.39, 0.39, 0.39)
+cast_shadow = 0
+mesh = SubResource("TorchFlame")
+
+[node name="Torchlight" type="OmniLight3D" parent="PumpHouse/Shutter Torch"]
+position = Vector3(0.01, 0.42, 0.54)
+light_color = Color(1, 0.74, 0.43, 1)
+light_energy = 3.2
+light_specular = 0.12
+omni_range = 3.5
+omni_attenuation = 1.08
+
+[node name="Intake Torch" type="Node3D" parent="PumpHouse"]
+position = Vector3(22.18, 1.62, 1.832)
+
+[node name="Backplate" type="MeshInstance3D" parent="PumpHouse/Intake Torch"]
+position = Vector3(0, 0, 0.048)
+scale = Vector3(0.138, 0.34, 0.075)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Support" type="MeshInstance3D" parent="PumpHouse/Intake Torch"]
+position = Vector3(0, 0.046, 0.218)
+rotation = Vector3(0.77, 0, 0)
+scale = Vector3(0.052, 0.398, 0.063)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("Block")
+
+[node name="Iron Cup" type="MeshInstance3D" parent="PumpHouse/Intake Torch"]
+position = Vector3(0, 0.217, 0.322)
+cast_shadow = 0
+material_override = SubResource("Ink")
+mesh = SubResource("TorchCup")
+
+[node name="Worn Lip" type="MeshInstance3D" parent="PumpHouse/Intake Torch"]
+position = Vector3(0, 0.285, 0.322)
+cast_shadow = 0
+material_override = SubResource("Edge")
+mesh = SubResource("TorchRim")
+
+[node name="Wind Guard" type="MeshInstance3D" parent="PumpHouse/Intake Torch"]
+position = Vector3(0.031, 0.434, 0.224)
+rotation = Vector3(0, 0, -0.15)
+scale = Vector3(1, 1, 0.20)
+cast_shadow = 0
+material_override = SubResource("BlackenedIron")
+mesh = SubResource("TorchWindGuard")
+
+[node name="Fire" type="MeshInstance3D" parent="PumpHouse/Intake Torch"]
+position = Vector3(0.01, 0.445, 0.322)
+rotation = Vector3(0, 0, -0.12)
+scale = Vector3(0.39, 0.39, 0.39)
+cast_shadow = 0
+mesh = SubResource("TorchFlame")
+
+[node name="Torchlight" type="OmniLight3D" parent="PumpHouse/Intake Torch"]
+position = Vector3(0.01, 0.42, 0.54)
+light_color = Color(1, 0.74, 0.43, 1)
+light_energy = 2.9
+light_specular = 0.12
+omni_range = 3.25
+omni_attenuation = 1.08

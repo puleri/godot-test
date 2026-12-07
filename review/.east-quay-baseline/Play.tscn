@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Levels/TidewatchEditable.tscn" id="1"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/east_quay.gd" id="2"]
+[ext_resource type="PackedScene" path="res://review/.east-quay-baseline/EastQuay.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://review/.east-quay-baseline/EastQuayEnvironment.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Levels/Tidewatch/EastQuayWatch.tscn" id="5"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/opening_iris.gd" id="6"]
+[ext_resource type="Shader" path="res://Levels/Tidewatch/opening_iris.gdshader" id="7"]
+[ext_resource type="PackedScene" path="res://Levels/Tidewatch/QuayFacades.tscn" id="8"]
+[ext_resource type="Script" path="res://Levels/Tidewatch/facade_reveal.gd" id="9"]
+
+[sub_resource type="ShaderMaterial" id="OpeningIris"]
+resource_local_to_scene = true
+shader = ExtResource("7")
+
+[sub_resource type="NavigationMesh" id="SluiceNav"]
+vertices = PackedVector3Array(42.9, -1.15, -2.2, 52.8, -1.15, -2.2, 52.8, -1.15, -0.60, 42.9, -1.15, -0.60)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[sub_resource type="BoxShape3D" id="SluiceBaffleShape"]
+size = Vector3(0.30, 1.65, 1.96)
+
+[sub_resource type="StandardMaterial3D" id="SluiceBaffleIron"]
+shading_mode = 0
+albedo_color = Color(0.16, 0.15, 0.13, 1)
+
+[sub_resource type="BoxMesh" id="SluiceBaffle"]
+material = SubResource("SluiceBaffleIron")
+size = Vector3(0.30, 1.65, 1.96)
+
+[sub_resource type="SphereShape3D" id="LampShape"]
+radius = 0.20
+
+[sub_resource type="StandardMaterial3D" id="LampGlass"]
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.4, 1)
+
+[sub_resource type="SphereMesh" id="LampBulb"]
+material = SubResource("LampGlass")
+radius = 0.16
+height = 0.29
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="LampIron"]
+shading_mode = 0
+albedo_color = Color(0.13, 0.12, 0.10, 1)
+
+[sub_resource type="CylinderMesh" id="LampHood"]
+material = SubResource("LampIron")
+top_radius = 0.11
+bottom_radius = 0.24
+height = 0.13
+radial_segments = 8
+
+[node name="TidewatchEastQuay" instance=ExtResource("1")]
+script = ExtResource("2")
+escape_marker = NodePath("EastQuay/Finish")
+
+[node name="Player" parent="." index="4"]
+camera_x_limits = Vector2(-0.8, 85.7)
+camera_downward_follow = 0.56
+
+[node name="MeshInstance 1" parent="Drydock/Harbor Backdrop" index="0"]
+transform = Transform3D(0.60454545, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, -0.94, -29)
+
+[node name="MeshInstance 63" parent="Drydock/Harbor Backdrop" index="62"]
+visible = false
+
+[node name="MeshInstance 64" parent="Drydock/Harbor Backdrop" index="63"]
+visible = false
+
+[node name="MeshInstance 65" parent="Drydock/Harbor Backdrop" index="64"]
+visible = false
+
+[node name="MeshInstance 66" parent="Drydock/Harbor Backdrop" index="65"]
+visible = false
+
+[node name="MeshInstance 67" parent="Drydock/Harbor Backdrop" index="66"]
+visible = false
+
+[node name="MeshInstance 83" parent="Drydock/Harbor Backdrop" index="82"]
+visible = false
+
+[node name="MeshInstance 84" parent="Drydock/Harbor Backdrop" index="83"]
+visible = false
+
+[node name="MeshInstance 85" parent="Drydock/Harbor Backdrop" index="84"]
+visible = false
+
+[node name="MeshInstance 86" parent="Drydock/Harbor Backdrop" index="85"]
+visible = false
+
+[node name="MeshInstance 87" parent="Drydock/Harbor Backdrop" index="86"]
+visible = false
+
+[node name="East Boundary" parent="Drydock" index="5"]
+collision_layer = 0
+visible = false
+
+[node name="SluiceWatch" type="Node3D" parent="Routes" index="2"]
+
+[node name="West" type="Marker3D" parent="Routes/SluiceWatch"]
+position = Vector3(44.3, -1.15, -0.95)
+
+[node name="East" type="Marker3D" parent="Routes/SluiceWatch"]
+position = Vector3(52.5, -1.15, -0.95)
+
+[node name="EastWatch" parent="Guards" index="2" instance=ExtResource("5")]
+
+[node name="SluiceFloor" type="NavigationRegion3D" parent="Guard Navigation" index="2"]
+navigation_mesh = SubResource("SluiceNav")
+
+[node name="EastQuay" parent="." index="11" instance=ExtResource("3")]
+
+[node name="EastQuayEnvironment" parent="." index="12" instance=ExtResource("4")]
+
+[node name="SluiceLamp" type="StaticBody3D" parent="." index="13"]
+position = Vector3(46.5, 0.10, -2.0)
+collision_layer = 8
+collision_mask = 0
+metadata/noise_floor = -1.15
+
+[node name="Target" type="CollisionShape3D" parent="SluiceLamp"]
+shape = SubResource("LampShape")
+
+[node name="Bulb" type="MeshInstance3D" parent="SluiceLamp"]
+mesh = SubResource("LampBulb")
+
+[node name="Hood" type="MeshInstance3D" parent="SluiceLamp"]
+position = Vector3(0, 0.18, 0)
+mesh = SubResource("LampHood")
+
+[node name="Light" type="OmniLight3D" parent="SluiceLamp" groups=["stealth_lights"]]
+position = Vector3(0, -0.1, 0)
+light_color = Color(1, 0.77, 0.47, 1)
+light_energy = 1.3
+omni_range = 5.0
+omni_attenuation = 1.08
+shadow_enabled = true
+
+[node name="SluiceBaffle" type="StaticBody3D" parent="." index="14"]
+position = Vector3(53.16, -0.325, -1.32)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="SluiceBaffle"]
+shape = SubResource("SluiceBaffleShape")
+
+[node name="Baffle" type="MeshInstance3D" parent="SluiceBaffle"]
+mesh = SubResource("SluiceBaffle")
+
+[node name="OpeningIris" type="CanvasLayer" parent="." index="15"]
+layer = 10
+script = ExtResource("6")
+
+[node name="Mask" type="ColorRect" parent="OpeningIris"]
+material = SubResource("OpeningIris")
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="QuayFacades" parent="." index="16" instance=ExtResource("8")]
+
+[node name="FacadeReveal" type="CanvasLayer" parent="." index="17"]
+layer = 1
+script = ExtResource("9")
+
