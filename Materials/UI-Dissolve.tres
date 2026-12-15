@@ -1,18 +1,11 @@
 [gd_resource type="VisualShader" format=3 uid="uid://cqq6kyky8itwv"]
 
 [ext_resource type="Texture2D" uid="uid://c7q6ueeng340j" path="res://textures/Noise.png" id="1_s0aa5"]
-
-[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_1eskk"]
-output_port_for_preview = 0
-default_input_values = [0, 0.0, 1, 1.0]
-operator = 2
+[ext_resource type="Texture2D" uid="uid://bywpxe7qwlvns" path="res://Animation/TYPE/ROOK/TypeDissolve09.png" id="2_jgkpj"]
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_ex1p1"]
 default_input_values = [0, 0.0, 1, 1.0]
 operator = 1
-
-[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_vaali"]
-constant = Color(0, 0, 0, 1)
 
 [sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_fxb00"]
 function = 18
@@ -26,7 +19,7 @@ default_value = 0.39
 default_input_values = [0, 0.0, 1, 1.0]
 
 [sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_j63hk"]
-default_input_values = [0, 0.0, 1, 0.3, 2, 0.38]
+default_input_values = [0, 0.0, 1, 0.3, 2, 1.0]
 
 [sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_bkq0e"]
 parameter_name = "Time"
@@ -36,23 +29,15 @@ default_value = 1.0
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_i8iva"]
 texture = ExtResource("1_s0aa5")
 
-[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_wjci6"]
-default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(0.5, 0.5, 0.5)]
-op_type = 3
-
 [sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_fk4ma"]
 constant = Color(0.75686276, 0.7411765, 0.72156864, 1)
 
-[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_s0aa5"]
-input_name = "screen_uv"
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_0dg2h"]
+expanded_output_ports = [0]
+texture = ExtResource("2_jgkpj")
 
-[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_jgkpj"]
-source = 1
-texture = ExtResource("1_s0aa5")
-
-[sub_resource type="VisualShaderNodeVec2Constant" id="VisualShaderNodeVec2Constant_0dg2h"]
-output_port_for_preview = 0
-constant = Vector2(0.5, 0.5)
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_3d6b8"]
+operator = 2
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_vdxvv"]
 default_input_values = [0, 0.0, 1, 2.0]
@@ -76,7 +61,7 @@ operator = 1
 mode = 1
 flags/light_only = false
 nodes/vertex/0/position = Vector2(500, 120)
-nodes/fragment/0/position = Vector2(1340, 10)
+nodes/fragment/0/position = Vector2(1320, 70)
 nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_i8iva")
 nodes/fragment/2/position = Vector2(-650, 30)
 nodes/fragment/4/node = SubResource("VisualShaderNodeFloatOp_vdxvv")
@@ -89,12 +74,8 @@ nodes/fragment/7/node = SubResource("VisualShaderNodeFloatOp_vluw8")
 nodes/fragment/7/position = Vector2(220, 670)
 nodes/fragment/8/node = SubResource("VisualShaderNodeFloatOp_iwksh")
 nodes/fragment/8/position = Vector2(-70, 580)
-nodes/fragment/10/node = SubResource("VisualShaderNodeFloatOp_1eskk")
-nodes/fragment/10/position = Vector2(-940, -40)
 nodes/fragment/11/node = SubResource("VisualShaderNodeFloatOp_ex1p1")
 nodes/fragment/11/position = Vector2(560, 230)
-nodes/fragment/13/node = SubResource("VisualShaderNodeColorConstant_vaali")
-nodes/fragment/13/position = Vector2(840, -170)
 nodes/fragment/14/node = SubResource("VisualShaderNodeFloatFunc_fxb00")
 nodes/fragment/14/position = Vector2(450, 470)
 nodes/fragment/15/node = SubResource("VisualShaderNodeFloatParameter_bbwc2")
@@ -104,15 +85,11 @@ nodes/fragment/16/position = Vector2(-360, 570)
 nodes/fragment/18/node = SubResource("VisualShaderNodeClamp_j63hk")
 nodes/fragment/18/position = Vector2(-630, 530)
 nodes/fragment/19/node = SubResource("VisualShaderNodeFloatParameter_bkq0e")
-nodes/fragment/19/position = Vector2(-1020, 540)
-nodes/fragment/20/node = SubResource("VisualShaderNodeMix_wjci6")
-nodes/fragment/20/position = Vector2(1100, -100)
+nodes/fragment/19/position = Vector2(-990, 490)
 nodes/fragment/21/node = SubResource("VisualShaderNodeColorConstant_fk4ma")
-nodes/fragment/21/position = Vector2(830, -70)
-nodes/fragment/25/node = SubResource("VisualShaderNodeInput_s0aa5")
-nodes/fragment/25/position = Vector2(-1350, -80)
-nodes/fragment/26/node = SubResource("VisualShaderNodeTexture_jgkpj")
-nodes/fragment/26/position = Vector2(-1045.0446, -263.44934)
-nodes/fragment/27/node = SubResource("VisualShaderNodeVec2Constant_0dg2h")
-nodes/fragment/27/position = Vector2(-1190, 140)
-nodes/fragment/connections = PackedInt32Array(2, 0, 4, 0, 2, 0, 8, 0, 6, 0, 11, 0, 14, 0, 11, 1, 11, 0, 5, 0, 16, 0, 8, 1, 4, 0, 6, 0, 8, 0, 7, 0, 7, 0, 14, 0, 18, 0, 4, 1, 18, 0, 16, 0, 5, 0, 20, 2, 13, 0, 20, 0, 21, 0, 20, 1, 27, 0, 10, 1, 5, 0, 0, 1)
+nodes/fragment/21/position = Vector2(1100, -40)
+nodes/fragment/28/node = SubResource("VisualShaderNodeTexture_0dg2h")
+nodes/fragment/28/position = Vector2(830, 350)
+nodes/fragment/29/node = SubResource("VisualShaderNodeFloatOp_3d6b8")
+nodes/fragment/29/position = Vector2(1100, 150)
+nodes/fragment/connections = PackedInt32Array(2, 0, 4, 0, 2, 0, 8, 0, 6, 0, 11, 0, 14, 0, 11, 1, 11, 0, 5, 0, 16, 0, 8, 1, 4, 0, 6, 0, 8, 0, 7, 0, 7, 0, 14, 0, 18, 0, 4, 1, 18, 0, 16, 0, 5, 0, 29, 1, 28, 4, 29, 0, 21, 0, 0, 0, 29, 0, 0, 1)

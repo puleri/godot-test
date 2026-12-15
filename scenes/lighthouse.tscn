@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://boh2ekt4ya25"]
+
+[ext_resource type="PackedScene" uid="uid://dqghyfcjer2ed" path="res://Mesh/Lighthouse/Lighthouse.fbx" id="1_rsylc"]
+[ext_resource type="Shader" uid="uid://vxd1wh43ur58" path="res://Materials/LighthouseWindow.tres" id="2_5w1y2"]
+[ext_resource type="Shader" uid="uid://fuw5oq6ntk2a" path="res://Materials/Lighthouse-Light.tres" id="3_5w1y2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2s6os"]
+render_priority = 0
+shader = ExtResource("2_5w1y2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fddse"]
+render_priority = 0
+shader = ExtResource("3_5w1y2")
+
+[sub_resource type="Animation" id="Animation_5w1y2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2s6os"]
+resource_name = "Rotate"
+length = 60.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fddse"]
+_data = {
+&"RESET": SubResource("Animation_5w1y2"),
+&"Rotate": SubResource("Animation_2s6os")
+}
+
+[node name="Lighthouse" unique_id=2074379647 instance=ExtResource("1_rsylc")]
+
+[node name="Lighthouse_Far_001" parent="." index="0" unique_id=65421749]
+surface_material_override/0 = SubResource("ShaderMaterial_2s6os")
+surface_material_override/1 = SubResource("ShaderMaterial_fddse")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1732468176]
+libraries/ = SubResource("AnimationLibrary_fddse")
