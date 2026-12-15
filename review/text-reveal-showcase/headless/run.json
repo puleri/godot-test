@@ -1,0 +1,4216 @@
+{
+  "route": "res://tools/level_review/routes/text-reveal-showcase.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": false,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Arrive with lettering hidden",
+      "start_tick": 0,
+      "capture": "skipped in headless run",
+      "end_tick": 18,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          0.734,
+          0.632,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.283333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 2,
+      "name": "Cross only the first stair marker",
+      "start_tick": 18,
+      "destination": [
+        2.5,
+        0.5,
+        0.0
+      ],
+      "end_tick": 47,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          2.389,
+          0.964,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.436,
+          0.487,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.766666666666667,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 3,
+      "name": "Reveal the remaining stair words",
+      "start_tick": 47,
+      "destination": [
+        14.6,
+        3.4,
+        0.0
+      ],
+      "capture": "skipped in headless run",
+      "end_tick": 228,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          14.51,
+          3.388,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.436,
+          0.487,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 3.78333333333332,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 4,
+      "name": "Enter the greeting page outside the threshold",
+      "start_tick": 228,
+      "destination": [
+        19.0,
+        3.2,
+        0.0
+      ],
+      "end_tick": 292,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          18.865,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 0.700000000000001,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 5,
+      "name": "Approach the mouse",
+      "start_tick": 292,
+      "destination": [
+        24.5,
+        3.2,
+        0.0
+      ],
+      "capture": "skipped in headless run",
+      "end_tick": 372,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          24.401,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 2.03333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 6,
+      "name": "Cross 75 percent threshold only",
+      "start_tick": 372,
+      "destination": [
+        36.0,
+        3.2,
+        0.0
+      ],
+      "end_tick": 537,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          35.886,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 0.933333333333335,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 7,
+      "name": "Cross 50 percent threshold only",
+      "start_tick": 537,
+      "destination": [
+        40.0,
+        3.2,
+        0.0
+      ],
+      "end_tick": 595,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          39.882,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 1.9,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 8,
+      "name": "Cross 25 percent threshold",
+      "start_tick": 595,
+      "destination": [
+        44.0,
+        3.2,
+        0.0
+      ],
+      "end_tick": 653,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          43.877,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 2.86666666666666,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 9,
+      "name": "Interact beyond pickup reach",
+      "start_tick": 653,
+      "end_tick": 656,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          43.892,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 2.91666666666666,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 10,
+      "name": "Move within reach",
+      "start_tick": 656,
+      "destination": [
+        46.5,
+        3.2,
+        0.0
+      ],
+      "end_tick": 696,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          46.384,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 3.58333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "step": 11,
+      "name": "Pick up the lamp and reveal the last word",
+      "start_tick": 696,
+      "capture": "skipped in headless run",
+      "end_tick": 713,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          46.398,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 3.86666666666666,
+        "picked_up": true
+      }
+    },
+    {
+      "step": 12,
+      "name": "Enter exploration page with the thought hidden",
+      "start_tick": 713,
+      "destination": [
+        52.0,
+        3.2,
+        0.0
+      ],
+      "end_tick": 796,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.901,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 0.950000000000001,
+        "picked_up": true
+      }
+    },
+    {
+      "step": 13,
+      "name": "Wait for the exploration thought",
+      "start_tick": 796,
+      "capture": "skipped in headless run",
+      "end_tick": 1220,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 8.01666666666664,
+        "picked_up": true
+      }
+    },
+    {
+      "step": 14,
+      "name": "Restart and clear the reveals",
+      "start_tick": 1220,
+      "end_tick": 1243,
+      "observed": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          0.734,
+          0.632,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.366666666666667,
+        "picked_up": false
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "Pages/Staircase/Cues/Rook:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/Went:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/Rook:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/Went:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/Went:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/UpOne:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/UpTwo:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/UpThree:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "page_index",
+      "expected": 1.0,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "property": "Pages/Greeting/Cues/Approach:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Greeting/Cues/Approach:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/Rook:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/Finds:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/Finds:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/A:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/A:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/Pickup:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "picked_up",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/Pickup:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "picked_up",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Pages/Lantern/Cues/Pickup:fired",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "Lamp:visible",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "page_index",
+      "expected": 3.0,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "property": "Pages/Exploration/Cues/Wait:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "page_index",
+      "expected": 0.0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "property": "picked_up",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Staircase/Cues/Rook:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Pages/Exploration/Cues/Wait:fired",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          0.734,
+          0.632,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.233333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          1.272,
+          0.741,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.483333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          2.281,
+          0.943,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.733333333333334,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          3.229,
+          1.132,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.983333333333335,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          4.239,
+          1.334,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 1.23333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          5.248,
+          1.536,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 1.48333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          6.258,
+          1.738,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 1.73333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          7.268,
+          1.94,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 1.98333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          8.277,
+          2.142,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.039,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 2.23333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          9.287,
+          2.344,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.038,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 2.48333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          10.296,
+          2.546,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.039,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 2.73333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          11.306,
+          2.748,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.039,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 2.98333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          12.316,
+          2.95,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.039,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 3.23333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          13.325,
+          3.151,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.039,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 3.48333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          14.335,
+          3.353,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.039,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 3.73333333333332,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          15.283,
+          3.543,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.039,
+          0.808,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 3.98333333333332,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          16.303,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 0.0833333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          17.353,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 0.333333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          18.403,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 0.583333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          19.388,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 0.833333333333334,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          20.438,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 1.08333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          21.488,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 1.33333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          22.538,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 1.58333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 360,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          23.588,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 1.83333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 375,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          24.574,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          3.933,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.933,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 2.08333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 390,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          25.624,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 2.33333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 405,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          26.674,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 2.58333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 420,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          27.724,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 2.83333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 435,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          28.774,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 3.08333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 450,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          29.824,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 3.33333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 465,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          30.874,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 3.58333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 480,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          31.924,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            24.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 1,
+        "page_elapsed": 3.83333333333332,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 495,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          32.974,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 0.233333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 510,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          34.024,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 0.483333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 525,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          35.074,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 0.733333333333334,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 540,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          36.06,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          3.933,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.933,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 0.983333333333335,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 555,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          37.109,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 1.23333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 570,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          38.159,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 1.48333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 585,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          39.209,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 1.73333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 600,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          40.195,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 1.98333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 615,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          41.245,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 2.23333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 630,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          42.295,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 2.48333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 645,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          43.345,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 2.73333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 660,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          43.969,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          1.867,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          1.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 2.98333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 675,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          44.942,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 3.23333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 690,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          45.992,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 3.48333333333333,
+        "picked_up": false
+      }
+    },
+    {
+      "tick": 705,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          46.398,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 3.73333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 720,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          46.616,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          3.267,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.267,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 3.98333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 735,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          47.658,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            40.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 2,
+        "page_elapsed": 4.23333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 750,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          48.708,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 0.183333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 765,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          49.758,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 0.433333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 780,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          50.808,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 0.683333333333334,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 795,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.858,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 0.933333333333335,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 810,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 1.18333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 825,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 1.43333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 840,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 1.68333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 855,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 1.93333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 870,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 2.18333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 885,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 2.43333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 900,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 2.68333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 915,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 2.93333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 930,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 3.18333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 945,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 3.43333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 3.68333333333333,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 975,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 3.93333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 990,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 4.18333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 4.43333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1020,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 4.68333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 4.93333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1050,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 5.18333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1065,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 5.43333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1080,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 5.68333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1095,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 5.93333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1110,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 6.18333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1125,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 6.43333333333332,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 6.68333333333331,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1155,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 6.93333333333331,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1170,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 7.18333333333331,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 7.43333333333331,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1200,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 7.68333333333331,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1215,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          51.915,
+          3.678,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            56.0,
+            6.2,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 3,
+        "page_elapsed": 7.93333333333331,
+        "picked_up": true
+      }
+    },
+    {
+      "tick": 1230,
+      "state": {
+        "scene": "res://Levels/TextRevealShowcase.tscn",
+        "player": [
+          0.734,
+          0.632,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            4.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "page_index": 0,
+        "page_elapsed": 0.15,
+        "picked_up": false
+      }
+    }
+  ]
+}

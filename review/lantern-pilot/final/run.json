@@ -1,0 +1,4563 @@
+{
+  "route": "res://tools/level_review/routes/lantern-pilot.json",
+  "godot": "4.7.2-stable (official)",
+  "platform": "macOS",
+  "adapter": "Apple M1 Pro (Apple7)",
+  "renderer": "forward_plus",
+  "launch_arguments": [
+    "--script",
+    "tools/level_review/observe.gd"
+  ],
+  "physics_ticks_per_second": 60,
+  "rendered": true,
+  "passed": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Settle at the authored entrance",
+      "start_tick": 0,
+      "end_tick": 30,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 2,
+      "name": "Try to light the lantern from outside its reach",
+      "start_tick": 30,
+      "end_tick": 33,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 3,
+      "name": "Press into the drawn backdrop",
+      "start_tick": 33,
+      "end_tick": 65,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 4,
+      "name": "Try to pass the lantern without lighting it",
+      "start_tick": 65,
+      "end_tick": 247,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          3.4,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 5,
+      "name": "Cross the held composition to the lantern",
+      "start_tick": 247,
+      "destination": [
+        1.25,
+        0.0,
+        0.0
+      ],
+      "end_tick": 295,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 6,
+      "name": "Light the lantern using the interaction action",
+      "start_tick": 295,
+      "end_tick": 298,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "step": 7,
+      "name": "Let the new composition settle",
+      "start_tick": 298,
+      "end_tick": 482,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 8,
+      "name": "Follow the light toward the exit",
+      "start_tick": 482,
+      "destination": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "end_tick": 595,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          7.88,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 9,
+      "name": "Backtrack within the revealed passage",
+      "start_tick": 595,
+      "destination": [
+        5.0,
+        0.0,
+        0.0
+      ],
+      "end_tick": 654,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          5.122,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 10,
+      "name": "Reach the revealed exit",
+      "start_tick": 654,
+      "destination": [
+        15.3,
+        0.0,
+        0.0
+      ],
+      "end_tick": 808,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          14.558,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": true
+      }
+    },
+    {
+      "step": 11,
+      "name": "Restart via the existing key binding",
+      "start_tick": 808,
+      "end_tick": 841,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 12,
+      "name": "Approach the lantern for a controller replay",
+      "start_tick": 841,
+      "destination": [
+        1.25,
+        0.0,
+        0.0
+      ],
+      "end_tick": 963,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.162,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 13,
+      "name": "Light the lantern with the controller interaction binding",
+      "start_tick": 963,
+      "end_tick": 966,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "step": 14,
+      "name": "Wait for the replay reveal",
+      "start_tick": 966,
+      "end_tick": 1150,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "step": 15,
+      "name": "Finish the replay",
+      "start_tick": 1150,
+      "destination": [
+        15.3,
+        0.0,
+        0.0
+      ],
+      "end_tick": 1346,
+      "observed": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          14.547,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": true
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "property": "lit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Player:global_position.z",
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Player:global_position.z",
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass": true
+    },
+    {
+      "property": "Player:global_position.x",
+      "expected": -7.0,
+      "actual": -7.0,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Player:global_position.x",
+      "expected": 3.4,
+      "actual": 3.40000009536743,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "transitioning",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Player:global_position.z",
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "transitioning",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "Player:global_position.x",
+      "expected": -7.0,
+      "actual": -7.0,
+      "pass": true
+    },
+    {
+      "property": "Player:global_position.z",
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "property": "lit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "property": "finished",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "trajectory": [
+    {
+      "tick": 15,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 30,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 45,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 60,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 75,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -6.58,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 90,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -5.53,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 105,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -4.48,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 120,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -3.43,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 135,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -2.38,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 150,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -1.33,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 165,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -0.28,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 180,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          0.77,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 195,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.82,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 210,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          2.87,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 225,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          3.4,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 240,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          3.4,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 255,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          3.4,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 270,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          3.049,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 285,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.999,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 300,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 315,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 330,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 345,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -1.924,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 360,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -1.384,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 375,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -0.378,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 390,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            0.986,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 405,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            2.564,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 420,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            4.188,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 435,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            5.686,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 450,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            6.899,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 465,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            7.698,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 480,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.533,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            7.999,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 495,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.327,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 510,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.958,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 525,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          3.008,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 540,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          4.058,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 555,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          5.108,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 570,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          6.158,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 585,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          7.208,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 600,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          7.894,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 615,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          7.778,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          -2.333,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -2.333,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 630,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          6.774,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 645,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          5.724,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 660,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          5.108,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 675,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          5.326,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          3.267,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          3.267,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 690,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          6.368,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 705,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          7.418,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 720,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          8.468,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 735,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          9.518,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 750,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          10.568,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 765,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          11.618,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 780,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          12.668,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 795,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          13.718,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 810,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.417,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          24.994,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 825,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 840,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -7.0,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 855,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -6.37,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 870,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -5.32,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 885,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -4.27,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 900,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -3.22,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 915,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -2.17,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 930,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -1.12,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 945,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          -0.07,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 960,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          0.98,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": false,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 975,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 990,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1005,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -2.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1020,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -1.735,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1035,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            -0.967,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1050,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            0.222,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1065,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            1.706,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1080,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            3.327,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1095,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            4.913,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1110,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            6.297,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1125,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            7.33,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1140,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.177,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          0.867,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            7.904,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": true,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1155,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          1.293,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          2.333,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          2.333,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1170,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          2.297,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1185,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          3.347,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1200,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          4.397,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1215,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          5.447,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1230,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          6.497,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1245,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          7.547,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1260,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          8.597,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1275,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          9.647,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1290,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          10.697,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1305,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          11.747,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1320,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          12.797,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    },
+    {
+      "tick": 1335,
+      "state": {
+        "scene": "res://Levels/LanternPilot.tscn",
+        "player": [
+          13.847,
+          0.478,
+          0.0
+        ],
+        "floor": true,
+        "velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "real_velocity": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "camera": {
+          "name": "Camera3D",
+          "position": [
+            8.0,
+            3.5,
+            20.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fov": 75.0,
+          "size": 9.0,
+          "projection": 1
+        },
+        "lit": true,
+        "transitioning": false,
+        "finished": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scene": "res://Levels/TextRevealShowcase.tscn",
+  "watch": ["page_index", "page_elapsed", "picked_up"],
+  "steps": [
+    {"name":"Arrive with lettering hidden","wait":18,"expect":{"Pages/Staircase/Cues/Rook:fired":false,"Pages/Staircase/Cues/Went:fired":false},"capture":"01-arrival"},
+    {"name":"Cross only the first stair marker","move":[2.5,0.5,0],"expect":{"Pages/Staircase/Cues/Rook:fired":true,"Pages/Staircase/Cues/Went:fired":false}},
+    {"name":"Reveal the remaining stair words","move":[14.6,3.4,0],"height_tolerance":0.45,"expect":{"Pages/Staircase/Cues/Went:fired":true,"Pages/Staircase/Cues/UpOne:fired":true,"Pages/Staircase/Cues/UpTwo:fired":true,"Pages/Staircase/Cues/UpThree:fired":true},"capture":"02-staircase"},
+    {"name":"Enter the greeting page outside the threshold","move":[19,3.2,0],"expect":{"page_index":1,"Pages/Greeting/Cues/Approach:fired":false}},
+    {"name":"Approach the mouse","move":[24.5,3.2,0],"expect":{"Pages/Greeting/Cues/Approach:fired":true},"capture":"03-greeting"},
+    {"name":"Cross 75 percent threshold only","move":[36,3.2,0],"expect":{"Pages/Lantern/Cues/Rook:fired":true,"Pages/Lantern/Cues/Finds:fired":false}},
+    {"name":"Cross 50 percent threshold only","move":[40,3.2,0],"expect":{"Pages/Lantern/Cues/Finds:fired":true,"Pages/Lantern/Cues/A:fired":false}},
+    {"name":"Cross 25 percent threshold","move":[44,3.2,0],"expect":{"Pages/Lantern/Cues/A:fired":true,"Pages/Lantern/Cues/Pickup:fired":false}},
+    {"name":"Interact beyond pickup reach","keys":["E"],"expect":{"picked_up":false}},
+    {"name":"Move within reach","move":[46.5,3.2,0],"expect":{"Pages/Lantern/Cues/Pickup:fired":false}},
+    {"name":"Pick up the lamp and reveal the last word","keys":["E"],"wait":14,"expect":{"picked_up":true,"Pages/Lantern/Cues/Pickup:fired":true,"Lamp:visible":false},"capture":"04-lantern"},
+    {"name":"Enter exploration page with the thought hidden","move":[52,3.2,0],"expect":{"page_index":3,"Pages/Exploration/Cues/Wait:fired":false}},
+    {"name":"Wait for the exploration thought","until":{"Pages/Exploration/Cues/Wait:fired":true},"timeout":510,"wait":14,"capture":"05-exploration"},
+    {"name":"Restart and clear the reveals","keys":["R"],"wait":20,"expect":{"page_index":0,"picked_up":false,"Pages/Staircase/Cues/Rook:fired":false,"Pages/Exploration/Cues/Wait:fired":false}}
+  ]
+}

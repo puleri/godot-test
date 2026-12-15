@@ -1,0 +1,992 @@
+[gd_scene format=3 uid="uid://cun8kh6s2fuh8"]
+
+[ext_resource type="Script" uid="uid://c7hajkivmstgq" path="res://UI/TitleReveal/story_cue.gd" id="cue"]
+[ext_resource type="Script" uid="uid://bh4i4ta48kd5j" path="res://Levels/text_reveal_showcase.gd" id="demo"]
+[ext_resource type="PackedScene" uid="uid://b71q143li0mfe" path="res://Characters/Mouse/mouse_v2.tscn" id="mouse"]
+[ext_resource type="PackedScene" uid="uid://csg8qevfclebv" path="res://scenes/Player_v2.tscn" id="player"]
+[ext_resource type="Script" uid="uid://cf1v0xitiht87" path="res://Levels/LanternPilot/rook_side.gd" id="side"]
+[ext_resource type="PackedScene" path="res://UI/TitleReveal/TextReveal.tscn" id="text"]
+
+[sub_resource type="Environment" id="sky"]
+background_mode = 1
+background_color = Color(0.172549, 0.172549, 0.180392, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.843137, 0.827451, 0.803922, 1)
+
+[sub_resource type="BoxShape3D" id="ramp"]
+size = Vector3(16.377, 0.25, 3)
+
+[sub_resource type="BoxShape3D" id="floor"]
+size = Vector3(48.1, 0.5, 3)
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+shading_mode = 0
+albedo_color = Color(0.843137, 0.827451, 0.803922, 1)
+
+[sub_resource type="BoxMesh" id="unit"]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+shading_mode = 0
+albedo_color = Color(0.172549, 0.172549, 0.180392, 1)
+
+[node name="TextRevealShowcase" type="Node3D" unique_id=942069294]
+script = ExtResource("demo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2144153777]
+environment = SubResource("sky")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=909593640]
+projection = 1
+current = true
+size = 9.0
+
+[node name="Player" parent="." unique_id=1767794103 instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.3, 0)
+script = ExtResource("side")
+
+[node name="Ramp" type="StaticBody3D" parent="." unique_id=1328892861]
+transform = Transform3D(0.9805798, -0.19612049, 0, 0.19612049, 0.9805798, 0, 0, 0, 1, 8, 1.475, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp" unique_id=354536424]
+shape = SubResource("ramp")
+
+[node name="Landing" type="StaticBody3D" parent="." unique_id=1742159869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.95, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Landing" unique_id=1925736814]
+shape = SubResource("floor")
+
+[node name="Scenery" type="Node3D" parent="." unique_id=488413416]
+
+[node name="Step1" type="MeshInstance3D" parent="Scenery" unique_id=236186380]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 0.25, -0.035, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step2" type="MeshInstance3D" parent="Scenery" unique_id=1771866080]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 0.75, 0.065, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser1" type="MeshInstance3D" parent="Scenery" unique_id=264015840]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 0.5, 0.05, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step3" type="MeshInstance3D" parent="Scenery" unique_id=65845012]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 1.25, 0.165, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser2" type="MeshInstance3D" parent="Scenery" unique_id=1751405039]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 1, 0.15, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step4" type="MeshInstance3D" parent="Scenery" unique_id=1507323876]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 1.75, 0.265, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser3" type="MeshInstance3D" parent="Scenery" unique_id=1294419185]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 1.5, 0.25, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step5" type="MeshInstance3D" parent="Scenery" unique_id=1915650926]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 2.25, 0.365, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser4" type="MeshInstance3D" parent="Scenery" unique_id=757393261]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 2, 0.35, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step6" type="MeshInstance3D" parent="Scenery" unique_id=1019309802]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 2.75, 0.465, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser5" type="MeshInstance3D" parent="Scenery" unique_id=532616775]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 2.5, 0.45, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step7" type="MeshInstance3D" parent="Scenery" unique_id=837626834]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 3.25, 0.565, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser6" type="MeshInstance3D" parent="Scenery" unique_id=1411439468]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 3, 0.55, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step8" type="MeshInstance3D" parent="Scenery" unique_id=1891368498]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 3.75, 0.665, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser7" type="MeshInstance3D" parent="Scenery" unique_id=387215766]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 3.5, 0.65, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step9" type="MeshInstance3D" parent="Scenery" unique_id=761665510]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 4.25, 0.765, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser8" type="MeshInstance3D" parent="Scenery" unique_id=907509290]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 4, 0.75, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step10" type="MeshInstance3D" parent="Scenery" unique_id=1925615930]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 4.75, 0.865, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser9" type="MeshInstance3D" parent="Scenery" unique_id=143436369]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 4.5, 0.85, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step11" type="MeshInstance3D" parent="Scenery" unique_id=382642406]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 5.25, 0.965, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser10" type="MeshInstance3D" parent="Scenery" unique_id=1156238012]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 5, 0.95, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step12" type="MeshInstance3D" parent="Scenery" unique_id=889900450]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 5.75, 1.065, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser11" type="MeshInstance3D" parent="Scenery" unique_id=1542908241]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 5.5, 1.05, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step13" type="MeshInstance3D" parent="Scenery" unique_id=1617459133]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 6.25, 1.165, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser12" type="MeshInstance3D" parent="Scenery" unique_id=1981811570]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 6, 1.15, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step14" type="MeshInstance3D" parent="Scenery" unique_id=1608831994]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 6.75, 1.265, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser13" type="MeshInstance3D" parent="Scenery" unique_id=186339368]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 6.5, 1.25, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step15" type="MeshInstance3D" parent="Scenery" unique_id=250797933]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 7.25, 1.365, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser14" type="MeshInstance3D" parent="Scenery" unique_id=1748090215]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 7, 1.35, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step16" type="MeshInstance3D" parent="Scenery" unique_id=2012612821]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 7.75, 1.465, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser15" type="MeshInstance3D" parent="Scenery" unique_id=1705267584]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 7.5, 1.45, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step17" type="MeshInstance3D" parent="Scenery" unique_id=1494786996]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 8.25, 1.565, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser16" type="MeshInstance3D" parent="Scenery" unique_id=802839531]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 8, 1.55, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step18" type="MeshInstance3D" parent="Scenery" unique_id=63826963]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 8.75, 1.665, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser17" type="MeshInstance3D" parent="Scenery" unique_id=646496239]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 8.5, 1.65, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step19" type="MeshInstance3D" parent="Scenery" unique_id=1463246796]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 9.25, 1.765, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser18" type="MeshInstance3D" parent="Scenery" unique_id=1728597606]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 9, 1.75, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step20" type="MeshInstance3D" parent="Scenery" unique_id=1273720528]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 9.75, 1.865, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser19" type="MeshInstance3D" parent="Scenery" unique_id=1879072595]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 9.5, 1.85, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step21" type="MeshInstance3D" parent="Scenery" unique_id=1898099714]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 10.25, 1.965, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser20" type="MeshInstance3D" parent="Scenery" unique_id=1276962529]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 10, 1.95, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step22" type="MeshInstance3D" parent="Scenery" unique_id=872703460]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 10.75, 2.065, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser21" type="MeshInstance3D" parent="Scenery" unique_id=1612450486]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 10.5, 2.05, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step23" type="MeshInstance3D" parent="Scenery" unique_id=1086694148]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 11.25, 2.165, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser22" type="MeshInstance3D" parent="Scenery" unique_id=1443492647]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 11, 2.15, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step24" type="MeshInstance3D" parent="Scenery" unique_id=300245687]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 11.75, 2.265, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser23" type="MeshInstance3D" parent="Scenery" unique_id=32470886]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 11.5, 2.25, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step25" type="MeshInstance3D" parent="Scenery" unique_id=1482529606]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 12.25, 2.365, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser24" type="MeshInstance3D" parent="Scenery" unique_id=758171335]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 12, 2.35, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step26" type="MeshInstance3D" parent="Scenery" unique_id=368785091]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 12.75, 2.465, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser25" type="MeshInstance3D" parent="Scenery" unique_id=1227292435]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 12.5, 2.45, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step27" type="MeshInstance3D" parent="Scenery" unique_id=663561821]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 13.25, 2.565, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser26" type="MeshInstance3D" parent="Scenery" unique_id=1093204894]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 13, 2.55, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step28" type="MeshInstance3D" parent="Scenery" unique_id=1580579390]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 13.75, 2.665, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser27" type="MeshInstance3D" parent="Scenery" unique_id=1477168791]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 13.5, 2.65, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step29" type="MeshInstance3D" parent="Scenery" unique_id=401914618]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 14.25, 2.765, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser28" type="MeshInstance3D" parent="Scenery" unique_id=981875699]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 14, 2.75, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step30" type="MeshInstance3D" parent="Scenery" unique_id=1043581893]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 14.75, 2.865, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser29" type="MeshInstance3D" parent="Scenery" unique_id=436392957]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 14.5, 2.85, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step31" type="MeshInstance3D" parent="Scenery" unique_id=2119935928]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 15.25, 2.965, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser30" type="MeshInstance3D" parent="Scenery" unique_id=1121213657]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 15, 2.95, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Step32" type="MeshInstance3D" parent="Scenery" unique_id=2017680007]
+transform = Transform3D(0.51, 0, 0, 0, 0.07, 0, 0, 0, 1.3, 15.75, 3.065, -0.1)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Riser31" type="MeshInstance3D" parent="Scenery" unique_id=1260311042]
+transform = Transform3D(0.04, 0, 0, 0, 0.1, 0, 0, 0, 0.03, 15.5, 3.05, 0.52)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark1" type="MeshInstance3D" parent="Scenery" unique_id=1592707504]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 16.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark2" type="MeshInstance3D" parent="Scenery" unique_id=1804909416]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 17.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark3" type="MeshInstance3D" parent="Scenery" unique_id=790464561]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 18.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark4" type="MeshInstance3D" parent="Scenery" unique_id=1539214870]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 19.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark5" type="MeshInstance3D" parent="Scenery" unique_id=2123587819]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 20.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark6" type="MeshInstance3D" parent="Scenery" unique_id=1743760251]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 21.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark7" type="MeshInstance3D" parent="Scenery" unique_id=1952425217]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 22.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark8" type="MeshInstance3D" parent="Scenery" unique_id=1848402256]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 23.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark9" type="MeshInstance3D" parent="Scenery" unique_id=1903853001]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 24.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark10" type="MeshInstance3D" parent="Scenery" unique_id=660794324]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 25.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark11" type="MeshInstance3D" parent="Scenery" unique_id=1232288780]
+transform = Transform3D(-0.40047953, 0, -0.06947563, 0, 0.04, 0, 0.48632938, 0, -0.057211366, 25.303535, 3.4723506, -1.3423634)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark12" type="MeshInstance3D" parent="Scenery" unique_id=1153287493]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 27.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark13" type="MeshInstance3D" parent="Scenery" unique_id=2081650664]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 28.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark14" type="MeshInstance3D" parent="Scenery" unique_id=1891926560]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 29.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark15" type="MeshInstance3D" parent="Scenery" unique_id=164042438]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 30.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark16" type="MeshInstance3D" parent="Scenery" unique_id=611376978]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 31.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark17" type="MeshInstance3D" parent="Scenery" unique_id=413733942]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 32.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark18" type="MeshInstance3D" parent="Scenery" unique_id=737801346]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 33.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark19" type="MeshInstance3D" parent="Scenery" unique_id=890969595]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 34.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark20" type="MeshInstance3D" parent="Scenery" unique_id=236867162]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 35.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark21" type="MeshInstance3D" parent="Scenery" unique_id=1637922072]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 36.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark22" type="MeshInstance3D" parent="Scenery" unique_id=873041734]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 37.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark23" type="MeshInstance3D" parent="Scenery" unique_id=1073096171]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 38.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark24" type="MeshInstance3D" parent="Scenery" unique_id=1891631682]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 39.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark25" type="MeshInstance3D" parent="Scenery" unique_id=299344393]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 40.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark26" type="MeshInstance3D" parent="Scenery" unique_id=1561161324]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 41.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark27" type="MeshInstance3D" parent="Scenery" unique_id=1814662955]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 42.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark28" type="MeshInstance3D" parent="Scenery" unique_id=848475038]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 43.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark29" type="MeshInstance3D" parent="Scenery" unique_id=1101153104]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 44.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark30" type="MeshInstance3D" parent="Scenery" unique_id=1939913863]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 45.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark31" type="MeshInstance3D" parent="Scenery" unique_id=100183237]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 46.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark32" type="MeshInstance3D" parent="Scenery" unique_id=2040933102]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 47.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark33" type="MeshInstance3D" parent="Scenery" unique_id=478897005]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 48.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark34" type="MeshInstance3D" parent="Scenery" unique_id=2028547117]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 49.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark35" type="MeshInstance3D" parent="Scenery" unique_id=751854332]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 50.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark36" type="MeshInstance3D" parent="Scenery" unique_id=238770282]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 51.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark37" type="MeshInstance3D" parent="Scenery" unique_id=418538078]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 52.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark38" type="MeshInstance3D" parent="Scenery" unique_id=1984324098]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 53.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark39" type="MeshInstance3D" parent="Scenery" unique_id=1387955390]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 54.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark40" type="MeshInstance3D" parent="Scenery" unique_id=691371446]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 55.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark41" type="MeshInstance3D" parent="Scenery" unique_id=569364317]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 56.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark42" type="MeshInstance3D" parent="Scenery" unique_id=1334941771]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 57.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark43" type="MeshInstance3D" parent="Scenery" unique_id=858053376]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 58.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark44" type="MeshInstance3D" parent="Scenery" unique_id=543241423]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 59.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark45" type="MeshInstance3D" parent="Scenery" unique_id=956262538]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 60.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark46" type="MeshInstance3D" parent="Scenery" unique_id=227200539]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 61.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark47" type="MeshInstance3D" parent="Scenery" unique_id=686186105]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 62.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="GroundMark48" type="MeshInstance3D" parent="Scenery" unique_id=1723658089]
+transform = Transform3D(0.63, 0, 0, 0, 0.04, 0, 0, 0, 0.09, 63.32, 3.17, 0.35)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star1" type="MeshInstance3D" parent="Scenery" unique_id=1290358022]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 0, 8, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star2" type="MeshInstance3D" parent="Scenery" unique_id=1830733499]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 7.73, 9.37, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star3" type="MeshInstance3D" parent="Scenery" unique_id=1457937059]
+transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.015, 15.46, 10.74, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star4" type="MeshInstance3D" parent="Scenery" unique_id=274401244]
+transform = Transform3D(0.061, 0, 0, 0, 0.061, 0, 0, 0, 0.015, 23.19, 8.76, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star5" type="MeshInstance3D" parent="Scenery" unique_id=1735819720]
+transform = Transform3D(0.073, 0, 0, 0, 0.073, 0, 0, 0, 0.015, 30.92, 10.13, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star6" type="MeshInstance3D" parent="Scenery" unique_id=18851847]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 38.65, 8.15, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star7" type="MeshInstance3D" parent="Scenery" unique_id=225741734]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 46.38, 9.52, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star8" type="MeshInstance3D" parent="Scenery" unique_id=1280931662]
+transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.015, 54.11, 10.89, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star9" type="MeshInstance3D" parent="Scenery" unique_id=1234013989]
+transform = Transform3D(0.061, 0, 0, 0, 0.061, 0, 0, 0, 0.015, 61.84, 8.91, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star10" type="MeshInstance3D" parent="Scenery" unique_id=326464279]
+transform = Transform3D(0.073, 0, 0, 0, 0.073, 0, 0, 0, 0.015, 5.57, 10.28, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star11" type="MeshInstance3D" parent="Scenery" unique_id=441107409]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 13.3, 8.3, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star12" type="MeshInstance3D" parent="Scenery" unique_id=699432217]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 21.03, 9.67, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star13" type="MeshInstance3D" parent="Scenery" unique_id=2043515857]
+transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.015, 28.76, 11.04, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star14" type="MeshInstance3D" parent="Scenery" unique_id=1366009986]
+transform = Transform3D(0.061, 0, 0, 0, 0.061, 0, 0, 0, 0.015, 36.49, 9.06, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star15" type="MeshInstance3D" parent="Scenery" unique_id=20570560]
+transform = Transform3D(0.073, 0, 0, 0, 0.073, 0, 0, 0, 0.015, 44.22, 10.43, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star16" type="MeshInstance3D" parent="Scenery" unique_id=1049200543]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 51.95, 8.45, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star17" type="MeshInstance3D" parent="Scenery" unique_id=1538420087]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 59.68, 9.82, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star18" type="MeshInstance3D" parent="Scenery" unique_id=1056700150]
+transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.015, 3.41, 11.19, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star19" type="MeshInstance3D" parent="Scenery" unique_id=2119219210]
+transform = Transform3D(0.061, 0, 0, 0, 0.061, 0, 0, 0, 0.015, 11.14, 9.21, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star20" type="MeshInstance3D" parent="Scenery" unique_id=177940926]
+transform = Transform3D(0.073, 0, 0, 0, 0.073, 0, 0, 0, 0.015, 18.87, 10.58, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star21" type="MeshInstance3D" parent="Scenery" unique_id=1802689411]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 26.6, 8.6, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star22" type="MeshInstance3D" parent="Scenery" unique_id=37983030]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 34.33, 9.97, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star23" type="MeshInstance3D" parent="Scenery" unique_id=2061669138]
+transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.015, 42.06, 11.34, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star24" type="MeshInstance3D" parent="Scenery" unique_id=461156547]
+transform = Transform3D(0.061, 0, 0, 0, 0.061, 0, 0, 0, 0.015, 49.79, 9.36, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star25" type="MeshInstance3D" parent="Scenery" unique_id=1583858615]
+transform = Transform3D(0.073, 0, 0, 0, 0.073, 0, 0, 0, 0.015, 57.52, 10.73, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star26" type="MeshInstance3D" parent="Scenery" unique_id=135588665]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 1.25, 8.75, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star27" type="MeshInstance3D" parent="Scenery" unique_id=806277531]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 8.98, 10.12, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star28" type="MeshInstance3D" parent="Scenery" unique_id=419045247]
+transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.015, 16.71, 8.14, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star29" type="MeshInstance3D" parent="Scenery" unique_id=659798253]
+transform = Transform3D(0.061, 0, 0, 0, 0.061, 0, 0, 0, 0.015, 24.44, 9.51, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star30" type="MeshInstance3D" parent="Scenery" unique_id=1521797057]
+transform = Transform3D(0.073, 0, 0, 0, 0.073, 0, 0, 0, 0.015, 32.17, 10.88, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star31" type="MeshInstance3D" parent="Scenery" unique_id=1398028853]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 39.9, 8.9, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star32" type="MeshInstance3D" parent="Scenery" unique_id=990861451]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 47.63, 10.27, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star33" type="MeshInstance3D" parent="Scenery" unique_id=523189078]
+transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.015, 55.36, 8.29, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star34" type="MeshInstance3D" parent="Scenery" unique_id=1938460618]
+transform = Transform3D(0.061, 0, 0, 0, 0.061, 0, 0, 0, 0.015, 63.09, 9.66, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star35" type="MeshInstance3D" parent="Scenery" unique_id=2054812997]
+transform = Transform3D(0.073, 0, 0, 0, 0.073, 0, 0, 0, 0.015, 6.82, 11.03, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star36" type="MeshInstance3D" parent="Scenery" unique_id=2131136498]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.015, 14.55, 9.05, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Star37" type="MeshInstance3D" parent="Scenery" unique_id=2133438171]
+transform = Transform3D(0.037, 0, 0, 0, 0.037, 0, 0, 0, 0.015, 22.28, 10.42, -3)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Mouse" parent="." unique_id=1193476387 instance=ExtResource("mouse")]
+transform = Transform3D(-0.99768245, 0, 0.0680424, 0, 1, 0, -0.0680424, 0, -0.99768245, 25.777136, 3.5023506, -1.3668988)
+
+[node name="Lamp" type="Node3D" parent="." unique_id=536254767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 3.2, 0)
+
+[node name="Glass" type="MeshInstance3D" parent="Lamp" unique_id=104232882]
+transform = Transform3D(0.29, 0, 0, 0, 0.37, 0, 0, 0, 0.26, 0, 0.25, 0)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Cap" type="MeshInstance3D" parent="Lamp" unique_id=426109389]
+transform = Transform3D(0.41, 0, 0, 0, 0.08, 0, 0, 0, 0.32, 0, 0.47, 0)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Base" type="MeshInstance3D" parent="Lamp" unique_id=1862333989]
+transform = Transform3D(0.4, 0, 0, 0, 0.07, 0, 0, 0, 0.32, 0, 0.035, 0)
+material_override = SubResource("paper")
+mesh = SubResource("unit")
+
+[node name="Rib" type="MeshInstance3D" parent="Lamp" unique_id=912082481]
+transform = Transform3D(0.046, 0, 0, 0, 0.37, 0, 0, 0, 0.04, 0, 0.25, 0.15)
+material_override = SubResource("ink")
+mesh = SubResource("unit")
+
+[node name="Pages" type="Node3D" parent="." unique_id=25338183]
+
+[node name="Staircase" type="Marker3D" parent="Pages" unique_id=369953183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 20)
+
+[node name="Cues" type="Node3D" parent="Pages/Staircase" unique_id=448696343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -4.5, -20)
+
+[node name="Rook" type="Marker3D" parent="Pages/Staircase/Cues" unique_id=676046465 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.27, 0)
+script = ExtResource("cue")
+lettering = NodePath("../../Rook")
+
+[node name="Went" type="Marker3D" parent="Pages/Staircase/Cues" unique_id=1418553034 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.88, 0)
+script = ExtResource("cue")
+lettering = NodePath("../../Went")
+
+[node name="UpOne" type="Marker3D" parent="Pages/Staircase/Cues" unique_id=1212475050 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 1.46, 0)
+script = ExtResource("cue")
+lettering = NodePath("../../UpOne")
+
+[node name="UpTwo" type="Marker3D" parent="Pages/Staircase/Cues" unique_id=607175510 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 2.08, 0)
+script = ExtResource("cue")
+lettering = NodePath("../../UpTwo")
+
+[node name="UpThree" type="Marker3D" parent="Pages/Staircase/Cues" unique_id=31041999 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 2.7, 0)
+script = ExtResource("cue")
+lettering = NodePath("../../UpThree")
+
+[node name="Rook" parent="Pages/Staircase" unique_id=1418210894 instance=ExtResource("text")]
+transform = Transform3D(0.98330736, -0.1819524, 0, 0.1819524, 0.98330736, 0, 0, 0, 1, -5.887075, -0.5, -19.85)
+pixel_size = 0.01
+font_size = 159
+
+[node name="Went" parent="Pages/Staircase" unique_id=1676993694 instance=ExtResource("text")]
+transform = Transform3D(0.9983752, 0.056982353, 0, -0.056982353, 0.9983752, 0, 0, 0, 1, -3.1, 1.036962, -19.85)
+pixel_size = 0.01
+text = "went"
+font_size = 116
+
+[node name="UpOne" parent="Pages/Staircase" unique_id=1103733524 instance=ExtResource("text")]
+transform = Transform3D(0.9581758, 0.28618026, 0, -0.28618026, 0.9581758, 0, 0, 0, 1, -0.04431343, 0.4000001, -19.85)
+pixel_size = 0.01
+text = "up"
+font_size = 153
+
+[node name="UpTwo" parent="Pages/Staircase" unique_id=269948237 instance=ExtResource("text")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1, -19.85)
+pixel_size = 0.01
+text = "up"
+font_size = 170
+
+[node name="UpThree" parent="Pages/Staircase" unique_id=1731918353 instance=ExtResource("text")]
+transform = Transform3D(0.98316514, -0.18271932, 0, 0.18271932, 0.98316514, 0, 0, 0, 1, 5.25, 1.8151717, -19.85)
+pixel_size = 0.01
+text = "up"
+font_size = 210
+
+[node name="Greeting" type="Marker3D" parent="Pages" unique_id=1508873658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 6.2, 20)
+
+[node name="Cues" type="Node3D" parent="Pages/Greeting" unique_id=2097710016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -6.2, -20)
+
+[node name="Approach" type="Marker3D" parent="Pages/Greeting/Cues" unique_id=983723760 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(-0.63568175, 0, -0.77195126, 0, 1, 0, 0.77195126, 0, -0.63568175, 25.777136, 3.5023506, -1.3668988)
+script = ExtResource("cue")
+trigger = 1
+lettering = NodePath("../../Greeting")
+proximity = 3.5
+
+[node name="Greeting" parent="Pages/Greeting" unique_id=2136149968 instance=ExtResource("text")]
+transform = Transform3D(0.9991229, 0.041873947, 0, -0.041873947, 0.9991229, 0, 0, 0, 1, -0.5636959, 1.9844818, -19.85)
+pixel_size = 0.01
+text = "SIGNORE ROOK!
+Its you!"
+font_size = 216
+
+[node name="Lantern" type="Marker3D" parent="Pages" unique_id=575102047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 6.2, 20)
+
+[node name="Cues" type="Node3D" parent="Pages/Lantern" unique_id=334466375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, -6.2, -20)
+
+[node name="Rook" type="Marker3D" parent="Pages/Lantern/Cues" unique_id=198744912 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 3.2, 0)
+script = ExtResource("cue")
+trigger = 2
+lettering = NodePath("../../Caption/Rook")
+
+[node name="Finds" type="Marker3D" parent="Pages/Lantern/Cues" unique_id=1529762272 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 3.2, 0)
+script = ExtResource("cue")
+trigger = 2
+lettering = NodePath("../../Caption/Finds")
+page_width_fraction = 0.5
+
+[node name="A" type="Marker3D" parent="Pages/Lantern/Cues" unique_id=1288875262 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 3.2, 0)
+script = ExtResource("cue")
+trigger = 2
+lettering = NodePath("../../Caption/A")
+page_width_fraction = 0.25
+
+[node name="Pickup" type="Marker3D" parent="Pages/Lantern/Cues" unique_id=1815085485 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 3.2, 0)
+script = ExtResource("cue")
+trigger = 4
+lettering = NodePath("../../Caption/Lamp")
+
+[node name="Caption" type="Node3D" parent="Pages/Lantern" unique_id=1935651323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.1, -19.85)
+
+[node name="Rook" parent="Pages/Lantern/Caption" unique_id=1919885560 instance=ExtResource("text")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 0)
+font_size = 57
+
+[node name="Finds" parent="Pages/Lantern/Caption" unique_id=715044067 instance=ExtResource("text")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+text = "finds"
+font_size = 57
+
+[node name="A" parent="Pages/Lantern/Caption" unique_id=413753420 instance=ExtResource("text")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+text = "a"
+font_size = 57
+
+[node name="Lamp" parent="Pages/Lantern/Caption" unique_id=1091908247 instance=ExtResource("text")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0, 0)
+text = "lamp"
+font_size = 57
+
+[node name="Exploration" type="Marker3D" parent="Pages" unique_id=190289487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 6.2, 20)
+
+[node name="Cues" type="Node3D" parent="Pages/Exploration" unique_id=1085996289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, -6.2, -20)
+
+[node name="Wait" type="Marker3D" parent="Pages/Exploration/Cues" unique_id=537781686 node_paths=PackedStringArray("lettering")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 3.2, 0)
+script = ExtResource("cue")
+trigger = 3
+lettering = NodePath("../../Thought")
+
+[node name="Thought" parent="Pages/Exploration" unique_id=551882939 instance=ExtResource("text")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -19.85)
+text = "Rook kept looking around, enjoying the night sky.
+There was nothing left for him here."
+font_size = 54
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=881136129]
+
+[node name="Prompt" type="Label" parent="HUD" unique_id=1827280940]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -54.0
+theme_override_colors/font_color = Color(0.843137, 0.827451, 0.803922, 1)
+theme_override_font_sizes/font_size = 54
+horizontal_alignment = 1

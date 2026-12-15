@@ -1,0 +1,72 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: Shift retains quiet walking
+PASS: Tab retains vision toggle
+PASS: Enter retains dialogue advance
+PASS: Keypad Enter retains dialogue advance
+PASS: Joypad maps to jump
+PASS: Held joypad activates jump
+PASS: Release clears jump
+PASS: Joypad maps to interact
+PASS: Held joypad activates interact
+PASS: Release clears interact
+PASS: Joypad maps to secondary_action
+PASS: Held joypad activates secondary_action
+PASS: Release clears secondary_action
+PASS: Joypad maps to quiet_walk
+PASS: Held joypad activates quiet_walk
+PASS: Release clears quiet_walk
+PASS: Joypad maps to toggle_map
+PASS: Held joypad activates toggle_map
+PASS: Release clears toggle_map
+PASS: Joypad maps to toggle_vision
+PASS: Held joypad activates toggle_vision
+PASS: Release clears toggle_vision
+PASS: Joypad maps to sprint
+PASS: Held joypad activates sprint
+PASS: Release clears sprint
+PASS: Small stick drift stays inside deadzone
+PASS: Stick preserves partial movement strength
+PASS: Up on stick moves forward
+PASS: D-pad moves left
+PASS: 360-degree movement follows the active camera in both phases: player_controller.gd
+PASS: Diagonal and arbitrary angles retain equal speed: player_controller.gd
+PASS: Rook faces the exact travel direction: player_controller.gd
+PASS: Partial diagonal stick tilt retains both axes and analog strength
+PASS: Releasing the stick brakes both axes without snapping to cardinal
+PASS: Stick release comes to rest
+PASS: Keyboard movement restores the existing keyboard controls
+PASS: A gentle diagonal crosses the radial deadzone without cardinal activation
+PASS: 360-degree movement follows the active camera in both phases: player_controller_SideScroll.gd
+PASS: Diagonal and arbitrary angles retain equal speed: player_controller_SideScroll.gd
+PASS: Rook faces the exact travel direction: player_controller_SideScroll.gd
+PASS: Partial diagonal stick tilt retains both axes and analog strength
+PASS: Releasing the stick brakes both axes without snapping to cardinal
+PASS: Stick release comes to rest
+PASS: Keyboard movement restores the existing keyboard controls
+PASS: A gentle diagonal crosses the radial deadzone without cardinal activation
+PASS: Opening cinematic is paused
+PASS: Cross skips cinematic into dialogue
+PASS: Cinematic skip does not also advance dialogue
+PASS: Cross reveals dialogue line 0
+PASS: Cross reveals dialogue line 1
+PASS: Cross reveals dialogue line 2
+PASS: Cross reveals dialogue line 3
+PASS: Cross finishes dialogue and restores movement
+PASS: Closing dialogue does not leak a jump
+PASS: L3 cycles gameplay HUD and vision
+PASS: Options pauses gameplay and opens the controller guide
+PASS: Cross resumes from pause
+PASS: Resume press does not leak a jump
+PASS: R1 runs at 150 percent of normal speed
+PASS: L1 reduces actual player movement speed
+PASS: Circle opens the signature with controller prompts
+PASS: Circle opens the draft away from the manuscript
+PASS: D-pad and held stick each select one stroke
+PASS: Cross undoes the last stroke
+PASS: Triangle tucks away the draft
+PASS: Holding Circle advances an actual objective
+PASS: Releasing Circle interrupts objective work
+CONTROLLER INPUT: 0 failures

@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: Reusable Rook baseline: Player_v2.tscn
+PASS: Reusable Rook baseline: Player.tscn
+PASS: Reusable Rook baseline: ROOK_v2.tscn
+PASS: Demo_A2 uses consistent Hound pursuit speed
+PASS: Demo_A2 uses consistent Rook movement speed
+PASS: StealthTraversalTest uses consistent Hound pursuit speed
+PASS: StealthTraversalTest uses consistent Rook movement speed
+PASS: HarborNightShift uses consistent Hound pursuit speed
+PASS: HarborNightShift uses consistent Rook movement speed
+PASS: MidnightExchange uses consistent Hound pursuit speed
+PASS: MidnightExchange uses consistent Rook movement speed
+ERROR: Cannot open file 'res://Levels/NocturneCity.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1442)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_movement_tuning.gd:18)
+ERROR: Failed loading resource: res://Levels/NocturneCity.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_movement_tuning.gd:18)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+   at: _run (res://tests/test_movement_tuning.gd:18)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_movement_tuning.gd:18)
+ERROR: Movement checks timed out
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tests/test_movement_tuning.gd:12)

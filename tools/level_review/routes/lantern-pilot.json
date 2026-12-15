@@ -1,0 +1,21 @@
+{
+  "scene": "res://Levels/LanternPilot.tscn",
+  "watch": ["lit", "transitioning", "finished"],
+  "steps": [
+    {"name":"Settle at the authored entrance","wait":30,"expect":{"lit":false,"finished":false,"Player:global_position.z":0},"capture":"01-arrival"},
+    {"name":"Try to light the lantern from outside its reach","keys":["E"],"expect":{"lit":false,"finished":false}},
+    {"name":"Press into the drawn backdrop","keys":["W"],"frames":30,"expect":{"lit":false,"Player:global_position.z":0,"Player:global_position.x":-7}},
+    {"name":"Try to pass the lantern without lighting it","keys":["D"],"frames":180,"expect":{"lit":false,"finished":false,"Player:global_position.x":3.4}},
+    {"name":"Cross the held composition to the lantern","move":[1.25,0,0],"expect":{"lit":false},"capture":"02-lantern"},
+    {"name":"Light the lantern using the interaction action","keys":["E"],"expect":{"lit":true,"transitioning":true,"finished":false},"capture":"03-ignition"},
+    {"name":"Let the new composition settle","until":{"transitioning":false},"timeout":300,"expect":{"lit":true,"finished":false},"capture":"04-reveal"},
+    {"name":"Follow the light toward the exit","move":[8,0,0],"expect":{"lit":true,"finished":false,"Player:global_position.z":0},"capture":"05-crossing"},
+    {"name":"Backtrack within the revealed passage","move":[5,0,0],"expect":{"lit":true,"finished":false}},
+    {"name":"Reach the revealed exit","move":[15.3,0,0],"stop_when":{"finished":true},"expect":{"lit":true,"finished":true},"capture":"06-ending"},
+    {"name":"Restart via the existing key binding","keys":["R"],"wait":30,"expect":{"lit":false,"finished":false,"transitioning":false,"Player:global_position.x":-7,"Player:global_position.z":0},"capture":"07-restart"},
+    {"name":"Approach the lantern for a controller replay","move":[1.25,0,0],"expect":{"lit":false}},
+    {"name":"Light the lantern with the controller interaction binding","buttons":[1],"expect":{"lit":true,"finished":false}},
+    {"name":"Wait for the replay reveal","until":{"transitioning":false},"timeout":300},
+    {"name":"Finish the replay","move":[15.3,0,0],"stop_when":{"finished":true},"expect":{"lit":true,"finished":true}}
+  ]
+}

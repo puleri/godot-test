@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: Head leads pelvis, then legs at 30 FPS
+PASS: A half-turn finishes without permanent twist at 30 FPS
+PASS: Cape stays bounded and settles after braking at 30 FPS
+PASS: Heading wrap takes the short arc at 30 FPS
+PASS: Reset clears cape, heading and contact state at 30 FPS
+PASS: Head leads pelvis, then legs at 60 FPS
+PASS: A half-turn finishes without permanent twist at 60 FPS
+PASS: Cape stays bounded and settles after braking at 60 FPS
+PASS: Heading wrap takes the short arc at 60 FPS
+PASS: Reset clears cape, heading and contact state at 60 FPS
+PASS: Head leads pelvis, then legs at 120 FPS
+PASS: A half-turn finishes without permanent twist at 120 FPS
+PASS: Cape stays bounded and settles after braking at 120 FPS
+PASS: Heading wrap takes the short arc at 120 FPS
+PASS: Reset clears cape, heading and contact state at 120 FPS
+PASS: Player_v2.tscn calibrates stride and resolves cape/head bones
+PASS: Release at stride offset 7 exercises a stop with neither foot planted
+PASS: Stride offset 7 settles without a foot snap or a hip drop (0.031 / 0.005 m)
+PASS: Stride offset 7 finishes on both feet
+PASS: Release at stride offset 19 exercises a stop with neither foot planted
+PASS: Stride offset 19 settles without a foot snap or a hip drop (0.059 / 0.006 m)
+PASS: Stride offset 19 finishes on both feet
+PASS: Player_v2.tscn AnimationTree samples different authored poses at distance phases
+PASS: Player_v2.tscn walk phase stays still at rest
+PASS: Player_v2.tscn gait phase follows resolved distance
+PASS: Player_v2.tscn straight walking keeps ankles and knees aligned under the hips (0.041 / 0.021 m)
+PASS: Player_v2.tscn planted contacts hold world position (drift 0.0000, error 0.0000)
+PASS: Player_v2.tscn IK preserves bone lengths (error 0.000001)
+PASS: Player_v2.tscn swing has no abrupt ankle teleport (max 0.165)
+PASS: Player_v2.tscn cape visibly responds to movement
+PASS: Player_v2.tscn stopping finishes recovery steps and plants both feet
+PASS: Player_v2.tscn cape settles at rest
+PASS: Player_v2.tscn rendered bones turn head → pelvis → foot (0.470 / 0.211 / 0.000)
+PASS: Player_v2.tscn pivot steps finish with an untwisted body
+PASS: Player_v2.tscn reversal keeps ankles on their own side and knees bent forward (0.009 / 0.029 m)
+PASS: Player_v2.tscn contacts survive quick turns/reversals (drift 0.0000, error 0.0000)
+PASS: Player_v2.tscn planted foot follows a moving support
+PASS: Player_v2.tscn turning out of idle keeps the first steps narrow (0.037 m)
+PASS: Player_v2.tscn takeoff releases foot locks immediately
+PASS: Player_v2.tscn disabling motion restores authored cape and body
+PASS: Player_v2.tscn relocation discards old contacts and impact
+PASS: Player.tscn calibrates stride and resolves cape/head bones
+PASS: Player.tscn AnimationTree samples different authored poses at distance phases
+PASS: Player.tscn walk phase stays still at rest
+PASS: Player.tscn gait phase follows resolved distance
+PASS: Player.tscn straight walking keeps ankles and knees aligned under the hips (0.049 / 0.032 m)
+PASS: Player.tscn planted contacts hold world position (drift 0.0000, error 0.0000)
+PASS: Player.tscn IK preserves bone lengths (error 0.000001)
+PASS: Player.tscn swing has no abrupt ankle teleport (max 0.165)
+PASS: Player.tscn cape visibly responds to movement
+PASS: Player.tscn stopping finishes recovery steps and plants both feet
+PASS: Player.tscn cape settles at rest
+PASS: Player.tscn rendered bones turn head → pelvis → foot (0.470 / 0.211 / 0.000)
+PASS: Player.tscn pivot steps finish with an untwisted body
+PASS: Player.tscn reversal keeps ankles on their own side and knees bent forward (0.010 / 0.030 m)
+PASS: Player.tscn contacts survive quick turns/reversals (drift 0.0000, error 0.0000)
+PASS: Player.tscn planted foot follows a moving support
+PASS: Player.tscn turning out of idle keeps the first steps narrow (0.043 m)
+PASS: Player.tscn takeoff releases foot locks immediately
+PASS: Player.tscn disabling motion restores authored cape and body
+PASS: Player.tscn relocation discards old contacts and impact
+PASS: Motion room demo advances its movement sequence
+PASS: Stopping the demo releases simulated input
+ROOK WEIGHT CHECKS: 63 passed, 0 failed

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/TitleReveal/text_reveal.gd" id="1"]
+[ext_resource type="FontFile" path="res://UI/Fonts/ROOK-BLOCK.otf" id="2"]
+
+[node name="TextReveal" type="Label3D"]
+pixel_size = 0.008
+modulate = Color(0.843137, 0.827451, 0.803922, 1)
+outline_size = 0
+text = "Rook"
+font = ExtResource("2")
+font_size = 64
+script = ExtResource("1")
+start_delay = 0.0
+play_on_ready = false
+
+[node name="Delay" type="Timer" parent="."]
+one_shot = true
